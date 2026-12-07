@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium, firefox, webkit } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
-import { createHubServer } from "../design-compare/hub/server.js";
+import { createCatalogServer } from "../catalog/server.js";
 
 let servers, bases;
 before(async () => {
-  servers = [createStaticServer({ prefix: "/design-home/" }), createHubServer()];
+  servers = [createStaticServer({ prefix: "/design-home/" }), createCatalogServer()];
   await Promise.all(
     servers.map((server) => new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))),
   );
@@ -125,7 +125,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         await page.locator("#dh-study-toggle").click();
         await page.getByRole("link", { name: "Design System Library", exact: true }).click();
         await page.waitForURL("**/design-library/**");
-        await page.getByRole("link", { name: /프로젝트 화면/ }).click();
+        await page.getByRole("link", { name: /디자인 트렌드/ }).click();
         await page.locator(".design-card").first().waitFor();
         assert.equal(
           await page.locator(".dh-nav-link[aria-current=page]").innerText(),

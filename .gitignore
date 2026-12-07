@@ -24,4 +24,3 @@ yarn-error.log*
 .legacy-review/
 
 # Local Design Compare captures and invocation evidence
-.design-compare/

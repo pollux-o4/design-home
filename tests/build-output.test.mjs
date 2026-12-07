@@ -16,7 +16,7 @@ test("built site contains every learning page and the static catalog modules", a
     "libraries/index.html",
     "design-library/index.html",
     "design-library/data/catalog.json",
-    "design-compare/src/library/query.js",
+    "catalog/src/query.js",
   ]) {
     await access(join(outputRoot, fileName));
   }

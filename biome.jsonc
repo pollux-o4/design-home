@@ -13,7 +13,6 @@
       "!!mengto-skills",
       "!!design-library/data",
       "!!design-library/index.html",
-      "!!design-compare/dist",
       "!!pnpm-lock.yaml"
     ]
   },
@@ -108,7 +107,7 @@
       }
     },
     {
-      "includes": ["tests/**/*.mjs", "design-compare/tests/**/*.js"],
+      "includes": ["tests/**/*.mjs", "catalog/tests/**/*.js"],
       "javascript": {
         "globals": [
           "CanvasCatalog",

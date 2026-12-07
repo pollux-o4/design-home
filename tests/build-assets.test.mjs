@@ -38,10 +38,10 @@ test("production asset inventory preserves catalog data and classic script files
     "design-library/data/catalog.json",
     "ui-components/js/catalog.js",
     "shared/js/global-nav.js",
-    "design-compare/hub/web/app.js",
-    "design-compare/src/library/query.js",
-    "design-compare/src/library/facets.js",
-    "design-compare/src/library/tags.js",
+    "catalog/web/app.js",
+    "catalog/src/query.js",
+    "catalog/src/facets.js",
+    "catalog/src/tags.js",
   ]) {
     assert.ok(fileNames.has(requiredFile), `missing ${requiredFile}`);
   }
@@ -50,13 +50,7 @@ test("production asset inventory preserves catalog data and classic script files
 test("production asset inventory excludes workspace and tool data", async () => {
   const fileNames = (await collectStaticSiteAssets(root)).map((asset) => asset.fileName);
 
-  for (const excludedPrefix of [
-    ".git/",
-    "node_modules/",
-    "design-compare/node_modules/",
-    "tests/",
-    "scripts/",
-  ]) {
+  for (const excludedPrefix of [".git/", "node_modules/", "tests/", "scripts/"]) {
     assert.equal(
       fileNames.some((fileName) => fileName.startsWith(excludedPrefix)),
       false,

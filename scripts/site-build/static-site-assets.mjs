@@ -5,9 +5,9 @@ const publicExtensions = new Set([".css", ".js", ".json", ".md", ".png", ".svg"]
 const publicTrees = [
   "assets",
   "design-home-library",
+  "catalog/web",
+  "catalog/src",
   "design-library",
-  "design-compare/hub/web",
-  "design-compare/src/library",
   "glossary",
   "libraries",
   "shared",

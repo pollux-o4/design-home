@@ -2,12 +2,12 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createStaticServer } from "./support/static-server.mjs";
 import { chromium } from "playwright";
-import { createHubServer } from "../design-compare/hub/server.js";
+import { createCatalogServer } from "../catalog/server.js";
 import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
 const minimalStyles = trendStyles.filter(({ moods }) => moods.includes("minimal")).length;
 let browser, local, staticServer, bases;
 before(async () => {
-  local = createHubServer();
+  local = createCatalogServer();
   staticServer = createStaticServer();
   await Promise.all(
     [local, staticServer].map(
