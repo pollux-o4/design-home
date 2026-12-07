@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maximalism — Self-care is everyday</title>
+<link rel="stylesheet" href="assets/17_maximalism/styles.css">
+</head>
+<body data-theme="rosso">
+<a class="skip" href="#main">Skip to poster</a>
+<div class="version-switcher" data-theme-switcher role="group" aria-label="Theme">
+  <span class="vs-label">tema</span>
+  <button type="button" class="version-btn" data-theme-value="rosso">Rosso</button>
+  <button type="button" class="version-btn" data-theme-value="acid">Acid</button>
+  <button type="button" class="version-btn" data-theme-value="tropic">Tropic</button>
+  <button type="button" class="version-btn" data-theme-value="midnight">Midnight</button>
+</div>
+
+<header class="mast">
+  <span class="mast-brand">casa&nbsp;caos<sup>®</sup></span>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#main">poster</a></li>
+      <li><a href="#kit">kit</a></li>
+      <li><a href="#letter">carta</a></li>
+    </ul>
+  </nav>
+  <span class="mast-meta">nº 017 · lisboa · dez 2026</span>
+</header>
+
+<main id="main">
+  <section class="poster" aria-labelledby="headline">
+    <span class="micro m-tl">edição limitada<br>tiragem 300</span>
+    <span class="micro m-tr">ensaio visual / 17<br>série “cuidar”</span>
+    <span class="micro m-bl">impresso em risografia<br>papel 120 g</span>
+    <span class="micro m-br">→ vire a página</span>
+
+    <h1 id="headline" class="headline">
+      <span class="ln ln1">cuidar de</span>
+      <span class="ln ln2">si não é</span>
+      <span class="ln ln3">lu-xo, é</span>
+      <span class="ln ln4">quoti-</span>
+      <span class="ln ln5">diano.</span>
+    </h1>
+
+    <div class="collage" aria-hidden="true">
+      <div class="cell c1"><span class="tag-n">01</span></div>
+      <div class="cell c2"><span class="tag-n">02</span></div>
+      <div class="cell c3"><span class="tag-n">03</span></div>
+      <div class="cell c4"><span class="tag-n">04</span></div>
+      <div class="cell c5"><span class="tag-n">05</span></div>
+      <div class="cell c6"><span class="tag-n">06</span></div>
+    </div>
+
+    <svg class="doodle d1" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 12 L122 78 L190 80 L134 118 L156 186 L100 144 L42 186 L66 118 L10 80 L78 78 Z M96 20 L118 84 L182 86 L128 122 L150 178 L100 138 L50 178 L72 122 L18 86 L82 84 Z"/></svg>
+    <svg class="doodle d2" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 30 L112 88 L170 100 L112 112 L100 170 L88 112 L30 100 L88 88 Z M104 36 L114 92 L164 104 L110 110 L98 162 L90 108 L36 98 L92 90 Z"/></svg>
+    <svg class="doodle d3" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 120 C60 40 140 40 180 110 C140 170 60 170 30 110 C70 60 130 60 160 112"/></svg>
+    <svg class="doodle d4" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 18 L116 84 L184 70 L124 108 L168 168 L100 130 L34 172 L74 108 L16 72 L84 84 Z"/></svg>
+
+    <p class="kicker"><span class="k-num">a.</span> Um manifesto em seis fragmentos sobre gestos pequenos, repetidos todos os dias, que dizem mais do que qualquer frase bonita.</p>
+  </section>
+
+  <section id="kit" class="kit" aria-labelledby="kit-h">
+    <h2 id="kit-h" class="sec-h">o kit <em>— ui no mesmo volume</em></h2>
+    <div class="kit-grid">
+      <div class="panel">
+        <p class="micro-inline">botões-adesivo</p>
+        <div class="btn-row">
+          <button type="button" class="stk stk-a" data-toast="Guardado na lista">guardar ★</button>
+          <button type="button" class="stk stk-b" data-toast="Partilha copiada">partilhar</button>
+          <button type="button" class="stk stk-c" data-toast="Bilhete reservado">reservar</button>
+        </div>
+        <p class="micro-inline">etiquetas</p>
+        <div class="chips" role="group" aria-label="Filter topics">
+          <button type="button" class="chip">rotina</button>
+          <button type="button" class="chip">limites</button>
+          <button type="button" class="chip">descanso</button>
+          <button type="button" class="chip">corpo</button>
+          <button type="button" class="chip">dizer não</button>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-art" aria-hidden="true"><span>03</span></div>
+        <div class="card-body">
+          <p class="micro-inline">fragmento 03 · 4 min</p>
+          <h3>dormir cedo também é um poema</h3>
+          <p>Sobre trocar a última hora de ecrã por oito horas de silêncio — e chamar isso de carinho.</p>
+          <a class="card-link" href="#letter">ler o fragmento →</a>
+        </div>
+      </article>
+
+      <form id="letter" class="letter" novalidate>
+        <h3>carta semanal</h3>
+        <p>Um gesto por semana. Sem discurso.</p>
+        <label for="em">o teu e-mail</label>
+        <div class="letter-row">
+          <input id="em" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.pt" required aria-describedby="em-msg">
+          <button type="submit" class="stk stk-a">assinar</button>
+        </div>
+        <p id="em-msg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>casa caos — estúdio de cartazes</span>
+  <span>composto em grotesca condensada &amp; serifa</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../shared/js/example-interactions.js"></script>
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="assets/17_maximalism/main.js"></script>
+<script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

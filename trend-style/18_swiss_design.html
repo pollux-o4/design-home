@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiss Design — Raster / Grid / Grille</title>
+<link rel="stylesheet" href="assets/18_swiss_design/swiss.css">
+</head>
+<body data-theme="weiss">
+<a class="skip" href="#main">Skip to content</a>
+<div class="version-switcher" data-theme-switcher role="group" aria-label="Theme">
+  <span class="vs-label">Farbe</span>
+  <button type="button" class="version-btn" data-theme-value="weiss">Weiss</button>
+  <button type="button" class="version-btn" data-theme-value="rot">Rot</button>
+  <button type="button" class="version-btn" data-theme-value="schwarz">Schwarz</button>
+  <button type="button" class="version-btn" data-theme-value="blau">Blau</button>
+</div>
+<header class="masthead grid">
+  <p class="c-1-3 small">Zeitschrift für visuelle Ordnung<br>Revue d'ordre visuel<br>Journal of visual order</p>
+  <nav class="c-4-9 small nav" aria-label="Primary">
+    <a href="#program">01 Programm</a><a href="#archive">02 Archiv</a><a href="#subscribe">03 Abonnement</a>
+  </nav>
+  <button type="button" class="c-10-12 grid-toggle" id="gridToggle">Raster zeigen / Show grid</button>
+</header>
+<div class="grid-overlay" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<main id="main">
+  <section class="cover grid" aria-labelledby="title">
+    <h1 id="title" class="c-1-9 title"><span>Raster und</span><span>Ordnung</span><span class="fr">Trame et ordre</span><span class="en">Grid and Order</span></h1>
+    <div class="c-10-12 issue" aria-label="Issue 24 and 25"><span>24</span><span>25</span></div>
+    <p class="c-1-3 small block"><b>Die Fläche</b><br>Jede Seite beginnt mit einer Teilung. Zwölf Spalten, ein Grundlinienraster von acht Punkten, nichts dazwischen.</p>
+    <p class="c-4-6 small block"><b>La surface</b><br>Chaque page commence par une division. Douze colonnes, une ligne de base de huit points, rien entre les deux.</p>
+    <p class="c-7-9 small block"><b>The surface</b><br>Every page starts with a division. Twelve columns, an eight-point baseline, nothing in between.</p>
+    <div class="c-10-12 bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section id="program" class="grid section" aria-labelledby="prog-h">
+    <h2 id="prog-h" class="c-1-3 h2"><span class="num">01</span>Programm<br>Programme</h2>
+    <div class="c-4-12">
+      <div class="tabs" role="tablist" aria-label="Day">
+        <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Tag 1 / Mo 14.06</button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Tag 2 / Di 15.06</button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Tag 3 / Mi 16.06</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1">
+        <table>
+          <caption class="vh">Day 1 program</caption>
+          <thead><tr><th scope="col">Zeit</th><th scope="col">Thema / Topic</th><th scope="col">Raum</th><th scope="col" class="r">Plätze</th></tr></thead>
+          <tbody>
+            <tr><td>09.00</td><td>Die Spalte als Maß</td><td>A</td><td class="r">120</td></tr>
+            <tr><td>10.30</td><td>Typographie ohne Schmuck</td><td>B</td><td class="r">064</td></tr>
+            <tr><td>14.00</td><td>The asymmetric page</td><td>A</td><td class="r">120</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <table><caption class="vh">Day 2 program</caption>
+          <thead><tr><th scope="col">Zeit</th><th scope="col">Thema / Topic</th><th scope="col">Raum</th><th scope="col" class="r">Plätze</th></tr></thead>
+          <tbody><tr><td>09.00</td><td>Le blanc comme élément</td><td>C</td><td class="r">048</td></tr><tr><td>11.00</td><td>Numbers before words</td><td>A</td><td class="r">120</td></tr></tbody></table>
+      </div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <table><caption class="vh">Day 3 program</caption>
+          <thead><tr><th scope="col">Zeit</th><th scope="col">Thema / Topic</th><th scope="col">Raum</th><th scope="col" class="r">Plätze</th></tr></thead>
+          <tbody><tr><td>10.00</td><td>Plakat und System</td><td>B</td><td class="r">064</td></tr><tr><td>15.00</td><td>Critique ouverte</td><td>A</td><td class="r">120</td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive" class="grid section" aria-labelledby="arc-h">
+    <h2 id="arc-h" class="c-1-3 h2"><span class="num">02</span>Archiv<br>Archives</h2>
+    <article class="c-4-6 card"><span class="big">19</span><h3>Messe und Maßstab</h3><p class="small">Ausstellungsgrafik zwischen Raum und Fläche.</p></article>
+    <article class="c-7-9 card"><span class="big">21</span><h3>Le chiffre seul</h3><p class="small">Quand le nombre devient l'image principale.</p></article>
+    <article class="c-10-12 card"><span class="big">23</span><h3>Objective signs</h3><p class="small">Pictograms for transit, built on one module.</p></article>
+  </section>
+
+  <section id="subscribe" class="grid section" aria-labelledby="sub-h">
+    <h2 id="sub-h" class="c-1-3 h2"><span class="num">03</span>Abonnement<br>Subscription</h2>
+    <form class="c-4-9 form" id="subForm" novalidate>
+      <label for="name">Name / Nom</label><input id="name" name="name" autocomplete="name" required>
+      <label for="mail">E-Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required>
+      <fieldset><legend>Sprache / Langue / Language</legend>
+        <label class="opt"><input type="radio" name="lang" value="de" checked> DE</label>
+        <label class="opt"><input type="radio" name="lang" value="fr"> FR</label>
+        <label class="opt"><input type="radio" name="lang" value="en"> EN</label>
+      </fieldset>
+      <div class="actions"><button type="submit" class="btn">Bestellen / Order</button><button type="reset" class="btn ghost">Zurück</button></div>
+      <p class="small status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+    <p class="c-10-12 small aside">4 Ausgaben jährlich<br>4 numéros par an<br>4 issues per year<br><br><b class="price">CHF 48</b></p>
+  </section>
+</main>
+<footer class="grid foot"><p class="c-1-6 small">Raster und Ordnung — Ausgabe 24/25</p><p class="c-7-12 small">Gesetzt in Grotesk. Keine Ornamente.</p></footer>
+
+<script src="../shared/js/example-interactions.js"></script>
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="assets/18_swiss_design/swiss.js"></script>
+<script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

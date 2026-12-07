@@ -53,11 +53,11 @@ export default {
   trend_slide_6: "Soft shapes and playful dimension. Interfaces with a little warmth.",
   trend_slide_1: "Less decoration. More clarity. Color and form in perfect balance.",
   trend_slide_13: "Organic curves and flowing shapes. A rhythm inspired by nature.",
-  trend_hero_title: "One screen.<br><span>Fifteen possibilities.</span>",
+  trend_hero_title: "One screen.<br><span>Twenty-one possibilities.</span>",
   trend_hero_subtitle: "Texture and light. Color and motion.<br>Find a style for your next screen.",
   trend_collection_title: "Different feelings. Shared possibilities.",
   trend_collection_desc: "Follow your mood. Find a style that feels like you.",
-  trend_header_title: "15 Modern Design Trends",
+  trend_header_title: "21 Modern Design Trends",
   trend_header_subtitle:
     "Explore live interactive demonstrations of 15 iconic UI design trends from Skeuomorphism to Kinetic Typography.",
   trend_card_explore: "Explore Style",
@@ -77,6 +77,14 @@ export default {
   trend_card_13: "Isometric views bring an architectural sense of space to flat interfaces.",
   trend_card_14: "Organic curves, blobs, and fluid rhythms inspired by nature.",
   trend_card_15: "Small, immediate motion feedback for a user's action.",
+  trend_card_16: "Quiet space, restrained type, and a single point of focus.",
+  trend_card_17: "Layered collage, oversized type, and hand-drawn marks pushed to full density.",
+  trend_card_18:
+    "Modular grids, grotesk type, and flush-left order: the International Typographic Style.",
+  trend_card_19: "Levitating objects and dreamlike landscapes that bend the rules of reality.",
+  trend_card_20:
+    "Engraved classical illustration and serif type, re-set as modern editorial design.",
+  trend_card_21: "Stamp-edged photos, tape, and handwritten notes arranged like a travel journal.",
   hub_eyebrow: "EXPLORE & LEARN",
   hub_title: "What would you like to explore?",
   home_preview_hint: "Hover or hold to see inside",

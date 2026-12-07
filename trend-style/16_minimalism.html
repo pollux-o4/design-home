@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimalism — Atelier Quiet</title>
+<link rel="stylesheet" href="assets/16_minimalism/minimalism.css">
+</head>
+<body data-theme="stone">
+<div class="version-switcher" data-theme-switcher role="group" aria-label="Theme">
+  <span class="vs-label">Theme</span>
+  <button type="button" class="version-btn" data-theme-value="stone">Stone</button>
+  <button type="button" class="version-btn" data-theme-value="paper">Paper</button>
+  <button type="button" class="version-btn" data-theme-value="noir">Noir</button>
+  <button type="button" class="version-btn" data-theme-value="sage">Sage</button>
+</div>
+
+<header class="site-nav">
+  <a class="brand" href="#top">Atelier&nbsp;Quiet</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#top" aria-current="page">Studio</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <span class="nav-meta">Seoul — Kyoto</span>
+</header>
+
+<main id="top">
+  <section class="poster" aria-labelledby="hero-title">
+    <p class="kicker"><span>No. 16</span><span>Interior Studio</span><span>Est. 2014</span></p>
+    <h1 id="hero-title" class="headline">Happy <span class="bracket"><span>Space</span></span></h1>
+    <div class="sculpture" aria-hidden="true">
+      <svg viewBox="0 0 600 340" focusable="false">
+        <defs>
+          <linearGradient id="g-seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-hi"/><stop offset="1" class="s-mid"/></linearGradient>
+          <linearGradient id="g-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-mid"/><stop offset="1" class="s-lo"/></linearGradient>
+        </defs>
+        <ellipse cx="300" cy="300" rx="230" ry="8" class="shadow"/>
+        <path d="M90 150 Q90 108 140 108 H460 Q510 108 510 150 V210 H90 Z" fill="url(#g-back)"/>
+        <rect x="70" y="190" width="460" height="70" rx="34" fill="url(#g-seat)"/>
+        <rect x="56" y="160" width="70" height="110" rx="35" fill="url(#g-back)"/>
+        <rect x="474" y="160" width="70" height="110" rx="35" fill="url(#g-back)"/>
+        <line x1="300" y1="196" x2="300" y2="254" class="seam"/>
+        <rect x="150" y="258" width="3" height="40" class="leg"/><rect x="447" y="258" width="3" height="40" class="leg"/>
+        <circle cx="560" cy="80" r="26" class="orb"/>
+      </svg>
+    </div>
+    <div class="columns">
+      <p><strong>Calm by design.</strong> We remove until a room can breathe — then place one object with intent.</p>
+      <p><strong>Material honesty.</strong> Limewash, travertine, oiled oak. Surfaces that age quietly and keep their warmth.</p>
+      <p><strong>Light first.</strong> Every plan begins with where the morning falls, not where the furniture goes.</p>
+    </div>
+    <hr class="rule">
+  </section>
+
+  <section id="projects" class="kit" aria-labelledby="kit-title">
+    <h2 id="kit-title" class="section-title"><span class="idx">01</span> Selected rooms</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="card-art art-a" aria-hidden="true"></div>
+        <p class="card-meta">Residence · 2025</p>
+        <h3>Hannam Apartment</h3>
+        <p>A 92 m² home reduced to three materials and one long window seat.</p>
+        <a class="link" href="#projects">View project <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <div class="card-art art-b" aria-hidden="true"></div>
+        <p class="card-meta">Hospitality · 2024</p>
+        <h3>Teahouse Ryo</h3>
+        <p>Paper screens and a single cedar counter for eight guests.</p>
+        <a class="link" href="#projects">View project <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="card">
+        <div class="card-art art-c" aria-hidden="true"></div>
+        <p class="card-meta">Retail · 2024</p>
+        <h3>Gallery Mute</h3>
+        <p>An unlit plinth, a skylight, and the patience to let it work.</p>
+        <a class="link" href="#projects">View project <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="kit contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title"><span class="idx">02</span> Begin a room</h2>
+    <form class="form" novalidate>
+      <label for="email">Email address</label>
+      <div class="field">
+        <input id="email" name="email" type="email" placeholder="you@studio.com" autocomplete="email" required>
+        <button type="submit" class="btn btn-primary">Request consultation</button>
+      </div>
+      <p class="hint" id="form-status" role="status" aria-live="polite">We reply within two working days.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost">Download portfolio</button>
+        <button type="button" class="btn btn-text">Read the journal</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot"><span>Atelier Quiet</span><span>Less, but warmer.</span></footer>
+
+<script src="../shared/js/example-interactions.js"></script>
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="assets/16_minimalism/minimalism.js"></script>
+<script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>
