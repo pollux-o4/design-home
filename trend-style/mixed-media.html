@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mixed Media — Collage Zine</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/mixed-media/mixed_media.css">
+</head>
+<body data-theme="studio">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Mixed media palette">
+    <span class="vs-label">Layer</span>
+    <button class="version-btn" data-theme-value="studio">Studio</button>
+    <button class="version-btn" data-theme-value="zine">Zine</button>
+    <button class="version-btn" data-theme-value="gallery">Gallery</button>
+  </div>
+
+  <header class="mm-nav">
+    <a class="mm-brand" href="#poster">ZINE <span>36</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Collage</a></li>
+        <li><a href="#layers">Layers</a></li>
+        <li><a href="#submit">Submit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mm-poster" id="poster" aria-labelledby="mm-title">
+      <div class="mm-grain" aria-hidden="true"></div>
+
+      <div class="mm-top">
+        <span>CUT + PASTE // ISSUE 36</span>
+        <span>GRAPHITE &middot; ACRYLIC &middot; NEWSPRINT</span>
+      </div>
+
+      <svg class="mm-collage" viewBox="0 0 560 440" role="img" aria-label="Grayscale layered figure with violet paint swashes and loose pencil sketch strokes">
+        <defs>
+          <pattern id="mm-dot-grain" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.9" fill="#111" opacity="0.25" />
+          </pattern>
+        </defs>
+        <path class="mm-swash" d="M40 160 Q180 95 340 155 T520 130 L505 205 Q350 235 190 195 T55 220 Z" />
+        <path class="mm-swash-2" d="M120 295 Q280 250 460 315 L445 365 Q270 310 110 345 Z" />
+        <g class="mm-figure">
+          <path d="M210 300 L145 420 H415 L350 300 Z" fill="#4a4a4a" />
+          <path d="M232 95 C255 62 315 64 336 98 C354 126 350 184 332 224 C320 252 312 272 308 302 L248 306 C252 276 254 256 258 242 C242 238 230 220 226 198 C220 172 220 124 232 95 Z" fill="#7a7a7a" />
+          <path d="M286 68 C320 74 348 106 348 164 C348 220 326 266 308 302 L278 304 C290 245 298 165 286 68 Z" fill="#3a3a3a" />
+          <path d="M210 300 L145 420 H415 L350 300 Z" fill="url(#mm-dot-grain)" />
+        </g>
+        <g class="mm-sketch" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+          <path d="M225 90 C252 54 322 58 344 96 C362 128 358 192 336 232" />
+          <path d="M236 148 Q266 138 292 148 M242 184 Q264 192 286 184" />
+          <path d="M136 420 L206 294 M354 294 L424 420" />
+          <path d="M90 110 L165 88 M410 84 L485 112" stroke-dasharray="6 4" />
+        </g>
+      </svg>
+
+      <h1 class="mm-headline" id="mm-title">MIXED<br>MEDIA</h1>
+
+      <div class="mm-bottom">
+        <span>HAND-TORN LAYERS</span>
+        <button class="mm-btn" id="mm-shuffle" type="button">Shift Layers</button>
+      </div>
+    </section>
+
+    <section class="mm-ui" id="layers" aria-label="Layer notes and submission">
+      <article class="mm-card">
+        <p class="mm-kicker">LAYER 01 // COLLAGE</p>
+        <h2>Graphite &amp; Swash</h2>
+        <p>Grayscale halftone figure overlaid with loose pencil contours, violet acrylic swashes, and condensed red type.</p>
+        <p class="mm-status" id="mm-status" role="status" aria-live="polite">STACK: 4 LAYERS</p>
+      </article>
+
+      <form class="mm-form" id="submit" aria-labelledby="mm-form-h">
+        <h2 id="mm-form-h">Submit a Zine Spread</h2>
+        <label for="mm-title-in">Spread Title</label>
+        <input id="mm-title-in" name="title" placeholder="Issue 37 — Torn Paper" required>
+        <label for="mm-medium">Primary Medium</label>
+        <select id="mm-medium" name="medium">
+          <option>Acrylic + Graphite</option>
+          <option>Newsprint + Ink</option>
+        </select>
+        <button class="mm-btn" type="submit">Pin Spread</button>
+        <p class="mm-status" id="mm-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="mm-foot">
+    <p>ZINE 36 &middot; MIXED MEDIA COLLAGE POSTER</p>
+  </footer>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/mixed-media/mixed_media.js"></script>
+</body>
+</html>

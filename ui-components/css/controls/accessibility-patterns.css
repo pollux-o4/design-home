@@ -169,3 +169,68 @@
 .a11y-contrast-result [data-pass="true"] {
   color: var(--ui-success);
 }
+
+.a11y-scheme-picker {
+  display: flex;
+  gap: 6px;
+}
+.a11y-scheme-picker [aria-checked="true"] {
+  background: var(--ui-text);
+  color: var(--ui-surface);
+}
+/* Each scheme swaps role tokens; dark raises surfaces with lighter tones instead of shadows. */
+.a11y-scheme-preview {
+  --scheme-bg: #fbfbfd;
+  --scheme-raised: #ffffff;
+  --scheme-text: #1d1d1f;
+  --scheme-muted: #6e6e73;
+  --scheme-accent: #0066cc;
+  --scheme-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  display: grid;
+  gap: 10px;
+  border-radius: 18px;
+  padding: 24px;
+  background: var(--scheme-bg);
+  color: var(--scheme-text);
+  border: 1px solid color-mix(in srgb, var(--scheme-text) 10%, transparent);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.a11y-scheme-preview[data-resolved="dark"] {
+  --scheme-bg: #121214;
+  --scheme-raised: #222226;
+  --scheme-text: #ececf1;
+  --scheme-muted: #a1a1aa;
+  --scheme-accent: #6cb4ff;
+  --scheme-shadow: none;
+  color-scheme: dark;
+}
+.a11y-scheme-preview p {
+  color: var(--scheme-muted);
+}
+.a11y-scheme-raised {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--scheme-raised);
+  box-shadow: var(--scheme-shadow);
+  font-size: 13px;
+}
+.a11y-scheme-action {
+  justify-self: start;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  background: var(--scheme-accent);
+  color: var(--scheme-bg);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-scheme-preview {
+    transition: none;
+  }
+}

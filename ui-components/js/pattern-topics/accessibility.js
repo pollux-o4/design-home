@@ -32,8 +32,8 @@ export default {
     {
       id: "visual",
       title: "읽기와 시각적 표현",
-      desc: "글자 200% 확대와 실제 색 대비를 확인합니다.",
-      ids: ["a11y-text-scale", "a11y-contrast"],
+      desc: "글자 확대, 색 대비, 다크 모드 색 체계를 확인합니다.",
+      ids: ["a11y-text-scale", "a11y-contrast", "a11y-color-scheme"],
     },
   ],
 };

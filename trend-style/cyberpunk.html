@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberpunk — Neon Dystopian City Poster</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/cyberpunk/cyberpunk.css">
+</head>
+<body data-theme="neon-cyan">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Cyberpunk palette">
+    <span class="vs-label">District</span>
+    <button class="version-btn" data-theme-value="neon-cyan">Cyan</button>
+    <button class="version-btn" data-theme-value="acid-lime">Acid</button>
+    <button class="version-btn" data-theme-value="crimson-net">Crimson</button>
+  </div>
+
+  <header class="cp-nav">
+    <a class="cp-brand" href="#poster">SECTOR <span>09-A</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Alley</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#uplink">Uplink</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cp-poster" id="poster" aria-labelledby="cp-title">
+      <div class="cp-sky-glow" aria-hidden="true"></div>
+      <div class="cp-rain" aria-hidden="true"></div>
+      <div class="cp-scanlines" aria-hidden="true"></div>
+
+      <!-- Layered dystopian city skyline & alley -->
+      <svg class="cp-city" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Rain-soaked neon dystopian city alley with layered skyscrapers and vertical signage">
+        <defs>
+          <linearGradient id="cp-bldg-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b101d" />
+            <stop offset="100%" stop-color="#04070e" />
+          </linearGradient>
+          <linearGradient id="cp-bldg-mid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0e1526" />
+            <stop offset="100%" stop-color="#050811" />
+          </linearGradient>
+          <linearGradient id="cp-wet-floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#060913" stop-opacity="0.92" />
+            <stop offset="45%" stop-color="#090e1c" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#03050a" stop-opacity="1" />
+          </linearGradient>
+          <linearGradient id="cp-reflect-cyan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.5" />
+            <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="cp-reflect-mag" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.52" />
+            <stop offset="55%" stop-color="var(--accent-2)" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Far skyline -->
+        <g fill="url(#cp-bldg-far)" opacity="0.88">
+          <rect x="60" y="130" width="110" height="470" />
+          <rect x="190" y="75" width="95" height="525" />
+          <rect x="310" y="165" width="130" height="435" />
+          <rect x="470" y="110" width="90" height="490" />
+          <rect x="640" y="140" width="110" height="460" />
+          <rect x="780" y="65" width="105" height="535" />
+          <rect x="910" y="150" width="120" height="450" />
+          <rect x="1050" y="105" width="110" height="495" />
+          <line x1="238" y1="25" x2="238" y2="75" stroke="var(--accent)" stroke-width="2" opacity="0.6" />
+          <line x1="832" y1="18" x2="832" y2="65" stroke="var(--accent-2)" stroke-width="2" opacity="0.6" />
+        </g>
+
+        <!-- Mid-ground alley walls -->
+        <g fill="url(#cp-bldg-mid)">
+          <polygon points="0,40 280,140 280,600 0,600" />
+          <polygon points="1200,30 910,145 910,600 1200,600" />
+          <rect x="260" y="190" width="135" height="410" />
+          <rect x="805" y="175" width="135" height="425" />
+        </g>
+
+        <!-- Window grids -->
+        <g fill="var(--accent)" opacity="0.22">
+          <rect x="290" y="220" width="14" height="8" /><rect x="320" y="220" width="14" height="8" />
+          <rect x="290" y="246" width="14" height="8" /><rect x="350" y="246" width="14" height="8" />
+          <rect x="320" y="280" width="14" height="8" /><rect x="350" y="280" width="14" height="8" />
+          <rect x="830" y="205" width="14" height="8" /><rect x="860" y="205" width="14" height="8" />
+          <rect x="860" y="235" width="14" height="8" /><rect x="890" y="235" width="14" height="8" />
+        </g>
+        <g fill="var(--accent-2)" opacity="0.25">
+          <rect x="495" y="145" width="10" height="6" /><rect x="515" y="145" width="10" height="6" />
+          <rect x="670" y="175" width="10" height="6" /><rect x="695" y="175" width="10" height="6" />
+        </g>
+
+        <!-- Wet street & mirrored neon reflections -->
+        <rect x="0" y="565" width="1200" height="155" fill="url(#cp-wet-floor)" />
+        <line x1="0" y1="565" x2="1200" y2="565" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.5" />
+        <rect x="145" y="568" width="54" height="145" fill="url(#cp-reflect-mag)" />
+        <rect x="340" y="568" width="42" height="135" fill="url(#cp-reflect-cyan)" />
+        <rect x="560" y="568" width="80" height="150" fill="url(#cp-reflect-mag)" opacity="0.65" />
+        <rect x="820" y="568" width="48" height="140" fill="url(#cp-reflect-cyan)" />
+        <rect x="985" y="568" width="56" height="145" fill="url(#cp-reflect-mag)" />
+      </svg>
+
+      <!-- Vertical neon signage blocks (original invented text) -->
+      <div class="cp-sign cp-sign-left" aria-hidden="true">
+        <span class="cp-sign-tag">ARCADE // 09</span>
+        <span class="cp-sign-tag cp-sign-mag">NOCTIS-MALL</span>
+      </div>
+      <div class="cp-sign cp-sign-right" aria-hidden="true">
+        <span class="cp-sign-tag cp-sign-mag">VOLT-LAB</span>
+        <span class="cp-sign-tag">SUB-SECTOR 7</span>
+      </div>
+
+      <div class="cp-meta-tl">
+        <span>DISTRICT // 09-ALLEY</span>
+        <span>PRECIP // 94% ACID</span>
+      </div>
+      <div class="cp-meta-tr">
+        <span class="cp-status" id="cp-status">GRID: OVERLOAD</span>
+        <span>HIGH TECH · LOW LIFE</span>
+      </div>
+
+      <div class="cp-center-lockup">
+        <p class="cp-kicker">RAIN-SOAKED LOWER LEVEL // 2099</p>
+        <h1 class="cp-headline" id="cp-title">CYBER<span>PUNK</span></h1>
+        <p class="cp-subline">HIGH TECH &middot; LOW LIFE &middot; NEON DYSTOPIAN ALLEY</p>
+      </div>
+
+      <div class="cp-micro-left">
+        <p class="cp-kicker">STREET TELEMETRY</p>
+        <ul class="cp-log">
+          <li>01 // NEON GRID SURGE</li>
+          <li>02 // WET ASPHALT REFLECT</li>
+          <li>03 // ACID RAINFALL ACTIVE</li>
+        </ul>
+      </div>
+
+      <div class="cp-micro-right">
+        <p class="cp-kicker">SECTOR POWER</p>
+        <p class="cp-metric">98.4<span>%</span></p>
+        <button class="cp-btn" id="cp-pulse" type="button">Surge Grid</button>
+      </div>
+
+      <div class="cp-band">
+        <p>HIGH TECH LOW LIFE &middot; SECTOR 09-A ALLEY &middot; 2099</p>
+      </div>
+    </section>
+
+    <section class="cp-ui" id="terminal" aria-label="Terminal access">
+      <article class="cp-ticket">
+        <div class="cp-ticket-main">
+          <p class="cp-kicker">TRANSIT PASS</p>
+          <h2>Sector 09 Alleyway</h2>
+          <dl>
+            <div><dt>Level</dt><dd>Sub-09</dd></div>
+            <div><dt>Gate</dt><dd>4430</dd></div>
+            <div><dt>Grid</dt><dd>Neon-AC</dd></div>
+          </dl>
+        </div>
+        <div class="cp-ticket-stub">
+          <span>PASS</span>
+          <strong>2099</strong>
+        </div>
+      </article>
+
+      <form class="cp-form" id="uplink" aria-labelledby="cp-form-h">
+        <h2 id="cp-form-h">Request Alleyway Pass</h2>
+        <label for="cp-handle">Runner Handle</label>
+        <input id="cp-handle" name="handle" placeholder="OP-09-KAI" required>
+        <label for="cp-channel">Transit Route</label>
+        <select id="cp-channel" name="channel">
+          <option>Sub-level 01 · Neon Arcade</option>
+          <option>Sub-level 04 · Rain Conduit</option>
+        </select>
+        <button class="cp-btn" type="submit">Issue Pass</button>
+        <p class="cp-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="cp-foot">
+    <p>SECTOR 09-A &middot; NEON DYSTOPIAN CITY POSTER</p>
+  </footer>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/cyberpunk/cyberpunk.js"></script>
+</body>
+</html>

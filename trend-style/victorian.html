@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victorian — Engraved Letterpress</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/victorian/victorian.css">
+</head>
+<body data-theme="parchment">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Victorian paper">
+    <span class="vs-label">Press</span>
+    <button class="version-btn" data-theme-value="parchment">Parchment</button>
+    <button class="version-btn" data-theme-value="sepia">Sepia</button>
+    <button class="version-btn" data-theme-value="midnight">Midnight</button>
+  </div>
+
+  <header class="vic-nav">
+    <a class="vic-brand" href="#poster">ALBION <em>PRESS</em></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Broadside</a></li>
+        <li><a href="#foundry">Foundry</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="vic-poster" id="poster" aria-labelledby="vic-title">
+      <div class="vic-grain" aria-hidden="true"></div>
+
+      <svg class="vic-corner tl" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76 V18 Q4 4 18 4 H76 M14 64 V24 Q14 14 24 14 H64 M26 42 Q26 26 42 26" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="14" cy="14" r="3" fill="currentColor" /></svg>
+      <svg class="vic-corner tr" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76 V18 Q4 4 18 4 H76 M14 64 V24 Q14 14 24 14 H64 M26 42 Q26 26 42 26" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="14" cy="14" r="3" fill="currentColor" /></svg>
+      <svg class="vic-corner bl" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76 V18 Q4 4 18 4 H76 M14 64 V24 Q14 14 24 14 H64 M26 42 Q26 26 42 26" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="14" cy="14" r="3" fill="currentColor" /></svg>
+      <svg class="vic-corner br" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76 V18 Q4 4 18 4 H76 M14 64 V24 Q14 14 24 14 H64 M26 42 Q26 26 42 26" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="14" cy="14" r="3" fill="currentColor" /></svg>
+
+      <div class="vic-ribbon">
+        <span>ESTABLISHED MDCCCLXXXIV &middot; LONDON</span>
+      </div>
+
+      <h1 class="vic-headline" id="vic-title">
+        <span class="vic-h-top">IMPERIAL</span>
+        <span class="vic-h-mid">STEAM</span>
+        <span class="vic-h-bot">FOUNDRY</span>
+      </h1>
+
+      <svg class="vic-machine" viewBox="0 0 520 280" role="img" aria-label="Hatched engraving of a Victorian steam press">
+        <defs>
+          <pattern id="vic-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+          </pattern>
+        </defs>
+        <rect x="40" y="220" width="440" height="24" fill="url(#vic-hatch)" stroke="currentColor" stroke-width="2.5" />
+        <rect x="90" y="90" width="26" height="130" fill="url(#vic-hatch)" stroke="currentColor" stroke-width="2.5" />
+        <rect x="404" y="90" width="26" height="130" fill="url(#vic-hatch)" stroke="currentColor" stroke-width="2.5" />
+        <rect x="70" y="68" width="380" height="24" fill="var(--surface)" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="260" cy="154" r="68" fill="var(--surface)" stroke="currentColor" stroke-width="3" />
+        <circle cx="260" cy="154" r="54" fill="url(#vic-hatch)" stroke="currentColor" stroke-width="2" />
+        <circle cx="260" cy="154" r="14" fill="var(--surface)" stroke="currentColor" stroke-width="2.5" />
+        <path d="M260 86 V222 M192 154 H328 M212 106 L308 202 M308 106 L212 202" stroke="currentColor" stroke-width="2.5" />
+        <rect x="132" y="138" width="52" height="32" fill="url(#vic-hatch)" stroke="currentColor" stroke-width="2" />
+        <rect x="336" y="138" width="52" height="32" fill="url(#vic-hatch)" stroke="currentColor" stroke-width="2" />
+      </svg>
+
+      <div class="vic-stack">
+        <p class="vic-italic">Warranted Copperplate &amp; Woodblock</p>
+        <p class="vic-condensed">DOUBLE-CYLINDER ROTARY PRESSES &middot; PATENTED 1884</p>
+      </div>
+    </section>
+
+    <section class="vic-ui" id="foundry" aria-label="Foundry catalogue and order">
+      <article class="vic-card">
+        <p class="vic-kicker">PLATE I &middot; SPECIMEN</p>
+        <h2>Copperplate &amp; Rule</h2>
+        <p>Hand-cut brass rules, hatched machinery plates, and dense stacked display types for industrial broadsides.</p>
+        <button class="vic-btn" id="vic-stamp" type="button">Pull Proof</button>
+        <p class="vic-status" id="vic-status" role="status" aria-live="polite">PRESS: READY</p>
+      </article>
+
+      <form class="vic-form" id="order" aria-labelledby="vic-form-h">
+        <h2 id="vic-form-h">Commission a Broadside</h2>
+        <label for="vic-firm">Firm Name</label>
+        <input id="vic-firm" name="firm" placeholder="Messrs. Whitmore &amp; Sons" required>
+        <label for="vic-stock">Paper Stock</label>
+        <select id="vic-stock" name="stock">
+          <option>Rag Laid 180gsm</option>
+          <option>Tinted Newsprint</option>
+        </select>
+        <button class="vic-btn" type="submit">Enter Ledger</button>
+        <p class="vic-status" id="vic-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="vic-foot">
+    <p>ALBION PRESS &middot; ENGRAVED LETTERPRESS BROADSIDE</p>
+  </footer>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/victorian/victorian.js"></script>
+</body>
+</html>
