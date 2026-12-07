@@ -4,62 +4,154 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Conceptual Sketch — Ink &amp; Paper Table</title>
-    <link rel="stylesheet" href="../shared/css/trend-controls.css">
-    <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
   <link rel="stylesheet" href="assets/23_conceptual_sketch/conceptual-sketch.css">
 </head>
 <body data-theme="ivory">
   <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Paper tone">
     <span class="vs-label">Ink</span>
-    <button class="version-btn" data-theme-value="ivory">Ivory</button>
-    <button class="version-btn" data-theme-value="charcoal">Charcoal</button>
-    <button class="version-btn" data-theme-value="blueprint">Draft</button>
+    <button type="button" class="version-btn" data-theme-value="ivory">Ivory</button>
+    <button type="button" class="version-btn" data-theme-value="charcoal">Charcoal</button>
+    <button type="button" class="version-btn" data-theme-value="blueprint">Draft</button>
   </div>
 
   <main class="poster-frame">
-    <aside class="rail rail-left" aria-hidden="true">
-      <span>STUDIO TABLE</span>
-      <span>19:30</span>
-      <span>TWO GLASSES</span>
-    </aside>
+    <header class="poster-top">
+      <span class="kicker">NO. 23 · CONCEPTUAL SKETCH</span>
+      <span class="kicker">STUDIO TABLE · 19:30</span>
+      <span class="kicker">INK ON COTTON · EDITION 04</span>
+    </header>
 
-    <section class="canvas" aria-labelledby="sketch-title">
-      <svg class="sketch-svg" viewBox="0 0 420 460" role="img" aria-label="Hand-drawn ink sketch of a bistro table with carafe and glasses">
-        <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M90 130 C110 45, 225 45, 245 130"/>
-          <path d="M120 128 C132 72, 200 72, 212 128"/>
-          <path d="M26 200 L394 176"/>
-          <path d="M40 200 L22 420 M110 195 L88 420 M180 190 L165 420 M250 185 L245 420 M325 180 L335 420"/>
-          <path d="M58 64 L58 242 C58 252, 98 252, 98 242 L98 118 C98 94, 84 82, 84 64 Z"/>
-          <path d="M150 142 L206 142 C204 198, 152 198, 150 142 Z"/>
-          <path d="M178 192 L178 260 M154 260 L202 260"/>
-          <path d="M258 176 L316 176 C314 236, 260 236, 258 176 Z"/>
-          <path d="M287 228 L287 302 M260 302 L314 302"/>
-          <path d="M254 44 C264 78, 294 94, 286 122 C280 140, 266 150, 276 168" stroke-width="2.6"/>
-          <ellipse cx="145" cy="348" rx="68" ry="44"/>
-          <path d="M208 286 L246 364" stroke-width="3.2"/>
-        </g>
-        <g fill="var(--accent-ink)" opacity="0.22">
-          <path d="M154 166 Q178 158 202 166 Q194 190 178 190 Q162 190 154 166 Z"/>
-          <path d="M262 204 Q287 196 312 204 Q304 226 287 226 Q270 226 262 204 Z"/>
-        </g>
-      </svg>
+    <section class="poster-stage" aria-labelledby="sketch-title">
+      <aside class="rail rail-left" aria-hidden="true">
+        <span>STUDIO TABLE</span>
+        <span>19:30</span>
+        <span>TWO GLASSES</span>
+      </aside>
 
-      <footer class="poster-foot">
-        <div class="meta">
-          <p class="meta-title">EVENING STUDY</p>
-          <p>INK ON COTTON · NO. 23</p>
+      <div class="canvas">
+        <div class="title-lockup">
+          <p class="eyebrow">EVENING STUDY · SINGLE-LINE INK</p>
+          <h1 id="sketch-title" class="display-title">
+            <span class="line-a">À LA</span>
+            <span class="line-b">TABLE</span>
+          </h1>
         </div>
-        <h1 id="sketch-title">A LA TABLE</h1>
-        <button class="sketch-toggle" type="button" id="toggle-notes">Toggle Margin</button>
-      </footer>
-    </section>
 
-    <aside class="rail rail-right" aria-hidden="true">
-      <span>INK &amp; PAPER</span>
-      <span>EVENING</span>
-      <span>EDITION 04</span>
-    </aside>
+        <figure class="sketch-figure">
+          <svg class="sketch-svg" viewBox="0 0 820 560" role="img" aria-label="Continuous single-line ink illustration of a bistro table with carafe, two glasses, candle, and plate">
+            <defs>
+              <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="noise"/>
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0"/>
+              </filter>
+            </defs>
+
+            <!-- Subtle ink wash accents -->
+            <g class="ink-wash" aria-hidden="true">
+              <path d="M278 242 Q314 228 352 242 Q342 276 315 278 Q288 276 278 242 Z"/>
+              <path d="M482 264 Q518 250 554 264 Q544 298 518 300 Q492 298 482 264 Z"/>
+              <ellipse cx="412" cy="402" rx="92" ry="44"/>
+              <path d="M168 158 Q192 146 216 164 Q218 272 192 278 Q166 274 168 158 Z"/>
+            </g>
+
+            <!-- Continuous single-line ink drawing -->
+            <path class="continuous-line" d="
+              M 48 340
+              C 72 332, 118 326, 152 324
+              L 152 164
+              C 152 132, 174 118, 178 96
+              L 172 86
+              C 188 82, 206 82, 222 86
+              L 216 96
+              C 220 118, 242 132, 242 164
+              L 242 296
+              C 242 308, 152 308, 152 296
+              L 152 324
+              L 276 314
+              L 276 248
+              C 268 232, 266 204, 272 186
+              L 358 186
+              C 364 204, 362 232, 354 248
+              L 315 256
+              L 315 316
+              L 286 320
+              L 344 316
+              L 315 316
+              L 476 304
+              L 476 268
+              C 468 252, 466 226, 472 208
+              L 562 208
+              C 568 226, 566 252, 558 268
+              L 518 276
+              L 518 338
+              L 488 342
+              L 548 338
+              L 518 338
+              L 618 296
+              L 618 176
+              C 618 168, 636 168, 636 176
+              L 636 294
+              L 627 166
+              C 624 148, 632 136, 628 122
+              C 624 108, 638 92, 626 72
+              C 614 52, 634 36, 622 20
+              M 636 294
+              L 764 282
+              L 718 524
+              M 636 294
+              L 598 524
+              M 412 310
+              L 392 524
+              M 152 324
+              L 106 524
+              M 48 340
+              L 764 282
+              M 320 402
+              C 320 368, 504 368, 504 402
+              C 504 436, 320 436, 320 402
+              C 346 392, 386 384, 412 394
+              C 438 404, 468 386, 478 398
+              C 488 410, 442 424, 404 416
+              M 548 364
+              L 604 454
+              M 564 362
+              L 620 452
+              M 118 240
+              C 126 144, 248 136, 268 228
+              M 142 238
+              C 150 172, 226 168, 244 232
+            "/>
+
+            <!-- Margin registration & cross-hatch details -->
+            <g class="sketch-hatch" aria-hidden="true">
+              <path d="M68 356 L92 344 M74 364 L98 352 M80 372 L104 360"/>
+              <path d="M668 308 L692 296 M674 316 L698 304"/>
+              <circle cx="627" cy="146" r="18" stroke-dasharray="3 5"/>
+            </g>
+          </svg>
+          <figcaption class="sketch-caption">Fig. 01 — Continuous nib study, 0.4mm iron-gall ink on 300gsm cotton rag.</figcaption>
+        </figure>
+
+        <div class="editorial-strip">
+          <div class="note-card">
+            <span class="note-label">MARGIN NOTE</span>
+            <p>Drawn in one unbroken pass: carafe, two stems, taper candle, and the tilt of the bistro table.</p>
+          </div>
+          <div class="controls-inline">
+            <button class="sketch-toggle" type="button" id="toggle-notes">Toggle Margin</button>
+            <button class="sketch-toggle" type="button" id="toggle-nib">Nib: 0.4mm</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rail rail-right" aria-hidden="true">
+        <span>INK &amp; PAPER</span>
+        <span>EVENING</span>
+        <span>EDITION 04</span>
+      </aside>
+    </section>
   </main>
 
   <script src="../shared/js/example-interactions.js"></script>

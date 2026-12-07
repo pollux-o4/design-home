@@ -16,69 +16,104 @@
     <button class="version-btn" data-theme-value="obsidian">Obsidian</button>
   </div>
 
-  <div class="cc-layout">
-    <aside class="cc-rail" aria-label="Microtype telemetry">
-      <div class="cc-spec">
-        <p class="cc-micro-hd">ALLOY // SPEC-04</p>
-        <p class="cc-micro-copy">LIQUID METAL SURFACE // SPECULAR 0.94 // REFRACTION 1.33</p>
-      </div>
-      <div class="cc-spec">
-        <p class="cc-micro-hd">MICROTYPE MATRIX</p>
-        <div class="cc-micro-cols">
-          <span>X: 40.912<br>Y: 18.004<br>Z: 99.120</span>
-          <span>CH: 01<br>CH: 02<br>CH: 03</span>
+  <header class="cc-nav">
+    <a class="cc-brand" href="#poster">alloy // <span>32</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Matrix</a></li>
+        <li><a href="#telemetry">Telemetry</a></li>
+        <li><a href="#mint">Mint</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cc-poster" id="poster" aria-labelledby="cc-title">
+      <div class="cc-aura" aria-hidden="true"></div>
+      <div class="cc-grid-bg" aria-hidden="true"></div>
+
+      <div class="cc-micro-cols">
+        <div>
+          <p class="cc-micro-hd">ALLOY // SPEC-04</p>
+          <p class="cc-micro-copy">LIQUID METAL SURFACE · SPECULAR 0.94 · REFRACTION 1.33</p>
+        </div>
+        <div>
+          <p class="cc-micro-hd">NODE // 32-CHROME</p>
+          <p class="cc-micro-copy">ZERO-VISCOSITY MESH · Y2K VECTOR SHELL · 240HZ</p>
         </div>
       </div>
-    </aside>
 
-    <main class="cc-poster">
-      <header class="cc-meta">
-        <span>SYS.CORE // 04.9</span>
-        <span id="cc-node">NODE: ALPHA-7</span>
-      </header>
+      <svg class="cc-blob" viewBox="0 0 800 480" role="img" aria-label="Liquid chrome metallic blob">
+        <defs>
+          <linearGradient id="cc-chrome-1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--chrome-hi)" />
+            <stop offset="32%" stop-color="var(--chrome-mid)" />
+            <stop offset="52%" stop-color="var(--chrome-dark)" />
+            <stop offset="76%" stop-color="var(--chrome-hi)" />
+            <stop offset="100%" stop-color="var(--chrome-mid)" />
+          </linearGradient>
+          <linearGradient id="cc-chrome-2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="var(--accent)" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="var(--chrome-dark)" stop-opacity="0.85" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#cc-chrome-1)" d="M120 220 C85 110 210 38 330 78 C430 112 520 34 645 96 C755 150 742 308 625 362 C525 408 430 356 340 398 C225 452 155 330 120 220 Z" />
+        <path fill="url(#cc-chrome-2)" opacity="0.65" d="M195 190 C175 130 265 92 340 126 C410 158 495 104 575 152 C645 194 622 290 545 318 C470 345 395 292 315 322 C240 350 212 245 195 190 Z" />
+        <ellipse cx="265" cy="145" rx="68" ry="18" transform="rotate(-18 265 145)" fill="#ffffff" opacity="0.65" />
+        <ellipse cx="560" cy="270" rx="46" ry="14" transform="rotate(24 560 270)" fill="#ffffff" opacity="0.45" />
+      </svg>
 
-      <section class="cc-chrome" aria-label="Liquid chrome blob and tech matrix">
-        <div class="cc-blob" aria-hidden="true"></div>
-        <div class="cc-qr" aria-label="Matrix block grid">
-          <span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span>
-        </div>
-      </section>
+      <h1 class="cc-headline" id="cc-title">cybercore</h1>
 
-      <div class="cc-micro-strip">
-        <span>MEM: 64TB</span>
-        <span>SYNC: 120HZ</span>
-        <span>SHADER: CHROME-V3</span>
+      <div class="cc-bottom-bar">
+        <svg class="cc-qr" viewBox="0 0 84 84" role="img" aria-label="Matrix QR code">
+          <rect width="84" height="84" fill="var(--surface)" />
+          <g fill="var(--ink)">
+            <path d="M6 6 H30 V30 H6 Z M12 12 V24 H24 V12 Z M16 16 H20 V20 H16 Z" />
+            <path d="M54 6 H78 V30 H54 Z M60 12 V24 H72 V12 Z M64 16 H68 V20 H64 Z" />
+            <path d="M6 54 H30 V78 H6 Z M12 60 V72 H24 V60 Z M16 64 H20 V68 H16 Z" />
+            <rect x="36" y="8" width="6" height="6" /><rect x="44" y="16" width="6" height="12" />
+            <rect x="36" y="36" width="12" height="12" /><rect x="54" y="38" width="8" height="6" />
+            <rect x="68" y="42" width="10" height="10" /><rect x="38" y="58" width="14" height="6" />
+            <rect x="58" y="58" width="8" height="18" /><rect x="70" y="64" width="8" height="14" />
+          </g>
+        </svg>
+        <p class="cc-band">LIQUID CHROME MATRIX &middot; SPECULAR ALLOY &middot; 2000/2026</p>
+        <button class="cc-btn" id="cc-ping" type="button">Ping Matrix</button>
       </div>
+    </section>
 
-      <section class="cc-title">
-        <h1>LIQUID_CORE</h1>
-        <p class="cc-micro">MICRO-SPEC // 48KHZ // HYPER-SURFACE</p>
-      </section>
+    <section class="cc-ui" id="telemetry" aria-label="Alloy telemetry and mint">
+      <article class="cc-card">
+        <p class="cc-micro-hd">SURFACE // 01</p>
+        <h2>Specular Chrome</h2>
+        <p>Stretched lowercase display type paired with blurred cobalt atmosphere and crisp QR telemetry.</p>
+        <p class="cc-status" id="cc-status" role="status" aria-live="polite">MESH: READY</p>
+      </article>
 
-      <footer class="cc-foot">
-        <button class="cc-btn" type="button" id="cc-cycle-btn">Cycle Node</button>
-        <span class="cc-micro">VER 3.2</span>
-      </footer>
-    </main>
+      <form class="cc-form" id="mint" aria-labelledby="cc-form-h">
+        <h2 id="cc-form-h">Register Alloy Token</h2>
+        <label for="cc-id">Matrix Handle</label>
+        <input id="cc-id" name="id" placeholder="alloy-32-x" required>
+        <label for="cc-finish">Finish</label>
+        <select id="cc-finish" name="finish">
+          <option>Mercury Silver</option>
+          <option>Cobalt Anodized</option>
+        </select>
+        <button class="cc-btn" type="submit">Compile Token</button>
+        <p class="cc-status" id="cc-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
 
-    <aside class="cc-rail" aria-label="Core diagnostics">
-      <div class="cc-spec">
-        <p class="cc-micro-hd">DIAGNOSTICS</p>
-        <p class="cc-micro-copy">HIGH-GLOSS CHROME BLOB OVER DENSE MONOSPACE MICROTYPE.</p>
-      </div>
-      <div class="cc-spec">
-        <p class="cc-micro-hd">CHECKSUM</p>
-        <p class="cc-micro-copy">0xF9A2 // 0x881C // 0x004E // VERIFIED</p>
-      </div>
-    </aside>
-  </div>
+  <footer class="cc-foot">
+    <p>ALLOY // 32 &middot; CYBERCORE MATRIX POSTER</p>
+  </footer>
 
   <script src="../shared/js/example-interactions.js"></script>
   <script src="../shared/js/theme-switcher.js"></script>
-  <script src="assets/32_cybercore/cybercore.js"></script>
   <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/32_cybercore/cybercore.js"></script>
 </body>
 </html>

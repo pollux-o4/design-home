@@ -16,77 +16,92 @@
     <button class="version-btn" data-theme-value="berry-ink">Berry</button>
   </div>
 
-  <div class="anthro-layout">
-    <aside class="anthro-rail" aria-label="Character specification">
-      <div class="anthro-card">
-        <p class="anthro-kicker">MASCOT // 01</p>
-        <p class="anthro-stat">6px</p>
-        <p class="anthro-note">Uniform ink stroke weight across all flat geometric limbs and props.</p>
-      </div>
-      <div class="anthro-card">
-        <p class="anthro-kicker">EXPRESSION</p>
-        <p class="anthro-note">Round lens eyes + curved smile path give immediate warmth at any scale.</p>
-      </div>
-    </aside>
+  <header class="an-nav">
+    <a class="an-brand" href="#poster">MASCOT <span>STUDIO</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Poster</a></li>
+        <li><a href="#sheet">Model Sheet</a></li>
+        <li><a href="#commission">Commission</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main class="anthro-poster">
-      <header class="anthro-top">
-        <span class="anthro-badge">STUDIO PAL</span>
-        <span class="anthro-mood" id="anthro-mood">Feeling: Curious</span>
-      </header>
+  <main>
+    <section class="an-poster" id="poster" aria-labelledby="an-title">
+      <div class="an-halftone" aria-hidden="true"></div>
 
-      <div class="anthro-bubble" role="note" aria-label="Mascot speech bubble">
-        <span>HEY THERE! READY TO DESIGN?</span>
+      <div class="an-top-row">
+        <span>ISSUE NO. 30</span>
+        <span>6PX INK STROKE</span>
       </div>
 
-      <section class="anthro-stage" aria-label="Cartoon mascot with glasses and waving hand">
-        <svg viewBox="0 0 360 320" role="img" aria-label="Bold flat cartoon character wearing round glasses and waving">
-          <ellipse cx="180" cy="304" rx="92" ry="10" fill="var(--ink)" opacity="0.14"/>
-          <circle cx="180" cy="166" r="108" fill="var(--char-body)" stroke="var(--ink)" stroke-width="6"/>
-          <path d="M265 126 C312 92, 336 136, 300 168 C282 184, 265 168, 265 152 Z" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
-          <path d="M95 148 C58 150, 52 192, 82 200 C96 204, 102 188, 98 174 Z" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
-          <circle cx="142" cy="142" r="30" fill="#ffffff" stroke="var(--ink)" stroke-width="6"/>
-          <circle cx="218" cy="142" r="30" fill="#ffffff" stroke="var(--ink)" stroke-width="6"/>
-          <line x1="172" y1="142" x2="188" y2="142" stroke="var(--ink)" stroke-width="6"/>
-          <circle cx="148" cy="142" r="10" fill="var(--ink)"/>
-          <circle cx="224" cy="142" r="10" fill="var(--ink)"/>
-          <circle cx="118" cy="182" r="10" fill="var(--char-hand)" opacity="0.7"/>
-          <circle cx="242" cy="182" r="10" fill="var(--char-hand)" opacity="0.7"/>
-          <path d="M144 204 Q180 236 216 204" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
-          <rect x="124" y="266" width="28" height="34" rx="12" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
-          <rect x="208" y="266" width="28" height="34" rx="12" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
-        </svg>
-      </section>
+      <h1 class="an-headline" id="an-title">HELLO<br>HUMAN</h1>
 
-      <section class="anthro-copy">
-        <h1>HELLO, HUMAN!</h1>
-        <div class="anthro-row">
-          <span>Friendly vector character system</span>
-          <button class="anthro-btn" type="button" id="anthro-wave-btn">Switch Mood</button>
-        </div>
-      </section>
-    </main>
+      <div class="an-bubble" role="note">
+        <p id="an-quip">I'm not a morning person. I'm a morning poster.</p>
+      </div>
 
-    <aside class="anthro-rail" aria-label="Palette and motion notes">
-      <div class="anthro-card">
-        <p class="anthro-kicker">PALETTE TOKENS</p>
-        <div class="anthro-swatches" aria-hidden="true">
-          <span style="background: var(--char-body)"></span>
-          <span style="background: var(--char-hand)"></span>
-          <span style="background: var(--accent)"></span>
-        </div>
-        <p class="anthro-note">High-saturation primaries grounded by deep ink outlines.</p>
+      <svg class="an-mascot" viewBox="0 0 460 480" role="img" aria-label="Large flat-shape anthropomorphic coffee cup mascot waving">
+        <ellipse cx="230" cy="442" rx="135" ry="18" fill="var(--ink)" opacity="0.16" />
+        <path class="an-limb" d="M126 248 Q64 218 56 154" />
+        <circle class="an-glove" cx="56" cy="148" r="22" />
+        <path class="an-limb" d="M334 252 Q394 278 398 338" />
+        <circle class="an-glove" cx="398" cy="346" r="22" />
+        <path class="an-limb" d="M188 372 V428 H150" />
+        <path class="an-limb" d="M272 372 V428 H310" />
+        <rect class="an-shoe" x="130" y="416" width="54" height="22" rx="11" />
+        <rect class="an-shoe" x="276" y="416" width="54" height="22" rx="11" />
+        <path class="an-cup" d="M122 148 H338 L310 374 H150 Z" />
+        <path class="an-sleeve" d="M132 224 H328 L320 296 H140 Z" />
+        <path class="an-lid" d="M104 118 H356 V148 H104 Z" />
+        <path class="an-lid-top" d="M134 90 H326 L342 118 H118 Z" />
+        <ellipse class="an-eye-bg" cx="192" cy="192" rx="22" ry="26" />
+        <ellipse class="an-eye-bg" cx="268" cy="192" rx="22" ry="26" />
+        <circle class="an-pupil" cx="196" cy="194" r="10" />
+        <circle class="an-pupil" cx="272" cy="194" r="10" />
+        <circle cx="200" cy="188" r="4" fill="#fff" />
+        <circle cx="276" cy="188" r="4" fill="#fff" />
+        <path class="an-mouth" d="M204 248 Q230 274 256 248" />
+        <circle class="an-cheek" cx="162" cy="224" r="12" />
+        <circle class="an-cheek" cx="298" cy="224" r="12" />
+      </svg>
+
+      <div class="an-bottom-row">
+        <span>FLAT GEOMETRIC CHARACTER</span>
+        <button class="an-btn" id="an-wave" type="button">Swap Quip</button>
       </div>
-      <div class="anthro-card">
-        <p class="anthro-kicker">VOICE</p>
-        <p class="anthro-note">Direct, playful speech-bubble copy with zero jargon.</p>
-      </div>
-    </aside>
-  </div>
+    </section>
+
+    <section class="an-ui" id="sheet" aria-label="Model sheet and commission">
+      <article class="an-card">
+        <p class="an-kicker">MODEL SHEET // 01</p>
+        <h2>Ink &amp; Silhouette</h2>
+        <p>Uniform 6px ink stroke, two-tone sleeve, and oversized rubber-hose gloves built for poster scale.</p>
+      </article>
+
+      <form class="an-form" id="commission" aria-labelledby="an-form-h">
+        <h2 id="an-form-h">Commission a Mascot</h2>
+        <label for="an-obj">Everyday Object</label>
+        <input id="an-obj" name="obj" placeholder="Toaster, Cassette, Desk Lamp" required>
+        <label for="an-mood">Expression</label>
+        <select id="an-mood" name="mood">
+          <option>Over-caffeinated</option>
+          <option>Politely Exhausted</option>
+        </select>
+        <button class="an-btn" type="submit">Send Brief</button>
+        <p class="an-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="an-foot">
+    <p>MASCOT STUDIO &middot; ANTHROPOMORPHIC POSTER</p>
+  </footer>
 
   <script src="../shared/js/example-interactions.js"></script>
   <script src="../shared/js/theme-switcher.js"></script>
-  <script src="assets/30_anthropomorphic/anthropomorphic.js"></script>
   <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/30_anthropomorphic/anthropomorphic.js"></script>
 </body>
 </html>

@@ -1,202 +1,240 @@
-:root {
-  --bg: #070608;
-  --panel: #0e0b10;
-  --ink: #efe6dc;
-  --accent: #b91c1c;
+:root,
+[data-theme="crimson"] {
+  --bg: #080507;
+  --surface: #12090e;
+  --ink: #f6ecee;
+  --muted: #a88890;
+  --accent: #b81d33;
+  --line: #b81d33;
+  --vs-surface: rgba(8, 5, 7, 0.94);
+  --vs-border: #b81d33;
+  --vs-ink: #a88890;
+  --vs-accent: #b81d33;
+  --vs-on-accent: #f6ecee;
 }
 
-body[data-theme="silver"] {
-  --bg: #090a0d;
-  --panel: #12141a;
-  --ink: #e5e7eb;
-  --accent: #94a3b8;
+[data-theme="silver"] {
+  --bg: #07080b;
+  --surface: #11131a;
+  --ink: #eef2f7;
+  --muted: #8f98ab;
+  --accent: #c4cddb;
+  --line: #8f98ab;
+  --vs-surface: rgba(7, 8, 11, 0.94);
+  --vs-border: #8f98ab;
+  --vs-ink: #8f98ab;
+  --vs-accent: #c4cddb;
+  --vs-on-accent: #07080b;
 }
 
-body[data-theme="violet"] {
-  --bg: #08060c;
-  --panel: #130e1c;
-  --ink: #f3e8ff;
-  --accent: #9333ea;
+[data-theme="violet"] {
+  --bg: #08050f;
+  --surface: #130b22;
+  --ink: #f2ecfa;
+  --muted: #a18cc2;
+  --accent: #8b4dff;
+  --line: #8b4dff;
+  --vs-surface: rgba(8, 5, 15, 0.94);
+  --vs-border: #8b4dff;
+  --vs-ink: #a18cc2;
+  --vs-accent: #8b4dff;
+  --vs-on-accent: #f2ecfa;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.goth-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.goth-brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.goth-brand span {
+  color: var(--accent);
+}
+
+.goth-nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
   margin: 0;
   padding: 0;
 }
 
-body {
-  min-height: 100dvh;
-  background:
-    radial-gradient(
-      circle at 50% 30%,
-      color-mix(in srgb, var(--accent) 14%, transparent),
-      transparent 60%
-    ),
-    var(--bg);
-  color: var(--ink);
-  font-family: "Georgia", "Times New Roman", serif;
-  padding: clamp(16px, 2.5vw, 32px);
-  overflow-x: hidden;
+.goth-nav a {
+  color: var(--muted);
+  text-decoration: none;
 }
 
-.goth-layout {
-  width: 100%;
-  min-height: calc(100dvh - clamp(32px, 5vw, 64px));
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(16px, 2.5vw, 32px);
-  align-items: center;
-  justify-items: center;
-}
-
-.goth-rail {
-  display: none;
-}
-
-.goth-poster {
-  width: min(100%, 440px);
-  background: var(--panel);
-  border: 2px solid var(--accent);
-  padding: 10px;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.7);
-}
-
-.goth-frame {
-  position: relative;
-  height: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: clamp(20px, 2.6vw, 28px);
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: clamp(10px, 1.5vh, 18px);
-  text-align: center;
-}
-
-.goth-filigree {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  pointer-events: none;
-}
-
-.goth-tl {
-  top: 6px;
-  left: 6px;
-}
-.goth-tr {
-  top: 6px;
-  right: 6px;
-  transform: scaleX(-1);
-}
-.goth-bl {
-  bottom: 6px;
-  left: 6px;
-  transform: scaleY(-1);
-}
-.goth-br {
-  bottom: 6px;
-  right: 6px;
-  transform: scale(-1);
-}
-
-.goth-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  letter-spacing: 0.24em;
+.goth-nav a[aria-current="page"],
+.goth-nav a:hover {
   color: var(--accent);
 }
 
-.goth-arch {
-  display: grid;
-  place-items: center;
-  min-height: 0;
+.goth-poster {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  margin: clamp(0.75rem, 2vw, 1.5rem);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+  border: 2px solid var(--line);
+  box-shadow:
+    inset 0 0 0 8px var(--bg),
+    inset 0 0 0 9px var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 1.25rem;
+  overflow: hidden;
 }
 
-.goth-arch svg {
-  width: 100%;
-  max-height: 100%;
+.goth-kicker-top {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+
+.goth-rose {
+  width: min(76vw, 330px);
   height: auto;
+  color: var(--accent);
 }
 
-.goth-title h1 {
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
-  line-height: 1.02;
-  letter-spacing: 0.14em;
-  font-weight: 700;
-  text-shadow: 0 2px 14px color-mix(in srgb, var(--accent) 45%, transparent);
+.goth-headline {
+  margin: 0;
+  font-family: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+  font-size: clamp(2.4rem, 11vw, 10.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-shadow: 0 4px 0 var(--accent);
 }
 
-.goth-sub {
-  margin-top: 8px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  font-style: italic;
-  opacity: 0.8;
+.goth-band {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  width: 100%;
+  max-width: 640px;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.goth-band p {
+  margin: 0;
+}
+
+.goth-ui {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.goth-card,
+.goth-form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+}
+
+.goth-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.goth-card h2,
+.goth-form h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+}
+
+.goth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.goth-form label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.goth-form input,
+.goth-form select {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
 }
 
 .goth-btn {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--accent);
-  padding: 8px 18px;
+  appearance: none;
+  background: var(--accent);
+  color: var(--vs-on-accent);
+  border: 1px solid var(--line);
+  padding: 0.55rem 1.1rem;
   font: inherit;
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.goth-btn:hover {
-  background: var(--accent);
-  color: #fff;
+.goth-status {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  color: var(--accent);
 }
 
-@media (min-width: 1024px) {
-  .goth-layout {
-    grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
-  }
-
-  .goth-poster {
-    height: min(calc(100dvh - 5rem), 860px);
-    width: auto;
-    aspect-ratio: 3 / 4;
-    max-width: 100%;
-  }
-
-  .goth-rail {
-    display: grid;
-    gap: 16px;
-    width: 100%;
-    max-width: 280px;
-  }
-
-  .goth-tablet {
-    background: var(--panel);
-    border: 1px solid var(--accent);
-    padding: 16px;
-    display: grid;
-    gap: 6px;
-  }
-
-  .goth-kicker {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .goth-note {
-    font-size: 13px;
-    line-height: 1.5;
-    opacity: 0.85;
-  }
+.goth-foot {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
 }
 
-.version-switcher {
-  --vs-surface: color-mix(in srgb, var(--panel) 90%, transparent);
-  --vs-ink: var(--ink);
-  --vs-accent: var(--accent);
-  --vs-on-accent: var(--ink);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

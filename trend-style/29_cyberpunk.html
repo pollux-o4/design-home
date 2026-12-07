@@ -16,14 +16,71 @@
     <button class="version-btn" data-theme-value="crimson-net">Crimson</button>
   </div>
 
-  <div class="cp-stage">
-    <aside class="cp-rail cp-rail-left" aria-label="System telemetry">
-      <div class="cp-card">
-        <p class="cp-kicker">NODE // 09-A</p>
-        <p class="cp-metric">98.4<span>%</span></p>
-        <p class="cp-desc">Neural uplink stability across sub-level relay.</p>
+  <header class="cp-nav">
+    <a class="cp-brand" href="#poster">SECTOR <span>09-A</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Signal</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#uplink">Uplink</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cp-poster" id="poster" aria-labelledby="cp-title">
+      <div class="cp-scanlines" aria-hidden="true"></div>
+      <div class="cp-noise" aria-hidden="true"></div>
+
+      <div class="cp-meta-tl">
+        <span>UNIT // 2099-X</span>
+        <span>NET // SUB-LEVEL</span>
       </div>
-      <div class="cp-card">
+      <div class="cp-meta-tr">
+        <span class="cp-status" id="cp-status">SYNC: ONLINE</span>
+        <span>LATENCY 0.4MS</span>
+      </div>
+
+      <h1 class="cp-headline" id="cp-title" data-text="NEURAL">
+        <span class="cp-glitch-r" aria-hidden="true">NEURAL</span>
+        <span class="cp-glitch-b" aria-hidden="true">NEURAL</span>
+        <span class="cp-glitch-main">NEURAL</span>
+      </h1>
+
+      <svg class="cp-portrait" viewBox="0 0 420 460" role="img" aria-label="Halftone cybernetic silhouette with visor">
+        <defs>
+          <pattern id="cp-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.4" fill="currentColor" opacity="0.55" />
+          </pattern>
+          <pattern id="cp-dots-dense" width="4" height="4" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="currentColor" opacity="0.85" />
+          </pattern>
+          <clipPath id="cp-head-clip">
+            <path d="M150 95 C175 62 245 60 272 95 C292 122 294 176 276 220 C268 240 256 262 252 298 L168 304 C172 276 174 256 178 242 C164 238 152 224 148 206 C142 184 142 132 150 95 Z" />
+          </clipPath>
+        </defs>
+        <g class="cp-sil-rgb-r" transform="translate(-5,0)" opacity="0.55">
+          <path d="M150 95 C175 62 245 60 272 95 C292 122 294 176 276 220 C268 240 256 262 252 298 L168 304 C172 276 174 256 178 242 C164 238 152 224 148 206 C142 184 142 132 150 95 Z" />
+          <path d="M168 304 L92 346 L72 440 H348 L328 346 L252 298 Z" />
+        </g>
+        <g class="cp-sil-rgb-b" transform="translate(5,0)" opacity="0.55">
+          <path d="M150 95 C175 62 245 60 272 95 C292 122 294 176 276 220 C268 240 256 262 252 298 L168 304 C172 276 174 256 178 242 C164 238 152 224 148 206 C142 184 142 132 150 95 Z" />
+          <path d="M168 304 L92 346 L72 440 H348 L328 346 L252 298 Z" />
+        </g>
+        <path class="cp-sil-base" d="M168 304 L92 346 L72 440 H348 L328 346 L252 298 Z" />
+        <path class="cp-sil-base" d="M150 95 C175 62 245 60 272 95 C292 122 294 176 276 220 C268 240 256 262 252 298 L168 304 C172 276 174 256 178 242 C164 238 152 224 148 206 C142 184 142 132 150 95 Z" />
+        <g clip-path="url(#cp-head-clip)" class="cp-halftone">
+          <rect x="130" y="55" width="175" height="255" fill="url(#cp-dots)" />
+          <path d="M210 55 H310 V310 H230 C240 230 245 150 210 55 Z" fill="url(#cp-dots-dense)" />
+        </g>
+        <path class="cp-visor" d="M144 144 H276 L266 174 H152 Z" />
+        <path class="cp-visor-glow" d="M152 154 H264" />
+        <path class="cp-collar" d="M150 318 L188 340 H232 L270 318 M132 365 H288 M168 395 H252" />
+        <circle class="cp-node" cx="120" cy="158" r="4" />
+        <path class="cp-trace" d="M64 158 H116 M276 158 H356 M320 158 L348 130 H384" />
+      </svg>
+
+      <div class="cp-micro-left">
         <p class="cp-kicker">PACKET STREAM</p>
         <ul class="cp-log">
           <li>0x4F9A // HANDSHAKE OK</li>
@@ -31,66 +88,57 @@
           <li>0x19E0 // MASK ACTIVE</li>
         </ul>
       </div>
-    </aside>
 
-    <main class="cp-poster" id="cp-poster">
-      <div class="cp-scanlines" aria-hidden="true"></div>
-      <header class="cp-head">
-        <span class="cp-tag">UNIT // 2099-X</span>
-        <span class="cp-status" id="cp-status">SYNC: ONLINE</span>
-      </header>
+      <div class="cp-micro-right">
+        <p class="cp-kicker">UPLINK</p>
+        <p class="cp-metric">98.4<span>%</span></p>
+        <button class="cp-btn" id="cp-pulse" type="button">Pulse Relay</button>
+      </div>
 
-      <section class="cp-title-top" aria-label="Primary split headline">
-        <h1 class="cp-glitch" data-text="NIGHT">NIGHT</h1>
-      </section>
+      <div class="cp-band">
+        <p>SUB-LEVEL RELAY &middot; ENCRYPTED IDENTITY &middot; 2099</p>
+      </div>
+    </section>
 
-      <section class="cp-visual" aria-label="Glitch neon geometric identity">
-        <svg viewBox="0 0 360 320" role="img" aria-label="Abstract cybernetic visor and signal bars">
-          <defs>
-            <linearGradient id="cp-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="var(--accent)"/>
-              <stop offset="100%" stop-color="var(--accent-2)"/>
-            </linearGradient>
-          </defs>
-          <rect x="20" y="20" width="320" height="280" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="12 6"/>
-          <polygon points="180,45 295,120 260,255 100,255 65,120" fill="none" stroke="url(#cp-grad)" stroke-width="4"/>
-          <rect x="95" y="128" width="170" height="36" rx="4" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2"/>
-          <line x1="80" y1="146" x2="280" y2="146" stroke="var(--accent-2)" stroke-width="3"/>
-          <rect x="115" y="190" width="40" height="8" fill="var(--accent)"/>
-          <rect x="165" y="190" width="80" height="8" fill="var(--accent-2)"/>
-          <circle cx="180" cy="92" r="10" fill="var(--accent-2)"/>
-        </svg>
-      </section>
-
-      <section class="cp-title-bottom">
-        <p class="cp-glitch cp-glitch-sub" data-text="PROTOCOL">PROTOCOL</p>
-        <p class="cp-sub">Encrypted neural link // Sector 09</p>
-      </section>
-
-      <footer class="cp-foot">
-        <button class="cp-btn" type="button" id="cp-glitch-btn">Pulse Signal</button>
-        <span class="cp-code">ID: 884-K9</span>
-      </footer>
-    </main>
-
-    <aside class="cp-rail cp-rail-right" aria-label="Editorial notes">
-      <div class="cp-card">
-        <p class="cp-kicker">FREQUENCY</p>
-        <div class="cp-bars" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
+    <section class="cp-ui" id="terminal" aria-label="Terminal access">
+      <article class="cp-ticket">
+        <div class="cp-ticket-main">
+          <p class="cp-kicker">ACCESS TOKEN</p>
+          <h2>Sector 09 Relay</h2>
+          <dl>
+            <div><dt>Node</dt><dd>09-A</dd></div>
+            <div><dt>Port</dt><dd>4430</dd></div>
+            <div><dt>Cipher</dt><dd>ED25519</dd></div>
+          </dl>
         </div>
-        <p class="cp-desc">Chromatic aberration &amp; CRT scanline grid.</p>
-      </div>
-      <div class="cp-card">
-        <p class="cp-kicker">DIRECTIVE</p>
-        <p class="cp-desc">High-contrast neon over deep obsidian void. Zero warmth, maximum signal.</p>
-      </div>
-    </aside>
-  </div>
+        <div class="cp-ticket-stub">
+          <span>ID</span>
+          <strong>2099</strong>
+        </div>
+      </article>
+
+      <form class="cp-form" id="uplink" aria-labelledby="cp-form-h">
+        <h2 id="cp-form-h">Request Uplink Key</h2>
+        <label for="cp-handle">Operator Handle</label>
+        <input id="cp-handle" name="handle" placeholder="OP-09-KAI" required>
+        <label for="cp-channel">Relay Channel</label>
+        <select id="cp-channel" name="channel">
+          <option>Sub-level 01 · Low Latency</option>
+          <option>Sub-level 04 · Ghost Route</option>
+        </select>
+        <button class="cp-btn" type="submit">Issue Key</button>
+        <p class="cp-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="cp-foot">
+    <p>SECTOR 09-A &middot; NEURAL IDENTITY POSTER</p>
+  </footer>
 
   <script src="../shared/js/example-interactions.js"></script>
   <script src="../shared/js/theme-switcher.js"></script>
-  <script src="assets/29_cyberpunk/cyberpunk.js"></script>
   <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/29_cyberpunk/cyberpunk.js"></script>
 </body>
 </html>

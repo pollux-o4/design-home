@@ -4,32 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ethereal — Liminal Haze</title>
-    <link rel="stylesheet" href="../shared/css/trend-controls.css">
-    <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
   <link rel="stylesheet" href="assets/27_ethereal/ethereal.css">
 </head>
 <body data-theme="mist">
   <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Atmosphere">
     <span class="vs-label">Haze</span>
-    <button class="version-btn" data-theme-value="mist">Mist</button>
-    <button class="version-btn" data-theme-value="dusk">Dusk</button>
-    <button class="version-btn" data-theme-value="dawn">Dawn</button>
+    <button type="button" class="version-btn" data-theme-value="mist">Mist</button>
+    <button type="button" class="version-btn" data-theme-value="dusk">Dusk</button>
+    <button type="button" class="version-btn" data-theme-value="dawn">Dawn</button>
   </div>
 
   <main class="ethereal-frame">
     <header class="eth-top">
       <span>LIMINAL STUDY</span>
       <span>SENSE OF DRIFT</span>
-      <span>21.04</span>
+      <span class="eth-date">21.04</span>
     </header>
 
     <section class="eth-center" aria-labelledby="eth-title">
-      <h1 id="eth-title">
-        <span>weightless</span>
-        <em>Perception</em>
-      </h1>
-      <p class="eth-sub">Soft focus gradients and translucent layers dissolve hard edges.</p>
-      <div class="aura-orb" aria-hidden="true"></div>
+      <div class="silhouette-stage" aria-hidden="true">
+        <svg class="silhouette-svg" viewBox="0 0 600 620">
+          <defs>
+            <filter id="haze-soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="16"/>
+            </filter>
+            <filter id="haze-wide" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="30"/>
+            </filter>
+            <radialGradient id="luminous-core" cx="50%" cy="42%" r="50%">
+              <stop offset="0%" stop-color="var(--glow)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="300" cy="270" r="230" fill="url(#luminous-core)"/>
+
+          <!-- Motion-blurred figure silhouette layers -->
+          <g filter="url(#haze-wide)" opacity="0.48">
+            <path d="M270 110 C295 85, 335 95, 338 130 C340 160, 312 178, 330 205 C368 260, 415 355, 425 540 L215 540 C225 360, 245 265, 272 210 C285 182, 250 142, 270 110 Z" fill="var(--veil-a)"/>
+          </g>
+          <g filter="url(#haze-soft)" opacity="0.65" transform="translate(-16 6)">
+            <path d="M276 116 C300 92, 332 104, 334 134 C336 164, 310 182, 326 212 C356 268, 386 365, 392 545 L228 545 C236 375, 252 272, 276 216 C288 186, 256 146, 276 116 Z" fill="var(--veil-b)"/>
+          </g>
+          <g filter="url(#haze-soft)" opacity="0.72" transform="translate(14 -4)">
+            <path d="M282 122 C304 100, 328 112, 328 138 C328 168, 306 186, 320 218 C344 274, 366 372, 370 545 L242 545 C248 382, 260 280, 282 222 C292 192, 264 152, 282 122 Z" fill="var(--ink)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="eth-copy">
+        <p class="eth-kicker">NO. 27 · LUMINOUS HAZE</p>
+        <h1 id="eth-title">
+          <span class="thin-word">weightless</span>
+          <em>Perception</em>
+        </h1>
+        <p class="eth-sub">Soft focus gradients and translucent layers dissolve hard edges.</p>
+      </div>
     </section>
 
     <footer class="eth-foot">

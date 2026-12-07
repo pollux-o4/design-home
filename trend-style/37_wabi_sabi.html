@@ -11,9 +11,9 @@
 <body data-theme="ash">
   <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Wabi-Sabi palette">
     <span class="vs-label">Stone</span>
-    <button class="version-btn" data-theme-value="ash">Ash</button>
-    <button class="version-btn" data-theme-value="clay">Clay</button>
-    <button class="version-btn" data-theme-value="moss">Moss</button>
+    <button type="button" class="version-btn" data-theme-value="ash">Ash</button>
+    <button type="button" class="version-btn" data-theme-value="clay">Clay</button>
+    <button type="button" class="version-btn" data-theme-value="moss">Moss</button>
   </div>
 
   <div class="ws-layout">
@@ -27,12 +27,37 @@
     <main class="ws-poster">
       <span class="ws-kanji" aria-hidden="true">侘寂</span>
 
+      <header class="ws-top">
+        <span>NO. 37 · KYOTO KILN</span>
+        <span>UNBLEACHED RICE PAPER</span>
+      </header>
+
       <section class="ws-bowl" aria-label="Asymmetric ceramic bowl with gold seam">
-        <svg viewBox="0 0 320 220" role="img" aria-label="Minimalist cracked ceramic bowl repaired with gold">
-          <path d="M46 82 Q52 188 160 188 Q268 188 274 82 Z" fill="var(--bowl)" stroke="var(--ink)" stroke-width="2"/>
-          <ellipse cx="160" cy="82" rx="114" ry="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M132 100 L150 134 L142 162 L164 186" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M150 134 L172 146" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+        <svg viewBox="0 0 640 400" role="img" aria-label="Large cracked stoneware bowl repaired with kintsugi gold lacquer">
+          <defs>
+            <linearGradient id="bowl-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--bowl-hi)"/>
+              <stop offset="55%" stop-color="var(--bowl)"/>
+              <stop offset="100%" stop-color="var(--bowl-lo)"/>
+            </linearGradient>
+            <linearGradient id="bowl-inside" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--bowl-lo)"/>
+              <stop offset="100%" stop-color="var(--bowl)"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="320" cy="356" rx="140" ry="12" fill="var(--shadow)"/>
+          <!-- Foot ring -->
+          <path d="M235 330 L248 352 H392 L405 330 Z" fill="var(--bowl-lo)" stroke="var(--ink)" stroke-width="1.6"/>
+          <!-- Outer vessel -->
+          <path d="M84 118 Q94 338 320 338 Q546 338 556 118 Z" fill="url(#bowl-body)" stroke="var(--ink)" stroke-width="2"/>
+          <!-- Rim & interior -->
+          <ellipse cx="320" cy="118" rx="236" ry="38" fill="url(#bowl-inside)" stroke="var(--ink)" stroke-width="2"/>
+          <ellipse cx="320" cy="122" rx="220" ry="28" fill="none" stroke="var(--bowl-hi)" stroke-width="1" opacity="0.5"/>
+          <!-- Kintsugi gold lacquer seams -->
+          <path d="M262 152 L292 214 L274 268 L314 334" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M292 214 L344 238 L372 224" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M274 268 L236 286" fill="none" stroke="var(--gold)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M446 138 L428 194 L452 246" fill="none" stroke="var(--gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </section>
 
@@ -45,6 +70,7 @@
       </section>
 
       <footer class="ws-foot">
+        <span class="ws-folio">MA · 間</span>
         <button class="ws-btn" type="button" id="ws-note-btn">Note: Kintsugi</button>
       </footer>
     </main>
