@@ -26,3 +26,20 @@ test("component documents preview samples that Patterns topics reference and sou
     );
   }
 });
+test("glossary loads every Patterns definition module so referenced samples resolve", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const scripts = (html) =>
+    [...html.matchAll(/ui-components\/js\/components\/[\w-]+\.js|js\/components\/[\w-]+\.js/g)].map(
+      (m) => m[0].replace(/^.*components\//, ""),
+    );
+  const patterns = scripts(
+    await readFile(new URL("../ui-components/index.html", import.meta.url), "utf8"),
+  );
+  const glossary = new Set(
+    scripts(await readFile(new URL("../glossary/index.html", import.meta.url), "utf8")),
+  );
+  assert.deepEqual(
+    patterns.filter((name) => !glossary.has(name)),
+    [],
+  );
+});

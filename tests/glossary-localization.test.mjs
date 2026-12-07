@@ -80,7 +80,7 @@ test("all glossary categories and opened examples have English text and accessib
         count++;
       }
     }
-    assert.equal(count, 77);
+    assert.equal(count, 82);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

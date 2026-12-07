@@ -33,6 +33,7 @@ export function localizeGlossary(entries, root) {
     return text
       .replace(/(\d+)페이지/g, "Page $1")
       .replace(/(\d+\s*\/\s*\d+) 페이지/g, "Page $1")
+      .replace(/(\d+\s*\/\s*\d+)개/g, "$1 items")
       .replace(/(\d+)명/g, "$1 members")
       .replace(/(\d+)열/g, "$1 columns")
       .replace(/용어\s*(\d+)개/g, "$1 terms")

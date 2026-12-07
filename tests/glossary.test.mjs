@@ -41,13 +41,13 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     await page.locator("#category-ui").waitFor();
     assert.equal(await page.locator("#dh-global-nav [aria-current=page]").innerText(), "용어집");
     assert.equal(await page.locator(".category-toggle[aria-expanded=true]").count(), 0);
-    assert.equal(await page.locator("#term-count").innerText(), "77");
+    assert.equal(await page.locator("#term-count").innerText(), "82");
     await page.screenshot({ path: ".legacy-review/glossary-overview.png" });
     await page.locator("#category-ui").focus();
     await page.keyboard.press("Enter");
     await page.waitForURL("**#/ui");
     await page.locator(".term-row").first().waitFor();
-    assert.equal(await page.locator(".term-row").count(), 18);
+    assert.equal(await page.locator(".term-row").count(), 23);
     await page.locator("[data-expand=toggle-switch]").click();
     assert.equal(await page.getByRole("switch").isChecked(), true);
     await page.getByRole("switch").click();
