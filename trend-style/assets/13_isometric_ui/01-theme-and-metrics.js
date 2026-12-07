@@ -23,27 +23,6 @@ function setAngle(angleMode, btnElement) {
 /* ==========================================================================
    3. COUNT-UP ANIMATION FOR NUMBERS
    ========================================================================== */
-function animateNumber(element, start, end, duration, prefix = "", suffix = "", decimals = 0) {
-  let startTimestamp = null;
-  const step = (timestamp) => {
-    if (!startTimestamp) startTimestamp = timestamp;
-    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-    // Ease Out Expo function for silky smooth deceleration
-    const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-    const currentVal = start + (end - start) * easeProgress;
-
-    element.innerText =
-      prefix +
-      (decimals > 0 ? currentVal.toFixed(decimals) : Math.round(currentVal).toLocaleString()) +
-      suffix;
-
-    if (progress < 1) {
-      window.requestAnimationFrame(step);
-    }
-  };
-  window.requestAnimationFrame(step);
-}
-
 function triggerMetricAnimation() {
   document.querySelectorAll(".kpi-metric-number").forEach((el) => {
     const target = parseFloat(el.getAttribute("data-target")) || 0;
@@ -51,7 +30,7 @@ function triggerMetricAnimation() {
     const suffix = el.getAttribute("data-suffix") || "";
     const decimals = parseInt(el.getAttribute("data-decimals")) || 0;
 
-    animateNumber(el, 0, target, 1200, prefix, suffix, decimals);
+    window.dhCountUp(el, target, { prefix, suffix, decimals });
   });
 }
 

@@ -19,34 +19,12 @@ document.addEventListener("dh:theme-change", (event) => {
 // ----------------------------------------------------
 // 2. Count-Up Animation for Metrics
 // ----------------------------------------------------
-function animateValue(obj, start, end, duration, prefix = "", suffix = "") {
-  let startTimestamp = null;
-  const step = (timestamp) => {
-    if (!startTimestamp) startTimestamp = timestamp;
-    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-    // EaseOutQuad
-    const current = Math.floor(progress * (2 - progress) * (end - start) + start);
-
-    if (end > 100) {
-      obj.innerHTML = prefix + current.toLocaleString() + suffix;
-    } else {
-      const decimal = (progress * (end - start) + start).toFixed(2);
-      obj.innerHTML = prefix + decimal + suffix;
-    }
-
-    if (progress < 1) {
-      window.requestAnimationFrame(step);
-    }
-  };
-  window.requestAnimationFrame(step);
-}
-
 function triggerCountUp() {
   document.querySelectorAll(".kpi-value").forEach((el) => {
     const val = parseFloat(el.getAttribute("data-value"));
     const prefix = el.getAttribute("data-prefix") || "";
     const suffix = el.getAttribute("data-suffix") || "";
-    animateValue(el, 0, val, 1200, prefix, suffix);
+    window.dhCountUp(el, val, { prefix, suffix, decimals: val > 100 ? 0 : 2 });
   });
 }
 
