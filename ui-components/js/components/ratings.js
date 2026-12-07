@@ -1,7 +1,16 @@
 /* Ratings & reviews: interactive rating inputs, NPS scoring, and review summaries. */
 (function () {
   const { define, register } = window.CanvasSamples;
-  const ref = "https://www.nngroup.com/articles/";
+  const ref = "https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews";
+  // Per-sample official references; the topic default covers the rest.
+  const refs = {
+    "rate-star": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+    "rate-half-star": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+    "rate-emoji": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+    "rate-thumbs": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+    "rate-slider": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+    "rate-nps": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+  };
   const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
   const starSvg = `<svg class="rate-star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>`;
   const thumbUpSvg = `<svg class="rate-thumb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3zm2 9h8.2c1 0 1.8-.7 2-1.7l1.2-6c.2-1.2-.7-2.3-1.9-2.3H14l.7-3.4c.1-.6-.1-1.2-.6-1.6L13 4l-4 5.2V20z" fill="currentColor"/></svg>`;
@@ -42,7 +51,7 @@
     define({
       behavior: "rating",
       level: "basic",
-      reference: ref,
+      reference: refs[opts.id] ?? ref,
       ...opts,
       html: `<div class="mock-card" data-rating="${opts.id}"><p class="mock-prompt">${opts.prompt}</p>${opts.html}${status}</div>`,
     });
@@ -117,7 +126,6 @@
             id: "rate-nps",
             title: "추천 점수 (NPS)",
             term: "Net Promoter Score",
-            reference: "https://en.wikipedia.org/wiki/Net_promoter_score",
             prompt: "지인에게 이 서비스를 추천할 의향이 있나요?",
             desc: "0~10점 척도로 비추천·중립·추천 그룹을 나눕니다.",
             html: `<div class="rate-nps-grid" role="group" aria-label="추천 점수">${Array.from(

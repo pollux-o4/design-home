@@ -1,7 +1,16 @@
 /* AI interface: streaming, thinking, stop, regenerate, copy, feedback, citations, follow-ups, edit prompt. */
 (function () {
   const { define, register } = window.CanvasSamples;
-  const ref = "https://www.nngroup.com/articles/";
+  const ref = "https://developer.apple.com/design/human-interface-guidelines/generative-ai";
+  // Per-sample official references; the topic default covers the rest.
+  const refs = {
+    "ai-streaming":
+      "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live",
+    "ai-thinking":
+      "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy",
+    "ai-copy": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API",
+    "ai-citations": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+  };
   const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
   const avatar = `<span class="ai-avatar" aria-hidden="true"><svg class="ai-sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg></span>`;
   const regenSvg = `<svg class="ai-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/></svg>`;
@@ -14,7 +23,7 @@
     define({
       behavior: "aiInterface",
       level: "basic",
-      reference: ref,
+      reference: refs[opts.id] ?? ref,
       ...opts,
       html: `<div class="mock-card" data-ai="${opts.id}"><p class="mock-prompt">${opts.prompt}</p>${opts.html}${status}</div>`,
     });

@@ -1,7 +1,15 @@
 /* Commerce & pricing: honest price displays, benefits, and urgency patterns. */
 (function () {
   const { define, register } = window.CanvasSamples;
-  const ref = "https://www.nngroup.com/articles/";
+  const ref = "https://developer.apple.com/design/human-interface-guidelines/in-app-purchase";
+  // Per-sample official references; the topic default covers the rest.
+  const refs = {
+    "shop-countdown": "https://www.deceptive.design/types",
+    "shop-low-stock": "https://www.deceptive.design/types",
+    "shop-reward-points": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+    "shop-coupon": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+    "shop-lowest-price": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+  };
   const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
   const truckSvg = `<svg class="shop-truck-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h14v11H1V4zm15 4h3.5L23 12v3h-7V8zM5.5 18.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm12 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="currentColor"/></svg>`;
 
@@ -9,7 +17,7 @@
     define({
       behavior: "commerce",
       level: "basic",
-      reference: ref,
+      reference: refs[opts.id] ?? ref,
       ...opts,
       html: `<div class="mock-card" data-commerce="${opts.id}"><p class="mock-prompt">${opts.prompt}</p>${opts.html}${status}</div>`,
     });
