@@ -13,6 +13,10 @@ import * as workflowPatterns from "./workflow-patterns.js";
 import * as accessibilityPatterns from "./accessibility-patterns.js";
 import * as layers from "./layers.js";
 import * as feedback from "./feedback.js";
+import * as darkPatterns from "./dark-patterns.js";
+import * as cognitiveBiases from "./cognitive-biases.js";
+import * as gestures from "./gestures.js";
+import * as screenNavigation from "./screen-navigation.js";
 import { feed } from "./feed.js";
 const strategies = {
   ...forms,
@@ -29,6 +33,10 @@ const strategies = {
   ...accessibilityPatterns,
   ...layers,
   ...feedback,
+  ...darkPatterns,
+  ...cognitiveBiases,
+  ...gestures,
+  ...screenNavigation,
   feed,
 };
 const active = new Map();

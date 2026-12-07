@@ -3,6 +3,7 @@ export default {
   title: "접근성",
   term: "Accessibility",
   desc: "같은 패턴을 키보드·포커스·레이블 관점으로 확인합니다.",
+  descEn: "Explore patterns through keyboard, focus, and labels.",
   groups: [
     {
       id: "keyboard",

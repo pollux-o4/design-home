@@ -3,6 +3,7 @@ export default {
   title: "컴포넌트",
   term: "Components",
   desc: "입력하고 선택하고, 필요한 정보를 여는 화면의 기본 요소.",
+  descEn: "The building blocks for input, selection, and disclosure.",
   groups: [
     {
       id: "inputs",

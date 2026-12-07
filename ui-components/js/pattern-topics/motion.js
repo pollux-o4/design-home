@@ -3,6 +3,7 @@ export default {
   title: "모션·애니메이션",
   term: "Motion & Animation",
   desc: "리듬과 탄성부터 공간의 연결, 스크롤과 감각적인 표현까지. 기본 원리를 익히고 고급 변형으로 확장합니다.",
+  descEn: "Explore timing, transitions, and expressive motion.",
   groups: [
     {
       id: "adaptive",

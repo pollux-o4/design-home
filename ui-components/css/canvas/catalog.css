@@ -68,6 +68,7 @@
   justify-content: space-between;
 }
 .component-card-header > div {
+  flex: 1;
   min-width: 0;
 }
 .component-title {
@@ -98,6 +99,17 @@
   border: 0;
   background: var(--ui-bg);
   color: var(--ui-blue);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.component-guide {
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--ui-info-soft);
+  color: var(--ui-blue);
+  font-weight: 600;
   padding: 8px 12px;
   border-radius: 20px;
   font-size: 12px;

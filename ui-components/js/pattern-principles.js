@@ -13,6 +13,7 @@ export default [
     title: "사용성 휴리스틱",
     term: "Nielsen’s Usability Heuristics",
     desc: "사용성 문제를 점검하는 10가지 원칙.",
+    descEn: "Ten principles for reviewing usability.",
     groups: [
       principle(
         "visibility",
@@ -97,6 +98,7 @@ export default [
     title: "인지·행동 법칙",
     term: "Cognitive & Behavioral Principles",
     desc: "지각·선택·조작을 설명하는 UX 법칙과 원리.",
+    descEn: "Principles of perception, choice, and interaction.",
     groups: [
       principle(
         "fitts",

@@ -3,6 +3,7 @@ export default {
   title: "인터랙션",
   term: "Interaction",
   desc: "사용자의 조작에 어떤 동작으로 응답할지 정합니다.",
+  descEn: "Explore how interfaces respond to user actions.",
   groups: [
     {
       id: "states",

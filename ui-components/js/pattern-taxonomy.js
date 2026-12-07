@@ -5,20 +5,22 @@ import interaction from "./pattern-topics/interaction.js";
 import feedback from "./pattern-topics/feedback.js";
 import motion from "./pattern-topics/motion.js";
 import accessibility from "./pattern-topics/accessibility.js";
-
-const descriptions = {
-  components: "The building blocks for input, selection, and disclosure.",
-  "layout-navigation": "Design screen structure and paths through content.",
-  interaction: "Explore how interfaces respond to user actions.",
-  feedback: "Communicate progress, outcomes, and next steps.",
-  motion: "Explore timing, transitions, and expressive motion.",
-  accessibility: "Explore patterns through keyboard, focus, and labels.",
-  heuristics: "Ten principles for reviewing usability.",
-  laws: "Principles of perception, choice, and interaction.",
-};
+import darkPatterns from "./pattern-topics/dark-patterns.js";
+import cognitiveBiases from "./pattern-topics/cognitive-biases.js";
+import gestures from "./pattern-topics/gestures.js";
 
 // Learning topics reference canonical samples; markup and behavior are never duplicated.
-export const topics = [components, layoutNavigation, interaction, feedback, motion, accessibility];
+export const topics = [
+  components,
+  layoutNavigation,
+  interaction,
+  feedback,
+  motion,
+  accessibility,
+  gestures,
+  cognitiveBiases,
+  darkPatterns,
+];
 
 export function createPatternModel(catalog) {
   const resolve = (definitions) =>
@@ -43,7 +45,7 @@ export function createPatternModel(catalog) {
       ...topic,
       title: topic.term,
       term: topic.title,
-      desc: descriptions[topic.id],
+      desc: topic.descEn ?? topic.desc,
       groups: topic.groups.map((group) => ({ ...group, title: group.term || group.title })),
     }));
   };

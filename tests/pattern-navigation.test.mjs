@@ -15,7 +15,7 @@ test("Patterns starts at the top and exclusively opens categories and subtopics,
     for (const width of [390, 1440]) {
       await p.setViewportSize({ width, height: 1000 });
       await p.goto(base);
-      assert.equal(await p.locator(".pattern-topic-card").count(), 6);
+      assert.equal(await p.locator(".pattern-topic-card").count(), 9);
       assert.equal(await p.locator(".layer-tree [aria-expanded=true]").count(), 0);
       assert.equal(await p.locator(".component-card:visible").count(), 0);
       assert.equal(await p.locator("[data-i18n=nav_components]").textContent(), "Patterns");

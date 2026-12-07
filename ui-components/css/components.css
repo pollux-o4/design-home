@@ -15,5 +15,9 @@
 @import url("./controls/data-patterns.css");
 @import url("./controls/workflow-patterns.css");
 @import url("./controls/accessibility-patterns.css");
+@import url("./controls/dark-patterns.css");
+@import url("./controls/cognitive-biases.css");
+@import url("./controls/gestures.css");
+@import url("./controls/screen-navigation.css");
 
 @import url("./controls/state-morphing.css");
