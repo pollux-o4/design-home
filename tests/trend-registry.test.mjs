@@ -8,7 +8,7 @@ import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const moods = new Set(["minimal", "soft", "vivid", "immersive"]);
 // Ratchet: legacy pages with their own switcher logic. Lower this as pages migrate; never raise it.
-const legacySwitcherLimit = 6;
+const legacySwitcherLimit = 0;
 
 test("every registered trend style has its page, preview, moods and English copy", async () => {
   const pages = new Set();
@@ -46,5 +46,13 @@ test("every trend page is registered and new pages use the shared theme switcher
   assert.ok(
     legacy.length <= legacySwitcherLimit,
     `legacy switchers grew to ${legacy.length}: ${legacy.join(", ")}`,
+  );
+
+  const listMd = await readFile(`${root}trend-style/list.md`, "utf8");
+  const listNumbers = Array.from(listMd.matchAll(/^\|\s*(\d+)\s*\|/gm), (m) => Number(m[1]));
+  assert.deepEqual(
+    listNumbers,
+    trendStyles.map((s) => s.number),
+    "trend-style/list.md numbers must match trend-registry.js",
   );
 });
