@@ -1,18 +1,4 @@
 /* ==========================================================================
-   Theme Switcher & Glass Accent Handlers
-   ========================================================================== */
-function switchTheme(themeName) {
-  document.body.setAttribute("data-theme", themeName);
-
-  document.querySelectorAll(".switcher-btn").forEach((btn) => {
-    btn.classList.remove("active");
-    if (btn.getAttribute("data-theme-target") === themeName) {
-      btn.classList.add("active");
-    }
-  });
-}
-
-/* ==========================================================================
    Accordion Menu Toggle
    ========================================================================== */
 function toggleAccordion(itemId) {

@@ -1,21 +1,8 @@
 /* ==========================================================================
    1. THEME SWITCHER CONTROLLER (6 DISTINCT BIOMORPHIC THEMES)
    ========================================================================== */
-function switchTheme(themeName) {
-  document.documentElement.setAttribute("data-theme", themeName);
-
-  // Update Active State on Switcher Buttons
-  document.querySelectorAll(".theme-btn").forEach((btn) => {
-    if (btn.getAttribute("data-target") === themeName) {
-      btn.classList.add("active");
-    } else {
-      btn.classList.remove("active");
-    }
-  });
-
-  // Redraw SVG line chart to refresh stroke & gradient colors dynamically
-  setTimeout(renderLineChart, 100);
-}
+// Redraw the SVG line chart so stroke and gradient colors follow the theme.
+document.addEventListener("dh:theme-change", () => setTimeout(renderLineChart, 100));
 
 /* ==========================================================================
    2. ACCORDION SIDEBAR CONTROLLER

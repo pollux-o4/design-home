@@ -32,27 +32,27 @@
   </div>
 
   <!-- FIXED TOP-RIGHT 6-VERSION THEME SWITCHER -->
-  <div class="version-switcher-bar">
+  <div data-theme-switcher="html" class="version-switcher-bar">
     <div class="switcher-label">
       <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
       Bio Theme:
     </div>
-    <button class="theme-btn active" data-target="flora" onclick="switchTheme('flora')">
+    <button class="theme-btn active" data-theme-value="flora">
       <span class="color-dot"></span> Flora Pastel
     </button>
-    <button class="theme-btn" data-target="biolum" onclick="switchTheme('biolum')">
+    <button class="theme-btn" data-theme-value="biolum">
       <span class="color-dot"></span> Deep Biolum
     </button>
-    <button class="theme-btn" data-target="terracotta" onclick="switchTheme('terracotta')">
+    <button class="theme-btn" data-theme-value="terracotta">
       <span class="color-dot"></span> Terracotta Soil
     </button>
-    <button class="theme-btn" data-target="forest" onclick="switchTheme('forest')">
+    <button class="theme-btn" data-theme-value="forest">
       <span class="color-dot"></span> Forest Canopy
     </button>
-    <button class="theme-btn" data-target="cyberbio" onclick="switchTheme('cyberbio')">
+    <button class="theme-btn" data-theme-value="cyberbio">
       <span class="color-dot"></span> Cyber Bio-Tech
     </button>
-    <button class="theme-btn" data-target="coral" onclick="switchTheme('coral')">
+    <button class="theme-btn" data-theme-value="coral">
       <span class="color-dot"></span> Coral Reef
     </button>
   </div>
@@ -490,6 +490,7 @@
   <!-- COMPLETE JAVASCRIPT CONTROLLER -->
   <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/14_biomorphic_organic/01-controls.js"></script>
 <script src="assets/14_biomorphic_organic/02-metrics.js"></script>
 <script src="assets/14_biomorphic_organic/03-workspace.js"></script>

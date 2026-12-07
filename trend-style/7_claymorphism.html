@@ -20,14 +20,14 @@
     <!-- ==========================================================================
          TOP-RIGHT 6-VERSION SWITCHER
          ========================================================================== -->
-    <div class="version-switcher-bar">
+    <div data-theme-switcher="html" class="version-switcher-bar">
         <span class="switcher-title">🎨 Theme:</span>
-        <button class="switcher-btn active" data-label="Soft Pastel" onclick="setTheme(1)">1</button>
-        <button class="switcher-btn" data-label="Bubblegum Pop" onclick="setTheme(2)">2</button>
-        <button class="switcher-btn" data-label="Dark Slate" onclick="setTheme(3)">3</button>
-        <button class="switcher-btn" data-label="Terracotta" onclick="setTheme(4)">4</button>
-        <button class="switcher-btn" data-label="Marshmallow" onclick="setTheme(5)">5</button>
-        <button class="switcher-btn" data-label="Cyber Neon" onclick="setTheme(6)">6</button>
+        <button class="switcher-btn active" data-label="Soft Pastel" data-theme-value="1">1</button>
+        <button class="switcher-btn" data-label="Bubblegum Pop" data-theme-value="2">2</button>
+        <button class="switcher-btn" data-label="Dark Slate" data-theme-value="3">3</button>
+        <button class="switcher-btn" data-label="Terracotta" data-theme-value="4">4</button>
+        <button class="switcher-btn" data-label="Marshmallow" data-theme-value="5">5</button>
+        <button class="switcher-btn" data-label="Cyber Neon" data-theme-value="6">6</button>
     </div>
 
     <!-- ==========================================================================
@@ -612,6 +612,7 @@
          ========================================================================== -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/7_claymorphism/01-theme-and-metrics.js"></script>
 <script src="assets/7_claymorphism/02-navigation.js"></script>
 <script src="assets/7_claymorphism/03-workspace.js"></script>

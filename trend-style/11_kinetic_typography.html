@@ -10,17 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800;900&family=Oswald:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,800&family=Space+Grotesk:wght@400;600;700;800&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/11_kinetic_typography/styles.css">
 </head>
-<body data-theme="1">
+<body>
 
     <!-- FIXED 6-VERSION SWITCHER -->
-    <div class="version-switcher">
+    <div data-theme-switcher="html" class="version-switcher">
         <span class="version-switcher-label">⚡ Kinetic Style:</span>
-        <button class="version-btn active" onclick="switchTheme(1)">V1 Cyber</button>
-        <button class="version-btn" onclick="switchTheme(2)">V2 Editorial</button>
-        <button class="version-btn" onclick="switchTheme(3)">V3 Swiss</button>
-        <button class="version-btn" onclick="switchTheme(4)">V4 Mono</button>
-        <button class="version-btn" onclick="switchTheme(5)">V5 Retro Pop</button>
-        <button class="version-btn" onclick="switchTheme(6)">V6 Acid</button>
+        <button class="version-btn active" data-theme-value="1">V1 Cyber</button>
+        <button class="version-btn" data-theme-value="2">V2 Editorial</button>
+        <button class="version-btn" data-theme-value="3">V3 Swiss</button>
+        <button class="version-btn" data-theme-value="4">V4 Mono</button>
+        <button class="version-btn" data-theme-value="5">V5 Retro Pop</button>
+        <button class="version-btn" data-theme-value="6">V6 Acid</button>
     </div>
 
     <!-- MARQUEE TICKER METRIC BANNER -->
@@ -434,6 +434,7 @@
        ========================================================================== */ -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/11_kinetic_typography/01-controls.js"></script>
 <script src="assets/11_kinetic_typography/02-metrics.js"></script>
 <script src="assets/11_kinetic_typography/03-workspace.js"></script>

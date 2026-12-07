@@ -20,23 +20,23 @@
         </div>
 
         <!-- 6-Version Switcher -->
-        <div class="theme-switcher-group">
-            <button class="theme-btn active" onclick="setTheme('cyber', this)">
+        <div data-theme-switcher class="theme-switcher-group">
+            <button class="theme-btn active" data-theme-value="cyber">
                 <span>⚡ Cyber Neon</span>
             </button>
-            <button class="theme-btn" onclick="setTheme('clay', this)">
+            <button class="theme-btn" data-theme-value="clay">
                 <span>🧱 Soft Clay</span>
             </button>
-            <button class="theme-btn" onclick="setTheme('glass', this)">
+            <button class="theme-btn" data-theme-value="glass">
                 <span>✨ Glass Grid</span>
             </button>
-            <button class="theme-btn" onclick="setTheme('neobrutal', this)">
+            <button class="theme-btn" data-theme-value="neobrutal">
                 <span>📐 Neobrutal</span>
             </button>
-            <button class="theme-btn" onclick="setTheme('enterprise', this)">
+            <button class="theme-btn" data-theme-value="enterprise">
                 <span>🏢 Enterprise</span>
             </button>
-            <button class="theme-btn" onclick="setTheme('sunset', this)">
+            <button class="theme-btn" data-theme-value="sunset">
                 <span>🌅 Sunset Synth</span>
             </button>
         </div>
@@ -569,6 +569,7 @@
     <!-- JAVASCRIPT LOGIC -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/13_isometric_ui/01-theme-and-metrics.js"></script>
 <script src="assets/13_isometric_ui/02-navigation.js"></script>
 <script src="assets/13_isometric_ui/03-workspace.js"></script>

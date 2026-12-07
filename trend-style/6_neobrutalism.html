@@ -18,14 +18,14 @@
     <!-- ==========================================================================
        TOP-RIGHT 6-VERSION SWITCHER
        ========================================================================== -->
-    <div class="version-switcher" role="group" aria-labelledby="variantLabel">
+    <div data-theme-switcher="html" class="version-switcher" role="group" aria-labelledby="variantLabel">
         <span class="switcher-label" id="variantLabel">Variant</span>
-        <button class="version-btn active" onclick="switchTheme(1)" aria-label="Cream Studio">Cream</button>
-        <button class="version-btn" onclick="switchTheme(2)" aria-label="Teal Workshop">Teal</button>
-        <button class="version-btn" onclick="switchTheme(3)" aria-label="Signal Yellow">Signal</button>
-        <button class="version-btn" onclick="switchTheme(4)" aria-label="Blueprint">Blue</button>
-        <button class="version-btn" onclick="switchTheme(5)" aria-label="Newsprint">Print</button>
-        <button class="version-btn" onclick="switchTheme(6)" aria-label="Night Shift">Night</button>
+        <button class="version-btn active" data-theme-value="1" aria-label="Cream Studio">Cream</button>
+        <button class="version-btn" data-theme-value="2" aria-label="Teal Workshop">Teal</button>
+        <button class="version-btn" data-theme-value="3" aria-label="Signal Yellow">Signal</button>
+        <button class="version-btn" data-theme-value="4" aria-label="Blueprint">Blue</button>
+        <button class="version-btn" data-theme-value="5" aria-label="Newsprint">Print</button>
+        <button class="version-btn" data-theme-value="6" aria-label="Night Shift">Night</button>
     </div>
 
     <!-- ==========================================================================
@@ -531,6 +531,7 @@
        ========================================================================== -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/6_neobrutalism/01-controls.js"></script>
 <script src="assets/6_neobrutalism/02-metrics.js"></script>
 <script src="assets/6_neobrutalism/03-workspace.js"></script>

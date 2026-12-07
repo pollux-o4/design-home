@@ -1,21 +1,9 @@
 // --------------------------------------------------
 // 1. Theme Switcher (6 Kinetic Variations)
 // --------------------------------------------------
-function switchTheme(themeId) {
-  document.body.setAttribute("data-theme", themeId);
-  document.documentElement.setAttribute("data-theme", themeId);
-
-  // Update active switcher button
-  document.querySelectorAll(".version-btn").forEach((btn, idx) => {
-    if (idx + 1 === themeId) {
-      btn.classList.add("active");
-    } else {
-      btn.classList.remove("active");
-    }
-  });
-
-  showToast(`Switched to Kinetic Style V${themeId}`);
-}
+document.addEventListener("dh:theme-change", ({ detail: { theme } }) => {
+  showToast(`Switched to Kinetic Style V${theme}`);
+});
 
 // --------------------------------------------------
 // 2. Accordion Sidebar Submenus

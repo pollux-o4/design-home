@@ -17,17 +17,17 @@
   <div class="grain-overlay"></div>
 
   <!-- Top-Right 6-Version Theme Switcher -->
-  <div class="theme-switcher-bar version-switcher" role="toolbar" aria-label="Glass style versions">
+  <div data-theme-switcher class="theme-switcher-bar version-switcher" role="toolbar" aria-label="Glass style versions">
     <span class="switcher-label">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L2 22h20L12 2z"/></svg>
       Glass Styles:
     </span>
-    <button class="switcher-btn active" data-theme-target="cyberpunk-glass" onclick="switchTheme('cyberpunk-glass')">Cyberpunk</button>
-    <button class="switcher-btn" data-theme-target="aurora-frost" onclick="switchTheme('aurora-frost')">Aurora Frost</button>
-    <button class="switcher-btn" data-theme-target="crystal-light" onclick="switchTheme('crystal-light')">Crystal Light</button>
-    <button class="switcher-btn" data-theme-target="holographic-prism" onclick="switchTheme('holographic-prism')">Holographic</button>
-    <button class="switcher-btn" data-theme-target="tinted-midnight" onclick="switchTheme('tinted-midnight')">Tinted Midnight</button>
-    <button class="switcher-btn" data-theme-target="sunset-emerald" onclick="switchTheme('sunset-emerald')">Sunset Emerald</button>
+    <button class="switcher-btn active" data-theme-value="cyberpunk-glass">Cyberpunk</button>
+    <button class="switcher-btn" data-theme-value="aurora-frost">Aurora Frost</button>
+    <button class="switcher-btn" data-theme-value="crystal-light">Crystal Light</button>
+    <button class="switcher-btn" data-theme-value="holographic-prism">Holographic</button>
+    <button class="switcher-btn" data-theme-value="tinted-midnight">Tinted Midnight</button>
+    <button class="switcher-btn" data-theme-value="sunset-emerald">Sunset Emerald</button>
   </div>
 
 
@@ -507,6 +507,7 @@
   <!-- JavaScript Logic -->
   <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/4_glassmorphism/01-controls.js"></script>
 <script src="assets/4_glassmorphism/02-metrics.js"></script>
 <script src="assets/4_glassmorphism/03-workspace.js"></script>

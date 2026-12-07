@@ -41,7 +41,12 @@ test("all legacy trend pages load extracted assets without runtime or local asse
       if (await shared.count()) {
         const expected = await shared.last().getAttribute("data-theme-value");
         await shared.last().click({ force: true });
-        assert.equal(await page.locator("body").getAttribute("data-theme"), expected, file);
+        const target =
+          (await page.locator("[data-theme-switcher]").getAttribute("data-theme-switcher")) ===
+          "html"
+            ? "html"
+            : "body";
+        assert.equal(await page.locator(target).getAttribute("data-theme"), expected, file);
         assert.equal(
           await page.locator('[data-theme-value][aria-pressed="true"]').count(),
           1,

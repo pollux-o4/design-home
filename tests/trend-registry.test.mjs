@@ -8,7 +8,7 @@ import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const moods = new Set(["minimal", "soft", "vivid", "immersive"]);
 // Ratchet: legacy pages with their own switcher logic. Lower this as pages migrate; never raise it.
-const legacySwitcherLimit = 14;
+const legacySwitcherLimit = 8;
 
 test("every registered trend style has its page, preview, moods and English copy", async () => {
   const pages = new Set();

@@ -1,32 +1,12 @@
 /* --------------------------------------------------------------------------
    1. THEME SWITCHER ENGINE (6 DISTINCT CLAY VARIATIONS)
    -------------------------------------------------------------------------- */
-function setTheme(themeId) {
-  document.documentElement.setAttribute("data-theme", themeId);
-
-  // Update Active Buttons
-  const buttons = document.querySelectorAll(".switcher-btn");
-  buttons.forEach((btn, index) => {
-    if (index + 1 === themeId) {
-      btn.classList.add("active");
-    } else {
-      btn.classList.remove("active");
-    }
-  });
-
+document.addEventListener("dh:theme-change", ({ detail: { theme } }) => {
   // Re-trigger count-up and SVG chart animations
   triggerRefreshAnimation();
-
-  const labels = [
-    "Soft Pastel",
-    "Bubblegum Pop",
-    "Dark Slate",
-    "Terracotta",
-    "Marshmallow",
-    "Cyber Neon",
-  ];
-  showToast(`Theme switched to ${labels[themeId - 1]}`);
-}
+  const button = document.querySelector(`[data-theme-value="${theme}"]`);
+  showToast(`Theme switched to ${button.dataset.label}`);
+});
 
 /* --------------------------------------------------------------------------
    2. COUNT-UP ANIMATION ENGINE FOR KPI METRICS

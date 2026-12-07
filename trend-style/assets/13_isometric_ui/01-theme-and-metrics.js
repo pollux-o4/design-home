@@ -1,18 +1,7 @@
 /* ==========================================================================
    1. THEME SWITCHER (6 DISTINCT VISUAL VARIATIONS)
    ========================================================================== */
-function setTheme(themeName, btnElement) {
-  document.body.setAttribute("data-theme", themeName);
-
-  // Update active state on buttons
-  document.querySelectorAll(".theme-switcher-group .theme-btn").forEach((btn) => {
-    btn.classList.remove("active");
-  });
-  if (btnElement) btnElement.classList.add("active");
-
-  // Trigger smooth count-up refresh when switching themes
-  triggerMetricAnimation();
-}
+document.addEventListener("dh:theme-change", () => triggerMetricAnimation());
 
 /* ==========================================================================
    2. 3D ANGLE VIEW CONTROL SWITCHER
