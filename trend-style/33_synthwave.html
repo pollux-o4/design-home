@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthwave — Retro Horizon</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/33_synthwave/synthwave.css">
+</head>
+<body data-theme="sunset">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Synthwave palette">
+    <span class="vs-label">Tape</span>
+    <button class="version-btn" data-theme-value="sunset">Sunset</button>
+    <button class="version-btn" data-theme-value="laser">Laser</button>
+    <button class="version-btn" data-theme-value="nightrun">Nightrun</button>
+  </div>
+
+  <div class="sw-floor-bg" aria-hidden="true"></div>
+
+  <div class="sw-layout">
+    <aside class="sw-rail" aria-label="Cassette deck">
+      <div class="sw-card">
+        <p class="sw-kicker">SIDE A // 1984</p>
+        <p class="sw-deck">CHROME TYPE II</p>
+        <p class="sw-note">Analog polysynth arpeggios &amp; gated snare reverb.</p>
+      </div>
+      <div class="sw-card">
+        <p class="sw-kicker">FREQUENCY</p>
+        <p class="sw-note">108.4 FM · Midnight coastal highway transmission.</p>
+      </div>
+    </aside>
+
+    <main class="sw-poster">
+      <section class="sw-horizon" aria-label="Retro sun, skyline, and perspective grid">
+        <div class="sw-sun" aria-hidden="true"></div>
+        <svg class="sw-skyline" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 V45 H22 V25 H44 V50 H64 V18 H88 V42 H112 V12 H138 V38 H162 V24 H188 V48 H212 V15 H242 V40 H268 V22 H296 V46 H322 V28 H344 V52 H360 V70 Z" fill="#090414"/>
+        </svg>
+        <div class="sw-grid" aria-hidden="true"></div>
+      </section>
+
+      <section class="sw-title">
+        <p class="sw-numerals" aria-hidden="true">84</p>
+        <h1>HORIZON</h1>
+        <p class="sw-sub">Analog Dreams &amp; Chrome Highways</p>
+      </section>
+
+      <footer class="sw-foot">
+        <button class="sw-btn" type="button" id="sw-track-btn">Track: 01 — Drive</button>
+      </footer>
+    </main>
+
+    <aside class="sw-rail" aria-label="Visual notes">
+      <div class="sw-card">
+        <p class="sw-kicker">HORIZON</p>
+        <p class="sw-note">Segmented solar disc, obsidian skyline silhouette, and vanishing-point neon grid.</p>
+      </div>
+      <div class="sw-card">
+        <p class="sw-kicker">CHROME</p>
+        <p class="sw-note">Metallic gradient numerals with horizon reflection.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/33_synthwave/synthwave.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

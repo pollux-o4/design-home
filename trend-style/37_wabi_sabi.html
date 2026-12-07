@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wabi-Sabi — Quiet Imperfection</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/37_wabi_sabi/wabi_sabi.css">
+</head>
+<body data-theme="ash">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Wabi-Sabi palette">
+    <span class="vs-label">Stone</span>
+    <button class="version-btn" data-theme-value="ash">Ash</button>
+    <button class="version-btn" data-theme-value="clay">Clay</button>
+    <button class="version-btn" data-theme-value="moss">Moss</button>
+  </div>
+
+  <div class="ws-layout">
+    <aside class="ws-rail ws-rail-left" aria-label="Material notes">
+      <div class="ws-note-block">
+        <p class="ws-kicker">KINTSUGI</p>
+        <p class="ws-copy">Breakage is not hidden; it is traced in gold lacquer so the vessel's history remains visible.</p>
+      </div>
+    </aside>
+
+    <main class="ws-poster">
+      <span class="ws-kanji" aria-hidden="true">侘寂</span>
+
+      <section class="ws-bowl" aria-label="Asymmetric ceramic bowl with gold seam">
+        <svg viewBox="0 0 320 220" role="img" aria-label="Minimalist cracked ceramic bowl repaired with gold">
+          <path d="M46 82 Q52 188 160 188 Q268 188 274 82 Z" fill="var(--bowl)" stroke="var(--ink)" stroke-width="2"/>
+          <ellipse cx="160" cy="82" rx="114" ry="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M132 100 L150 134 L142 162 L164 186" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M150 134 L172 146" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </section>
+
+      <section class="ws-title">
+        <h1>Wabi-Sabi</h1>
+        <div class="ws-cols">
+          <p class="ws-sub">Beauty in quiet imperfection &amp; asymmetry.</p>
+          <p class="ws-sub">Unbleached paper, raw stoneware, and generous negative space.</p>
+        </div>
+      </section>
+
+      <footer class="ws-foot">
+        <button class="ws-btn" type="button" id="ws-note-btn">Note: Kintsugi</button>
+      </footer>
+    </main>
+
+    <aside class="ws-rail ws-rail-right" aria-label="Spatial rhythm">
+      <div class="ws-note-block">
+        <p class="ws-kicker">MA · 間</p>
+        <p class="ws-copy">Asymmetric placement lets the eye rest between form and emptiness.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/37_wabi_sabi/wabi_sabi.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

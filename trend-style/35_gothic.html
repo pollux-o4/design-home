@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gothic — Nocturnal Filigree</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/35_gothic/gothic.css">
+</head>
+<body data-theme="crimson">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Gothic palette">
+    <span class="vs-label">Order</span>
+    <button class="version-btn" data-theme-value="crimson">Crimson</button>
+    <button class="version-btn" data-theme-value="silver">Silver</button>
+    <button class="version-btn" data-theme-value="violet">Violet</button>
+  </div>
+
+  <div class="goth-layout">
+    <aside class="goth-rail" aria-label="Codex notes">
+      <div class="goth-tablet">
+        <p class="goth-kicker">CODEX // XIII</p>
+        <p class="goth-note">Pointed lancet arches, rose-window tracery, and high-contrast serif display.</p>
+      </div>
+      <div class="goth-tablet">
+        <p class="goth-kicker">FILIGREE</p>
+        <p class="goth-note">Crimson-ruled borders over obsidian ground.</p>
+      </div>
+    </aside>
+
+    <main class="goth-poster">
+      <div class="goth-frame">
+        <svg class="goth-filigree goth-tl" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60 V14 Q14 14 14 4 H60 M12 46 Q20 20 46 12" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="var(--accent)"/></svg>
+        <svg class="goth-filigree goth-tr" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60 V14 Q14 14 14 4 H60 M12 46 Q20 20 46 12" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="var(--accent)"/></svg>
+        <svg class="goth-filigree goth-bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60 V14 Q14 14 14 4 H60 M12 46 Q20 20 46 12" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="var(--accent)"/></svg>
+        <svg class="goth-filigree goth-br" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 60 V14 Q14 14 14 4 H60 M12 46 Q20 20 46 12" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="var(--accent)"/></svg>
+
+        <header class="goth-head">
+          <span>NOCTURNE</span>
+          <span>XIII</span>
+        </header>
+
+        <section class="goth-arch" aria-label="Pointed gothic arch and filigree">
+          <svg viewBox="0 0 280 220" role="img" aria-label="Pointed cathedral arch with rose window">
+            <path d="M40 205 L40 110 Q40 40 140 15 Q240 40 240 110 L240 205 Z" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <path d="M56 205 L56 114 Q56 54 140 32 Q224 54 224 114 L224 205" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="140" cy="105" r="36" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <circle cx="140" cy="105" r="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="140" y1="69" x2="140" y2="141" stroke="var(--accent)" stroke-width="1.5"/>
+            <line x1="104" y1="105" x2="176" y2="105" stroke="var(--accent)" stroke-width="1.5"/>
+          </svg>
+        </section>
+
+        <section class="goth-title">
+          <h1>SHADOWS<br>OF STONE</h1>
+          <p class="goth-sub">Cathedral Typography &amp; Dark Filigree</p>
+        </section>
+
+        <footer class="goth-foot">
+          <button class="goth-btn" type="button" id="goth-chapter-btn">Chapter: I — Vigil</button>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="goth-rail" aria-label="Illuminated details">
+      <div class="goth-tablet">
+        <p class="goth-kicker">INSCRIPTION</p>
+        <p class="goth-note">Tightly tracked capitals with ornamental diamond finials.</p>
+      </div>
+      <div class="goth-tablet">
+        <p class="goth-kicker">SANCTUM</p>
+        <p class="goth-note">Deep vignette lighting with zero warm midtones.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/35_gothic/gothic.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

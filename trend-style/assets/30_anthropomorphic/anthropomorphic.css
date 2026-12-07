@@ -1,0 +1,229 @@
+:root {
+  --bg: #fff5d6;
+  --card: #ffffff;
+  --ink: #1b1b1e;
+  --char-body: #ffbe0b;
+  --char-hand: #ff595e;
+  --accent: #3a86ff;
+}
+
+body[data-theme="mint-soda"] {
+  --bg: #e0fbfc;
+  --card: #ffffff;
+  --ink: #14213d;
+  --char-body: #06d6a0;
+  --char-hand: #ffd166;
+  --accent: #118ab2;
+}
+
+body[data-theme="berry-ink"] {
+  --bg: #fce4ec;
+  --card: #fff8fa;
+  --ink: #2b193d;
+  --char-body: #ff70a6;
+  --char-hand: #ff9770;
+  --accent: #7209b7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.7), transparent 45%), var(--bg);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  padding: clamp(16px, 2.5vw, 32px);
+  overflow-x: hidden;
+}
+
+.anthro-layout {
+  width: 100%;
+  min-height: calc(100dvh - clamp(32px, 5vw, 64px));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: center;
+  justify-items: center;
+}
+
+.anthro-rail {
+  display: none;
+}
+
+.anthro-poster {
+  width: min(100%, 440px);
+  background: var(--card);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: clamp(16px, 2.4vw, 26px);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: clamp(10px, 1.4vh, 16px);
+}
+
+.anthro-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.anthro-badge {
+  background: var(--accent);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.anthro-mood {
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.anthro-bubble {
+  position: relative;
+  background: var(--char-body);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: clamp(10px, 1.5vh, 14px) 16px;
+  text-align: center;
+  font-weight: 900;
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.03em;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.anthro-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 12px;
+  background: var(--char-body);
+  border-left: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.anthro-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.anthro-stage svg {
+  width: 100%;
+  max-height: 100%;
+  height: auto;
+}
+
+.anthro-copy h1 {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 0.96;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.anthro-row {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+.anthro-btn {
+  background: var(--char-hand);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.anthro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+@media (min-width: 1024px) {
+  .anthro-layout {
+    grid-template-columns: minmax(210px, 1fr) auto minmax(210px, 1fr);
+  }
+
+  .anthro-poster {
+    height: min(calc(100dvh - 5rem), 860px);
+    width: auto;
+    aspect-ratio: 3 / 4;
+    max-width: 100%;
+  }
+
+  .anthro-rail {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .anthro-card {
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 6px 6px 0 var(--ink);
+    display: grid;
+    gap: 8px;
+  }
+
+  .anthro-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .anthro-stat {
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    font-weight: 900;
+  }
+
+  .anthro-note {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .anthro-swatches {
+    display: flex;
+    gap: 8px;
+  }
+
+  .anthro-swatches span {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+  }
+}
+
+.version-switcher {
+  --vs-surface: var(--card);
+  --vs-ink: var(--ink);
+  --vs-accent: var(--ink);
+  --vs-on-accent: var(--card);
+}

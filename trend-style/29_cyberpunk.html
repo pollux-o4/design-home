@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberpunk — Neon Identity Poster</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/29_cyberpunk/cyberpunk.css">
+</head>
+<body data-theme="neon-cyan">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Cyberpunk palette">
+    <span class="vs-label">Signal</span>
+    <button class="version-btn" data-theme-value="neon-cyan">Cyan</button>
+    <button class="version-btn" data-theme-value="acid-lime">Acid</button>
+    <button class="version-btn" data-theme-value="crimson-net">Crimson</button>
+  </div>
+
+  <div class="cp-stage">
+    <aside class="cp-rail cp-rail-left" aria-label="System telemetry">
+      <div class="cp-card">
+        <p class="cp-kicker">NODE // 09-A</p>
+        <p class="cp-metric">98.4<span>%</span></p>
+        <p class="cp-desc">Neural uplink stability across sub-level relay.</p>
+      </div>
+      <div class="cp-card">
+        <p class="cp-kicker">PACKET STREAM</p>
+        <ul class="cp-log">
+          <li>0x4F9A // HANDSHAKE OK</li>
+          <li>0x88C2 // KEY ROTATED</li>
+          <li>0x19E0 // MASK ACTIVE</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="cp-poster" id="cp-poster">
+      <div class="cp-scanlines" aria-hidden="true"></div>
+      <header class="cp-head">
+        <span class="cp-tag">UNIT // 2099-X</span>
+        <span class="cp-status" id="cp-status">SYNC: ONLINE</span>
+      </header>
+
+      <section class="cp-title-top" aria-label="Primary split headline">
+        <h1 class="cp-glitch" data-text="NIGHT">NIGHT</h1>
+      </section>
+
+      <section class="cp-visual" aria-label="Glitch neon geometric identity">
+        <svg viewBox="0 0 360 320" role="img" aria-label="Abstract cybernetic visor and signal bars">
+          <defs>
+            <linearGradient id="cp-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--accent)"/>
+              <stop offset="100%" stop-color="var(--accent-2)"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="20" width="320" height="280" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="12 6"/>
+          <polygon points="180,45 295,120 260,255 100,255 65,120" fill="none" stroke="url(#cp-grad)" stroke-width="4"/>
+          <rect x="95" y="128" width="170" height="36" rx="4" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="80" y1="146" x2="280" y2="146" stroke="var(--accent-2)" stroke-width="3"/>
+          <rect x="115" y="190" width="40" height="8" fill="var(--accent)"/>
+          <rect x="165" y="190" width="80" height="8" fill="var(--accent-2)"/>
+          <circle cx="180" cy="92" r="10" fill="var(--accent-2)"/>
+        </svg>
+      </section>
+
+      <section class="cp-title-bottom">
+        <p class="cp-glitch cp-glitch-sub" data-text="PROTOCOL">PROTOCOL</p>
+        <p class="cp-sub">Encrypted neural link // Sector 09</p>
+      </section>
+
+      <footer class="cp-foot">
+        <button class="cp-btn" type="button" id="cp-glitch-btn">Pulse Signal</button>
+        <span class="cp-code">ID: 884-K9</span>
+      </footer>
+    </main>
+
+    <aside class="cp-rail cp-rail-right" aria-label="Editorial notes">
+      <div class="cp-card">
+        <p class="cp-kicker">FREQUENCY</p>
+        <div class="cp-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="cp-desc">Chromatic aberration &amp; CRT scanline grid.</p>
+      </div>
+      <div class="cp-card">
+        <p class="cp-kicker">DIRECTIVE</p>
+        <p class="cp-desc">High-contrast neon over deep obsidian void. Zero warmth, maximum signal.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/29_cyberpunk/cyberpunk.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

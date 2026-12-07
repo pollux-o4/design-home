@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthropomorphic — Mascot Studio</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/30_anthropomorphic/anthropomorphic.css">
+</head>
+<body data-theme="sunny-pop">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Mascot palette">
+    <span class="vs-label">Mood</span>
+    <button class="version-btn" data-theme-value="sunny-pop">Sunny</button>
+    <button class="version-btn" data-theme-value="mint-soda">Mint</button>
+    <button class="version-btn" data-theme-value="berry-ink">Berry</button>
+  </div>
+
+  <div class="anthro-layout">
+    <aside class="anthro-rail" aria-label="Character specification">
+      <div class="anthro-card">
+        <p class="anthro-kicker">MASCOT // 01</p>
+        <p class="anthro-stat">6px</p>
+        <p class="anthro-note">Uniform ink stroke weight across all flat geometric limbs and props.</p>
+      </div>
+      <div class="anthro-card">
+        <p class="anthro-kicker">EXPRESSION</p>
+        <p class="anthro-note">Round lens eyes + curved smile path give immediate warmth at any scale.</p>
+      </div>
+    </aside>
+
+    <main class="anthro-poster">
+      <header class="anthro-top">
+        <span class="anthro-badge">STUDIO PAL</span>
+        <span class="anthro-mood" id="anthro-mood">Feeling: Curious</span>
+      </header>
+
+      <div class="anthro-bubble" role="note" aria-label="Mascot speech bubble">
+        <span>HEY THERE! READY TO DESIGN?</span>
+      </div>
+
+      <section class="anthro-stage" aria-label="Cartoon mascot with glasses and waving hand">
+        <svg viewBox="0 0 360 320" role="img" aria-label="Bold flat cartoon character wearing round glasses and waving">
+          <ellipse cx="180" cy="304" rx="92" ry="10" fill="var(--ink)" opacity="0.14"/>
+          <circle cx="180" cy="166" r="108" fill="var(--char-body)" stroke="var(--ink)" stroke-width="6"/>
+          <path d="M265 126 C312 92, 336 136, 300 168 C282 184, 265 168, 265 152 Z" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
+          <path d="M95 148 C58 150, 52 192, 82 200 C96 204, 102 188, 98 174 Z" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
+          <circle cx="142" cy="142" r="30" fill="#ffffff" stroke="var(--ink)" stroke-width="6"/>
+          <circle cx="218" cy="142" r="30" fill="#ffffff" stroke="var(--ink)" stroke-width="6"/>
+          <line x1="172" y1="142" x2="188" y2="142" stroke="var(--ink)" stroke-width="6"/>
+          <circle cx="148" cy="142" r="10" fill="var(--ink)"/>
+          <circle cx="224" cy="142" r="10" fill="var(--ink)"/>
+          <circle cx="118" cy="182" r="10" fill="var(--char-hand)" opacity="0.7"/>
+          <circle cx="242" cy="182" r="10" fill="var(--char-hand)" opacity="0.7"/>
+          <path d="M144 204 Q180 236 216 204" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+          <rect x="124" y="266" width="28" height="34" rx="12" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="208" y="266" width="28" height="34" rx="12" fill="var(--char-hand)" stroke="var(--ink)" stroke-width="6"/>
+        </svg>
+      </section>
+
+      <section class="anthro-copy">
+        <h1>HELLO, HUMAN!</h1>
+        <div class="anthro-row">
+          <span>Friendly vector character system</span>
+          <button class="anthro-btn" type="button" id="anthro-wave-btn">Switch Mood</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="anthro-rail" aria-label="Palette and motion notes">
+      <div class="anthro-card">
+        <p class="anthro-kicker">PALETTE TOKENS</p>
+        <div class="anthro-swatches" aria-hidden="true">
+          <span style="background: var(--char-body)"></span>
+          <span style="background: var(--char-hand)"></span>
+          <span style="background: var(--accent)"></span>
+        </div>
+        <p class="anthro-note">High-saturation primaries grounded by deep ink outlines.</p>
+      </div>
+      <div class="anthro-card">
+        <p class="anthro-kicker">VOICE</p>
+        <p class="anthro-note">Direct, playful speech-bubble copy with zero jargon.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/30_anthropomorphic/anthropomorphic.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

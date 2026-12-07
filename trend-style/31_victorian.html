@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victorian — Engraved Letterpress</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/31_victorian/victorian.css">
+</head>
+<body data-theme="parchment">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Victorian paper">
+    <span class="vs-label">Press</span>
+    <button class="version-btn" data-theme-value="parchment">Parchment</button>
+    <button class="version-btn" data-theme-value="sepia">Sepia</button>
+    <button class="version-btn" data-theme-value="midnight">Midnight</button>
+  </div>
+
+  <div class="vic-layout">
+    <aside class="vic-rail" aria-label="Pressroom notes">
+      <div class="vic-plate">
+        <p class="vic-plate-kicker">PLATE I · ENGRAVING</p>
+        <p class="vic-plate-body">Fine copperplate hatching and double-rule borders frame the central title block.</p>
+      </div>
+      <div class="vic-plate">
+        <p class="vic-plate-kicker">SPECIMEN</p>
+        <p class="vic-plate-body">Romana Display, 48pt · Small-caps tracking · Hand-inked cotton rag.</p>
+      </div>
+    </aside>
+
+    <main class="vic-poster">
+      <div class="vic-frame">
+        <svg class="vic-corner vic-tl" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V16 Q16 16 16 4 H56 M12 44 Q12 12 44 12" fill="none" stroke="var(--gold)" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="var(--gold)"/></svg>
+        <svg class="vic-corner vic-tr" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V16 Q16 16 16 4 H56 M12 44 Q12 12 44 12" fill="none" stroke="var(--gold)" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="var(--gold)"/></svg>
+        <svg class="vic-corner vic-bl" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V16 Q16 16 16 4 H56 M12 44 Q12 12 44 12" fill="none" stroke="var(--gold)" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="var(--gold)"/></svg>
+        <svg class="vic-corner vic-br" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V16 Q16 16 16 4 H56 M12 44 Q12 12 44 12" fill="none" stroke="var(--gold)" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="var(--gold)"/></svg>
+
+        <header class="vic-head">
+          <span class="vic-ornament">❦</span>
+          <span class="vic-kicker">ANNO MDCCCLXXXIX</span>
+          <span class="vic-ornament">❦</span>
+        </header>
+
+        <section class="vic-crest" aria-label="Engraved ornamental crest">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Symmetrical engraved botanical filigree crest">
+            <defs>
+              <pattern id="vic-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="var(--gold)" stroke-width="0.9" opacity="0.45"/>
+              </pattern>
+            </defs>
+            <rect x="16" y="16" width="288" height="188" fill="url(#vic-hatch)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="26" y="26" width="268" height="168" fill="var(--paper)" stroke="var(--gold)" stroke-width="1.2"/>
+            <circle cx="160" cy="110" r="58" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+            <circle cx="160" cy="110" r="46" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M160 40 L174 96 L230 110 L174 124 L160 180 L146 124 L90 110 L146 96 Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="160" cy="110" r="10" fill="var(--gold)"/>
+          </svg>
+        </section>
+
+        <div class="vic-ribbon">ROYAL EXHIBITION · LONDON</div>
+
+        <section class="vic-title">
+          <h1>THE GRAND<br>COMPENDIUM</h1>
+          <p class="vic-sub">Finely Engraved Specimens &amp; Ornamental Type</p>
+        </section>
+
+        <footer class="vic-foot">
+          <button class="vic-btn" type="button" id="vic-edition-btn">Edition: First</button>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="vic-rail" aria-label="Colophon">
+      <div class="vic-plate">
+        <p class="vic-plate-kicker">COLOPHON</p>
+        <p class="vic-plate-body">Printed at Fleet Street Press. Every rule, ribbon, and corner flourish is set in symmetrical balance.</p>
+      </div>
+      <div class="vic-plate">
+        <p class="vic-plate-kicker">BINDING</p>
+        <p class="vic-plate-body">Gilt-edged folio with archival parchment stock.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/31_victorian/victorian.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graffiti — Street Tag Player</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/34_graffiti/graffiti.css">
+</head>
+<body data-theme="street">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Graffiti palette">
+    <span class="vs-label">Wall</span>
+    <button class="version-btn" data-theme-value="street">Street</button>
+    <button class="version-btn" data-theme-value="spray">Spray</button>
+    <button class="version-btn" data-theme-value="concrete">Concrete</button>
+  </div>
+
+  <div class="graf-layout">
+    <aside class="graf-rail" aria-label="Wall notes">
+      <div class="graf-sticker">
+        <p class="graf-kicker">CREW // 094</p>
+        <p class="graf-note">Thick 10px outline, hard drop-shadow, and overlapping bubble letterforms.</p>
+      </div>
+      <div class="graf-sticker">
+        <p class="graf-kicker">SPRAY CAPS</p>
+        <p class="graf-note">Fat cap fill + skinny cap highlights on raw concrete.</p>
+      </div>
+    </aside>
+
+    <main class="graf-poster">
+      <div class="graf-bg-tag" aria-hidden="true">PULSE</div>
+
+      <header class="graf-tag" aria-label="Bubble graffiti tag">
+        <svg viewBox="0 0 360 180" role="img" aria-label="Bold bubble street tag lettering">
+          <text x="184" y="122" text-anchor="middle" class="graf-shadow">PULSE!</text>
+          <text x="176" y="114" text-anchor="middle" class="graf-stroke">PULSE!</text>
+          <text x="176" y="114" text-anchor="middle" class="graf-fill">PULSE!</text>
+        </svg>
+      </header>
+
+      <section class="graf-player" aria-label="Street beat player">
+        <div class="graf-track">
+          <span class="graf-label">NOW SPINNING</span>
+          <strong id="graf-track-name">Block Party Break — 94 BPM</strong>
+        </div>
+        <div class="graf-bar" aria-hidden="true">
+          <div class="graf-progress" id="graf-progress"></div>
+        </div>
+        <div class="graf-controls">
+          <button class="graf-btn" type="button" id="graf-play-btn">Play / Pause</button>
+          <button class="graf-btn" type="button" id="graf-next-btn">Next Cut</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="graf-rail" aria-label="Crate list">
+      <div class="graf-sticker">
+        <p class="graf-kicker">SIDEWALK TAPE</p>
+        <p class="graf-note">01 · Block Party Break<br>02 · Subway Echo<br>03 · Rooftop Cypher</p>
+      </div>
+      <div class="graf-sticker">
+        <p class="graf-kicker">SURFACE</p>
+        <p class="graf-note">Sticker-slap cards with hard 6px ink shadows.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/34_graffiti/graffiti.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>
