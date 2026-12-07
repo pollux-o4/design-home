@@ -16,7 +16,9 @@
 @import url("./controls/workflow-patterns.css");
 @import url("./controls/accessibility-patterns.css");
 @import url("./controls/dark-patterns.css");
+@import url("./controls/mock-card.css");
 @import url("./controls/ratings.css");
+@import url("./controls/commerce.css");
 @import url("./controls/cognitive-biases.css");
 @import url("./controls/gestures.css");
 @import url("./controls/screen-navigation.css");

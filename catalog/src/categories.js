@@ -29,6 +29,11 @@ const definitions = [
     label: "평점과 리뷰",
     aliases: ["평점", "별점", "리뷰", "후기", "rating", "review"],
   },
+  {
+    id: "commerce",
+    label: "커머스와 가격",
+    aliases: ["커머스", "쇼핑", "가격", "할인", "쿠폰", "commerce", "pricing"],
+  },
 ];
 
 const CATEGORIES = Object.freeze(

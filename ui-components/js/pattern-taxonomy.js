@@ -7,6 +7,7 @@ import motion from "./pattern-topics/motion.js";
 import accessibility from "./pattern-topics/accessibility.js";
 import darkPatterns from "./pattern-topics/dark-patterns.js";
 import ratings from "./pattern-topics/ratings.js";
+import commerce from "./pattern-topics/commerce.js";
 import cognitiveBiases from "./pattern-topics/cognitive-biases.js";
 import gestures from "./pattern-topics/gestures.js";
 
@@ -22,6 +23,7 @@ export const topics = [
   cognitiveBiases,
   darkPatterns,
   ratings,
+  commerce,
 ];
 
 export function createPatternModel(catalog) {
