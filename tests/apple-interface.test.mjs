@@ -175,6 +175,10 @@ test("trend collection continues the home shell across mobile and desktop", asyn
     };
     const home = await shell();
     await page.locator(".hub-card").first().click();
+    await page
+      .locator(".grid .card")
+      .nth(trendStyles.length - 1)
+      .waitFor();
     assert.equal(await page.locator(".grid .card").count(), trendStyles.length);
     assert.deepEqual(await shell(), home);
     for (const width of [320, 390, 768, 1440]) {
