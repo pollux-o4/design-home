@@ -9,6 +9,7 @@ export const unitTestFiles = [
   "tests/dashboard-kit-usage.test.mjs",
   "tests/tooling-security.test.mjs",
   "tests/tooling-quality.test.mjs",
+  "tests/library-patterns-contract.test.mjs",
   "catalog/tests/library.test.js",
   "catalog/tests/module-boundaries.test.js",
   "catalog/tests/library-source.test.js",

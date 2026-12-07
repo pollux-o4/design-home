@@ -1,3 +1,4 @@
+import { topics } from "../ui-components/js/pattern-taxonomy.js";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createStaticServer } from "./support/static-server.mjs";
@@ -81,7 +82,7 @@ test("canvas registry supplies render counts, uniform description search and saf
   );
   assert.equal(await page.locator(".component-card").count(), 0);
   assert.ok(expected > (await page.locator(".component-card").count()));
-  assert.equal(await page.locator(".layer-item").count(), 6);
+  assert.equal(await page.locator(".layer-item").count(), topics.length);
   await page.locator("#search-input").fill("GNB");
   assert.ok((await page.locator(".component-card").count()) > 0);
   assert.ok((await page.locator(".component-card").count()) < expected);
