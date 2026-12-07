@@ -24,6 +24,11 @@ const definitions = [
     label: "다크 패턴",
     aliases: ["다크패턴", "기만", "속임수", "UX", "dark pattern", "deceptive"],
   },
+  {
+    id: "ratings",
+    label: "평점과 리뷰",
+    aliases: ["평점", "별점", "리뷰", "후기", "rating", "review"],
+  },
 ];
 
 const CATEGORIES = Object.freeze(

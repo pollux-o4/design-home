@@ -14,6 +14,7 @@ import * as accessibilityPatterns from "./accessibility-patterns.js";
 import * as layers from "./layers.js";
 import * as feedback from "./feedback.js";
 import * as darkPatterns from "./dark-patterns.js";
+import * as ratings from "./ratings.js";
 import * as cognitiveBiases from "./cognitive-biases.js";
 import * as gestures from "./gestures.js";
 import * as screenNavigation from "./screen-navigation.js";
@@ -34,6 +35,7 @@ const strategies = {
   ...layers,
   ...feedback,
   ...darkPatterns,
+  ...ratings,
   ...cognitiveBiases,
   ...gestures,
   ...screenNavigation,
