@@ -17,6 +17,7 @@ import * as darkPatterns from "./dark-patterns.js";
 import * as ratings from "./ratings.js";
 import * as commerce from "./commerce.js";
 import * as aiInterface from "./ai-interface.js";
+import * as dataViz from "./data-viz.js";
 import * as cognitiveBiases from "./cognitive-biases.js";
 import * as gestures from "./gestures.js";
 import * as screenNavigation from "./screen-navigation.js";
@@ -40,6 +41,7 @@ const strategies = {
   ...ratings,
   ...commerce,
   ...aiInterface,
+  ...dataViz,
   ...cognitiveBiases,
   ...gestures,
   ...screenNavigation,
