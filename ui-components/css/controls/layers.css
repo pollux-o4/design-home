@@ -56,3 +56,39 @@
     max-height: 85dvh;
   }
 }
+.sample-sheet {
+  inset: auto 0 0;
+  margin: 0 auto;
+  max-width: min(480px, 100vw);
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+  max-height: 85dvh;
+  padding-top: 12px;
+}
+.sample-sheet-handle {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ui-line);
+}
+.sample-sheet-actions {
+  display: flex;
+  flex-direction: column;
+}
+.sample-sheet-actions button {
+  min-height: 48px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sample-sheet-actions button:last-child {
+  border-bottom: 0;
+}
+.sample-sheet-actions .is-danger {
+  color: var(--ui-danger);
+}

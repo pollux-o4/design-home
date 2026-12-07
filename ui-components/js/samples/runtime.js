@@ -28,11 +28,7 @@ const strategies = {
   ...workflowPatterns,
   ...accessibilityPatterns,
   ...layers,
-  toast: feedback.toast,
-  snackbar: feedback.snackbar,
-  empty: feedback.empty,
-  retry: feedback.retry,
-  progress: feedback.progress,
+  ...feedback,
   feed,
 };
 const active = new Map();
@@ -49,4 +45,4 @@ export function mount(root, behavior) {
 export function command(id, name) {
   active.get(id)?.commands?.[name]?.();
 }
-export const notify = feedback.notify;
+export { notify } from "./notify.js";

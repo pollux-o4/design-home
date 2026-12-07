@@ -275,7 +275,7 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
         .map((c) => ({ id: c.id, render: c.render() })),
     );
     assert.equal(new Set(definitions.map((d) => d.id)).size, definitions.length);
-    assert.equal(definitions.length, 91);
+    assert.equal(definitions.length, 93);
     for (const definition of definitions) {
       assert.equal(
         /on(click|change|input|drop)=|style=|\p{Extended_Pictographic}/u.test(definition.render),
@@ -377,5 +377,39 @@ test("sidebar stays alongside content while a drawer opens as a dismissible laye
     await drawer.waitForFunction(() => !document.querySelector("dialog").open);
   } finally {
     await drawer.close();
+  }
+});
+test("coach mark walks every step, banner dismisses and bottom sheet reports the chosen action", async () => {
+  let p = await sample("coach-mark");
+  try {
+    await p.getByRole("button", { name: "기능 둘러보기" }).click();
+    const bubble = p.getByRole("dialog", { name: "기능 안내" });
+    assert.equal(await p.locator("[data-coach-count]").textContent(), "1 / 3");
+    await p.getByRole("button", { name: "다음" }).click();
+    await p.keyboard.press("Escape");
+    assert.equal(await bubble.isVisible(), false);
+    assert.equal(await p.locator(".is-coached").count(), 0);
+    assert.match(await p.locator("[data-status]").textContent(), /건너뛰었습니다/);
+    await p.getByRole("button", { name: "기능 둘러보기" }).click();
+    for (let i = 0; i < 3; i++) await p.locator("[data-coach-next]").click();
+    assert.match(await p.locator("[data-status]").textContent(), /마쳤습니다/);
+  } finally {
+    await p.close();
+  }
+  p = await sample("alert-banner");
+  try {
+    await p.getByRole("button", { name: "안내 닫기" }).click();
+    assert.equal(await p.locator("[data-dismissible]").isVisible(), false);
+  } finally {
+    await p.close();
+  }
+  p = await sample("bottom-sheet");
+  try {
+    await p.getByRole("button", { name: "더보기" }).click();
+    await p.getByRole("button", { name: "공유하기" }).click();
+    await p.locator(".ui-toast", { hasText: "공유 링크를 만들었습니다." }).waitFor();
+    assert.equal(await p.locator("dialog.sample-sheet").evaluate((d) => d.open), false);
+  } finally {
+    await p.close();
   }
 });

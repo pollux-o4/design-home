@@ -27,6 +27,7 @@ export default {
         "snackbar",
         "alert-banner",
         "tooltip",
+        "coach-mark",
         "badge",
         "avatar",
         "motion-counter",

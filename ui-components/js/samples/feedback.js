@@ -1,57 +1,5 @@
 import { announce } from "./lifecycle.js";
-/* Feedback Command keeps status text, optional Undo and expiry in one place. */
-export function notify(message, { action, actionLabel = "실행 취소", kind = "success" } = {}) {
-  let stack = document.getElementById("toast-container");
-  if (!stack) {
-    stack = document.createElement("div");
-    stack.id = "toast-container";
-    stack.setAttribute("aria-label", "알림");
-    document.body.append(stack);
-  }
-  while (stack.children.length >= 3) stack.firstElementChild.remove();
-  const toast = document.createElement("div");
-  toast.className = `ui-toast ${kind}`;
-  const text = document.createElement("span");
-  text.setAttribute("role", kind === "error" ? "alert" : "status");
-  text.textContent = message;
-  toast.append(text);
-  if (action) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "toast-action";
-    button.textContent = actionLabel;
-    button.addEventListener("click", () => {
-      action();
-      remove();
-    });
-    toast.append(button);
-  }
-  const dismiss = document.createElement("button");
-  dismiss.type = "button";
-  dismiss.className = "toast-dismiss";
-  dismiss.setAttribute("aria-label", "알림 닫기");
-  dismiss.textContent = "×";
-  dismiss.addEventListener("click", remove);
-  toast.append(dismiss);
-  stack.append(toast);
-  let timer;
-  function remove() {
-    clearTimeout(timer);
-    if (toast.contains(document.activeElement))
-      document.querySelector(".component-body button")?.focus();
-    toast.remove();
-  }
-  function start() {
-    clearTimeout(timer);
-    timer = setTimeout(remove, action ? 10000 : 4000);
-  }
-  toast.addEventListener("mouseenter", () => clearTimeout(timer));
-  toast.addEventListener("focusin", () => clearTimeout(timer));
-  toast.addEventListener("mouseleave", start);
-  toast.addEventListener("focusout", start);
-  start();
-  return remove;
-}
+import { notify } from "./notify.js";
 export function toast(root, scope) {
   scope.on(root, "click", (event) => {
     const button = event.target.closest("[data-notify]");
@@ -126,4 +74,50 @@ export function progress(root, scope) {
     announce(root, "업로드 중…");
     update(0);
   });
+}
+/* A dismissible notice hides itself and hands focus to the next status line. */
+export function dismiss(root, scope) {
+  const notice = root.querySelector("[data-dismissible]");
+  scope.on(root.querySelector("[data-dismiss]"), "click", () => {
+    notice.hidden = true;
+    announce(root, "안내를 닫았습니다.");
+  });
+}
+/* Coach mark: one step index drives highlight, bubble text, position and focus. */
+export function coachmark(root, scope) {
+  const targets = [...root.querySelectorAll("[data-coach-step]")];
+  const bubble = root.querySelector("[data-coach]");
+  const start = root.querySelector("[data-coach-start]");
+  const next = root.querySelector("[data-coach-next]");
+  let step = -1;
+  function show(index) {
+    targets[step]?.classList.remove("is-coached");
+    step = index;
+    if (step < 0 || step >= targets.length) {
+      bubble.hidden = true;
+      start.disabled = false;
+      announce(root, step < 0 ? "안내를 건너뛰었습니다." : "둘러보기를 마쳤습니다.");
+      step = -1;
+      start.focus();
+      return;
+    }
+    const target = targets[step];
+    target.classList.add("is-coached");
+    bubble.querySelector("[data-coach-text]").textContent = target.dataset.coachStep;
+    bubble.querySelector("[data-coach-count]").textContent = `${step + 1} / ${targets.length}`;
+    next.textContent = step === targets.length - 1 ? "완료" : "다음";
+    bubble.style.top = `${target.offsetTop + target.offsetHeight + 10}px`;
+    bubble.hidden = false;
+    next.focus();
+  }
+  scope.on(start, "click", () => {
+    start.disabled = true;
+    show(0);
+  });
+  scope.on(next, "click", () => show(step + 1));
+  scope.on(root.querySelector("[data-coach-skip]"), "click", () => show(-1));
+  scope.on(bubble, "keydown", (event) => {
+    if (event.key === "Escape") show(-1);
+  });
+  scope.own(() => targets[step]?.classList.remove("is-coached"));
 }
