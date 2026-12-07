@@ -1,9 +1,10 @@
-/* Floating theme switcher shared by trend pages; each page only sets the --vs-* tokens. */
+/* Theme switcher shared by trend pages; each page only sets the --vs-* tokens.
+   It sits in normal flow as the first row of the page, so it never covers page controls. */
 .version-switcher {
-  position: fixed;
-  top: 16px;
-  right: 16px;
+  position: relative;
   z-index: 20;
+  width: fit-content;
+  margin: 8px 16px 8px auto;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -40,20 +41,12 @@
   color: var(--vs-on-accent, Canvas);
 }
 
-/* Small screens: dock to the bottom thumb zone so it never covers a poster masthead. */
+/* Small screens: keep one scrollable row instead of wrapping into a tall block. */
 @media (max-width: 600px) {
   .version-switcher {
-    top: auto;
-    right: auto;
-    left: 50%;
-    bottom: 12px;
-    translate: -50% 0;
-    width: max-content;
-    max-width: calc(100vw - 24px);
+    margin-inline: 12px;
     flex-wrap: nowrap;
-  }
-
-  body:has(> .version-switcher) {
-    padding-bottom: 76px;
+    overflow-x: auto;
+    max-width: calc(100vw - 24px);
   }
 }

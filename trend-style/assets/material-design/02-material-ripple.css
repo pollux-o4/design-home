@@ -31,9 +31,9 @@ body[data-theme="v5"] .md-ripple .ripple-effect {
 
 /* Fixed Top-Right Version Switcher */
 .version-switcher {
-  position: fixed;
-  top: 16px;
-  right: 20px;
+  position: relative;
+  width: fit-content;
+  margin: 8px 16px 8px auto;
   background: var(--md-sys-color-surface);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 50px;
@@ -43,6 +43,22 @@ body[data-theme="v5"] .md-ripple .ripple-effect {
   gap: 6px;
   z-index: 1200;
   box-shadow: var(--md-elevation-3);
+}
+
+/* The body is a sidebar|main flex row: give the in-flow switcher its own first line. */
+body {
+  flex-wrap: wrap;
+}
+
+body::before {
+  content: "";
+  flex-basis: 100%;
+  order: -1;
+}
+
+body > .version-switcher {
+  order: -2;
+  margin-left: auto;
 }
 
 .switcher-title {

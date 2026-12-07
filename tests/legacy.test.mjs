@@ -30,7 +30,18 @@ test("all legacy trend pages load extracted assets without runtime or local asse
     });
     await page.goto(`${base}/trend-style/${file}`);
     if (file !== "index.html") {
-      assert.equal(await page.locator(".drag-handle-hint").count(), 1, file);
+      // Only a floating (fixed) theme switcher gets a drag handle; in-flow switchers get none.
+      const strayHandles = await page.$$eval(
+        ".drag-handle-hint",
+        (hints) =>
+          hints.length > 1 ||
+          hints.some(
+            (hint) =>
+              getComputedStyle(hint.parentElement).position !== "fixed" ||
+              !hint.parentElement.matches(":has([data-theme-switcher]), [data-theme-switcher]"),
+          ),
+      );
+      assert.equal(strayHandles, false, file);
       assert.equal(await page.locator("style").count(), 0, file);
       const themeControls = page
         .locator(".drag-handle-hint")

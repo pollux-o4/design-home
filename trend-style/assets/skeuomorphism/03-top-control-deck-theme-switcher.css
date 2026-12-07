@@ -3,9 +3,9 @@
    ========================================================================== */
 
 .theme-switcher-deck {
-  position: fixed;
-  top: 16px;
-  right: 20px;
+  position: relative;
+  width: fit-content;
+  margin: 8px 16px 8px auto;
   z-index: 9999;
   background: var(--panel-bg);
   border: var(--panel-border);

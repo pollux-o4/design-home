@@ -48,7 +48,32 @@ function audit(width) {
           : "";
       return `${el.tagName.toLowerCase()}${name} ${Math.round(r.width)}x${Math.round(r.height)}`;
     });
-  return { overflowX: doc.scrollWidth > width, height: doc.scrollHeight, smallTargets: small };
+  // A control whose centre is hit by an unrelated fixed layer (e.g. the theme switcher) cannot be clicked.
+  const fixedAncestor = (el) => {
+    for (let n = el; n && n !== document.body; n = n.parentElement)
+      if (getComputedStyle(n).position === "fixed") return n;
+    return null;
+  };
+  const covered = [
+    ...document.querySelectorAll("button, a[href], select, input, [role=button], [onclick]"),
+  ]
+    .filter((el) => {
+      const r = el.getBoundingClientRect();
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      if (r.width === 0 || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
+      const hit = document.elementFromPoint(x, y);
+      const layer = hit && fixedAncestor(hit);
+      return layer && !layer.contains(el) && !el.contains(hit) && !fixedAncestor(el);
+    })
+    .map((el) => `${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 24)}"`);
+  return {
+    overflowX: doc.scrollWidth > width,
+    height: doc.scrollHeight,
+    smallTargets: small,
+    covered,
+  };
 }
 
 const server = createCatalogServer();
@@ -97,7 +122,7 @@ try {
     await viewer.close();
   }
   await writeFile(join(out, "report.json"), JSON.stringify(report, null, 2));
-  const faults = report.filter((r) => r.overflowX || r.smallTargets.length);
+  const faults = report.filter((r) => r.overflowX || r.smallTargets.length || r.covered.length);
   console.log(
     `trend shots: ${pages.length} pages × ${Object.keys(viewports).length} viewports → ${out}`,
   );
@@ -105,6 +130,7 @@ try {
     if (f.overflowX) console.log(`overflow-x: ${f.page} @ ${f.viewport}`);
     for (const target of f.smallTargets)
       console.log(`small target: ${f.page} @ ${f.viewport}: ${target}`);
+    for (const target of f.covered) console.log(`covered: ${f.page} @ ${f.viewport}: ${target}`);
   }
   process.exitCode = faults.length ? 1 : 0;
 } finally {
