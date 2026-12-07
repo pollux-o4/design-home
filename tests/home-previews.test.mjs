@@ -167,11 +167,11 @@ test("home previews: hover, keyboard dismissal, touch hold/cancel, links and red
     await page.mouse.move(0, 0);
     await entry.locator("a").focus();
     assert.equal(await entry.evaluate((el) => el.classList.contains("is-previewing")), true);
-    await page.locator(".learning-entry a").last().focus();
+    await page.locator(".learning-entry[data-preview] a").last().focus();
     await page.waitForTimeout(100);
     assert.equal(
       await page
-        .locator(".learning-entry")
+        .locator(".learning-entry[data-preview]")
         .last()
         .evaluate((el) => el.classList.contains("is-previewing")),
       true,
