@@ -34,7 +34,7 @@ try {
     else await page.screenshot({ path, animations: "disabled" });
     await page.close();
   }
-  console.log("Design System Library: preview images exported");
+  console.log("Application guides: preview images exported");
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

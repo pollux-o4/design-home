@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Design System Library</title>
+    <title>적용 가이드 · Design Study</title>
     <link rel="stylesheet" href="../shared/css/interface.css" />
     <link rel="stylesheet" href="../shared/css/global-nav.css" />
     <script src="../shared/js/page-transitions.js"></script>
@@ -16,74 +16,22 @@
   <body class="design-workspace">
     <a class="skip-link" href="#main">본문으로</a>
     <header class="app-header">
-      <a class="brand" href="#/features"
+      <a class="brand" id="study-home" href="../trend-style/index.html"
         ><span class="brand-mark" aria-hidden="true"><svg class="ui-icon"><use href="../shared/assets/interface-icons.svg#library"/></svg></span
         ><span
-          >Design System Library<small>트렌드 · 컴포넌트</small></span
+          >적용 가이드<small>Design Study</small></span
         ></a
       >
-      <nav aria-label="주요 메뉴">
-        <a href="#/features">둘러보기</a>
-      </nav>
     </header>
-    <main id="main">
-      <section id="screen-heading" class="screen-heading">
-        <p id="eyebrow" class="eyebrow">DESIGN SYSTEM LIBRARY</p>
-        <h1 id="screen-title">디자인 트렌드</h1>
-        <p id="screen-description">화면의 색, 질감, 분위기를 살펴보세요.</p>
-      </section>
-      <div id="detail-toolbar" class="detail-toolbar" hidden>
-        <button
-          id="back"
-          aria-label="목록으로"
-          class="quiet-button"
-          type="button"
-        >
-          <svg class="ui-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#back"/></svg> <span>목록으로</span>
-        </button>
-        <nav aria-label="현재 위치">
-          <a id="parent-crumb"></a><span aria-hidden="true"> / </span
-          ><span>상세</span>
-        </nav>
+    <main id="main" aria-busy="true">
+      <div id="detail-toolbar" class="detail-toolbar">
+        <a id="back" class="quiet-button" href="../trend-style/index.html">
+          <svg class="ui-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#back"/></svg> <span id="back-label">돌아가기</span>
+        </a>
         <button id="copy-link" class="quiet-button" type="button">
           링크 복사</button
         ><span id="link-status" role="status"></span>
       </div>
-      <section id="library-list" aria-label="자료 목록">
-        <form id="search" role="search">
-          <svg class="ui-icon search-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#search"/></svg>
-          <label class="sr-only" for="query">자료 검색</label
-          ><input
-            id="query" type="search"
-            placeholder="미니멀, 다크, 입체…"
-            autocomplete="off"
-          /><button id="clear-search" type="button" aria-label="검색과 필터 초기화" hidden><svg class="ui-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#close"/></svg></button><button type="submit">검색</button>
-        </form>
-        <details id="filters" class="filters">
-          <summary>필터 <span id="filter-count"></span><svg class="ui-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#chevron"/></svg></summary>
-          <div id="facets" aria-label="검색 태그"></div>
-        </details>
-        <div class="result-heading">
-          <h2 id="list-title">전체 트렌드</h2>
-          <span id="count" role="status" aria-live="polite"></span>
-        </div>
-        <p id="notice" class="muted"></p>
-        <div id="results"></div>
-      </section>
-      <section id="feature-index" aria-label="둘러보기" hidden>
-        <div class="feature-list">
-          <a class="feature-row" href="#/trends">
-            <span class="feature-visual feature-visual--trends" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span><strong>디자인 트렌드</strong><small>색, 질감, 분위기가 다른 화면 예제</small></span>
-            <svg class="ui-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#arrow"/></svg>
-          </a>
-          <a class="feature-row" href="#/components">
-            <span class="feature-visual feature-visual--components" aria-hidden="true"><i></i><i></i></span>
-            <span><strong>컴포넌트</strong><small>조작 요소의 구조와 상호작용</small></span>
-            <svg class="ui-icon" aria-hidden="true"><use href="../shared/assets/interface-icons.svg#arrow"/></svg>
-          </a>
-        </div>
-      </section>
       <section id="detail" aria-label="선택한 자료" hidden>
         <div class="detail-heading">
           <div>
@@ -100,11 +48,8 @@
           >
         </div>
         <div class="detail-tabs" role="group" aria-label="상세 보기">
-          <button id="show-preview" type="button" aria-pressed="true">
-            미리보기</button
-          ><button id="show-guide" type="button" aria-pressed="false">
-            설명
-          </button>
+          <button id="show-guide" type="button" aria-pressed="true">설명</button
+          ><button id="show-preview" type="button" aria-pressed="false">미리보기</button>
         </div>
         <div id="preview-panel">
           <div class="preview-bar">
@@ -136,6 +81,6 @@
     </main>
     <script type="module" src="../catalog/web/app.js"></script>
     <script type="module" src="../shared/js/scrollbar.js"></script>
-<footer class="library-footer"><span>Design System Library</span><span>트렌드와 컴포넌트를 실제 화면으로 살펴보기.</span></footer>
+<footer class="library-footer"><span>Design Study</span><span>실제 화면과 적용 가이드를 함께 살펴보기.</span></footer>
 </body>
 </html>

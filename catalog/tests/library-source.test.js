@@ -1,22 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createLibrarySource } from "../web/library-source.js";
+import { loadGuideIndex } from "../web/guide-index.js";
 import { createRemoteSource, createStaticSource } from "../web/data-source.js";
 
 const reply = (body, ok = true) => ({ ok, json: async () => body });
-
-test("library routes map to kinds and keep repeated tags without presentation state", async () => {
-  let request;
-  const source = createLibrarySource({
-    search: async (value) => ((request = value), { results: [] }),
-    context: async (id) => ({ id }),
-  });
-  const params = new URLSearchParams("q=미니멀&tag=minimal&tag=dark&view=guide");
-  await source.list("components", params);
-  assert.deepEqual(request, { kind: "component", query: "미니멀", tags: ["minimal", "dark"] });
-  assert.deepEqual(await source.detail("trends", "a/b"), { id: "a/b" });
-  assert.throws(() => source.list("unknown", params), /없는 목록/);
-});
 
 test("remote source encodes requests and surfaces server errors", async () => {
   const urls = [];
@@ -25,8 +12,6 @@ test("remote source encodes requests and surfaces server errors", async () => {
       urls.push(url), url.includes("bad") ? reply({ error: "실패" }, false) : reply({})
     ),
   });
-  await source.search({ kind: "trend", query: "a b", tags: ["dark"] });
-  assert.equal(urls[0], "/api/search?kind=trend&q=a+b&tag=dark");
   await assert.rejects(source.context("bad"), /실패/);
   assert.equal(source.downloadUrl("a/b"), "/api/context?id=a%2Fb");
 });
@@ -42,10 +27,40 @@ test("static source loads the catalog once and rejects unknown ids before fetchi
       reply(String(url).endsWith("catalog.json") ? { designs } : { id: "one" })
     ),
   });
-  assert.equal((await source.search({ kind: "trend", query: "", tags: [] })).results.length, 1);
-  await source.search({ kind: "trend", query: "", tags: [] });
+  await assert.rejects(source.context("missing"), /없는 디자인 ID/);
   await assert.rejects(source.context("missing"), /없는 디자인 ID/);
   assert.deepEqual(await source.context("one"), { id: "one" });
   assert.equal(urls.filter((url) => url.endsWith("catalog.json")).length, 1);
   assert.equal(source.previewUrl("/trend-style/a.html"), "http://site/trend-style/a.html");
+});
+
+test("guide index links Study items to guides by trend id or sample id and degrades to none", async () => {
+  const designs = [
+    { id: "aurora-ui", kind: "trend", previewPath: "/trend-style/aurora-ui.html" },
+    {
+      id: "component-banner",
+      kind: "component",
+      previewPath: "/ui-components/index.html?view=specimen&component=alert-banner",
+    },
+  ];
+  const urls = [];
+  const guides = await loadGuideIndex("http://site/", {
+    fetch: async (url) => (urls.push(String(url)), reply({ designs })),
+  });
+  assert.deepEqual(urls, ["http://site/design-library/data/catalog.json"]);
+  assert.equal(
+    guides.find("trend", "aurora-ui").href,
+    "http://site/design-library/#/trends/aurora-ui",
+  );
+  assert.equal(
+    guides.find("component", "alert-banner").href,
+    "http://site/design-library/#/components/component-banner",
+  );
+  assert.equal(guides.find("component", "aurora-ui"), null);
+  const offline = await loadGuideIndex("http://site/", {
+    fetch: async () => {
+      throw new Error("offline");
+    },
+  });
+  assert.equal(offline.find("trend", "aurora-ui"), null);
 });

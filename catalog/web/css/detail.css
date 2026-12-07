@@ -1,3 +1,10 @@
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--ui-secondary);
+}
+
 .detail-toolbar nav {
   flex: 1 1 0%;
   color: var(--ui-secondary);

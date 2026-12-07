@@ -9,6 +9,21 @@ const definitions = [
     aliases: ["알림", "피드백", "안내", "notification", "feedback"],
   },
   { id: "navigation", label: "탐색", aliases: ["탐색", "이동", "navigation"] },
+  {
+    id: "gestures",
+    label: "제스처",
+    aliases: ["제스처", "터치", "손짓", "gesture", "touch"],
+  },
+  {
+    id: "cognitive-biases",
+    label: "심리와 편향",
+    aliases: ["심리", "편향", "행동경제학", "UX", "bias", "psychology"],
+  },
+  {
+    id: "dark-patterns",
+    label: "다크 패턴",
+    aliases: ["다크패턴", "기만", "속임수", "UX", "dark pattern", "deceptive"],
+  },
 ];
 
 const CATEGORIES = Object.freeze(
@@ -22,16 +37,3 @@ const CATEGORIES = Object.freeze(
 
 export const isCategory = (id) => Object.hasOwn(CATEGORIES, id);
 export const categoryOf = (id) => CATEGORIES[id] ?? null;
-
-// One pass, stable within a group; items without a category form one unlabeled group at the end.
-export function groupByCategory(items) {
-  const groups = new Map();
-  for (const item of items) {
-    const key = isCategory(item.category) ? item.category : null;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
-  }
-  return [...groups]
-    .map(([id, members]) => ({ category: categoryOf(id), items: members }))
-    .sort((a, b) => (a.category?.order ?? Infinity) - (b.category?.order ?? Infinity));
-}

@@ -36,25 +36,8 @@ export function renderContext(design, { previewUrl, downloadUrl }) {
   }
   const context = document.querySelector("#context");
   context.replaceChildren();
-  for (const [label, items] of [
-    ["적합한 의도", (design.tagDetails ?? []).map((tag) => `${tag.groupLabel} · ${tag.label}`)],
-    ["화면 구조", design.structure],
-    ["상호작용", design.interactions],
-    ["적용 전 확인", design.constraints],
-    ["적용 순서", design.adoption],
-  ]) {
-    const section = element("section");
-    section.append(element("h3", label));
-    const list = element("ul");
-    for (const item of items ?? [])
-      list.append(element("li", typeof item === "string" ? item : JSON.stringify(item)));
-    section.append(list);
-    context.append(section);
-  }
   if (design.documentation) {
-    const section = element("section");
-    section.append(element("h3", "디자인 문서"));
-    const body = element("div");
+    const body = element("div", "", "guide-notes");
     for (const block of design.documentation.split(/\n\s*\n/)) {
       const heading = /^(#{1,6}) (.+)$/.exec(block);
       if (heading) body.append(element(`h${Math.min(heading[1].length + 1, 6)}`, heading[2]));
@@ -64,8 +47,7 @@ export function renderContext(design, { previewUrl, downloadUrl }) {
         body.append(list);
       } else body.append(element("p", block));
     }
-    section.append(body);
-    context.append(section);
+    context.append(body);
   }
   const sources = element("details");
   sources.append(element("summary", `구현 원본 · ${(design.sourceFiles ?? []).length}개 파일`));

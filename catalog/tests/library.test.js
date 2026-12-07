@@ -107,8 +107,7 @@ test("repository reuses parsed documents until a file changes", async () => {
   }
 });
 
-test("components require a declared category and list groups follow the category order", async () => {
-  const { groupByCategory } = await import("../src/categories.js");
+test("components require a declared category and expose its label", () => {
   assert.throws(
     () => parseDesignDocument(doc({ ...metadata, kind: "component", category: "unknown" })),
     /category/,
@@ -117,18 +116,19 @@ test("components require a declared category and list groups follow the category
     doc({ ...metadata, kind: "component", category: "notifications-and-feedback" }),
   );
   assert.equal(parsed.categoryLabel, "알림과 피드백");
-  const groups = groupByCategory([
-    { id: "a", category: "navigation" },
-    { id: "b", category: "notifications-and-feedback" },
-    { id: "c" },
-    { id: "d", category: "navigation" },
-  ]);
-  assert.deepEqual(
-    groups.map(({ category, items }) => [category?.id ?? null, items.map((item) => item.id)]),
-    [
-      ["notifications-and-feedback", ["b"]],
-      ["navigation", ["a", "d"]],
-      [null, ["c"]],
-    ],
-  );
+});
+
+// Trend guides are study notes for non-specialists: what it is, then its features, no sentence endings.
+test("every trend guide is a two-part study note", async () => {
+  const trends = createLibrary({
+    documentsRoot: new URL("../../design-home-library/documents/", import.meta.url).pathname,
+  })
+    .designs()
+    .filter((design) => design.kind === "trend");
+  assert.ok(trends.length > 0);
+  for (const design of trends) {
+    const headings = [...design.documentation.matchAll(/^## (.+)$/gmu)].map((match) => match[1]);
+    assert.deepEqual(headings, ["무엇인가", "특징"], design.id);
+    assert.doesNotMatch(design.documentation, /다\.?$/mu, `${design.id} uses sentence endings`);
+  }
 });

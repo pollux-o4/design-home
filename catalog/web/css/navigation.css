@@ -4,19 +4,6 @@
     display: block;
   }
 
-  .app-header nav {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
-  }
-
-  .app-header nav a {
-    text-align: center;
-    padding: 13px 2px;
-    font-size: 11px;
-  }
-
   .brand small {
     font-size: 11px;
   }
@@ -69,33 +56,6 @@
   color: var(--ui-secondary);
 }
 
-.app-header nav {
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 99px;
-  background: var(--ui-soft);
-}
-
-.app-header nav a {
-  text-decoration: none;
-  white-space: nowrap;
-  padding: 9px 16px;
-  border-radius: 99px;
-  color: var(--ui-hover);
-  font-size: 12px;
-  transition:
-    background 180ms,
-    box-shadow 180ms;
-}
-
-.app-header nav a[aria-current="page"] {
-  color: var(--ui-text);
-  background: var(--ui-surface);
-  box-shadow: rgba(0, 0, 0, 0.03) 0px 2px 6px;
-  font-weight: 500;
-}
-
 .library-footer {
   max-width: 1120px;
   margin: auto;
@@ -121,10 +81,6 @@
     gap: 12px;
   }
 
-  .app-header nav {
-    margin: 0px;
-  }
-
   .brand small {
     display: none;
   }
@@ -139,21 +95,6 @@
 
   .brand {
     font-size: 14px;
-  }
-
-  .app-header nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    margin: 0px;
-    gap: 2px;
-  }
-
-  .app-header nav a {
-    min-width: 0;
-    padding: 9px 4px;
-    font-size: 11px;
-    white-space: normal;
   }
 
   .library-footer {

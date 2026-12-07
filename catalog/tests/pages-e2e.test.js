@@ -4,14 +4,8 @@ import { createStaticServer } from "../../tests/support/static-server.mjs";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
-import { library } from "../home-library.js";
 
-// The library is the source of truth for how many trend cards the list shows.
-const trendCount = library
-  .search("", undefined, undefined)
-  .results.filter((item) => item.kind === "trend").length;
-
-test("Pages landing → library → filtered detail → interactive preview and restored deep link", async () => {
+test("Pages under a prefix: Study card → guide → preview deep link → every guide and recovery", async () => {
   const root = resolve(".");
   const server = createStaticServer({ prefix: "/design-home/" });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -32,25 +26,21 @@ test("Pages landing → library → filtered detail → interactive preview and 
   await page.route("https://**/*", (route) => route.abort());
   try {
     await page.goto(base);
-    await page.locator(".library-invitation a").click();
-    await page.getByRole("link", { name: /디자인 트렌드/ }).click();
-    await page.locator(".design-card").first().waitFor();
-    assert.equal(await page.locator(".design-card").count(), trendCount);
-    assert.match(await page.locator(".brand").textContent(), /Design System Library/);
+    await page.locator("#dh-study-toggle").click();
+    await page.locator('#dh-study-panel a[href$="trend-style/index.html"]').click();
+    await page.locator('.card[data-id="material-design"] .card-guide').click();
+    await page.locator("#title").filter({ hasText: "머티리얼 디자인" }).waitFor();
+    assert.match(await page.locator(".brand").textContent(), /적용 가이드/);
     await mkdir(resolve(root, ".legacy-review"), { recursive: true });
     await page.screenshot({
-      path: resolve(root, ".legacy-review/design-library-desktop.png"),
+      path: resolve(root, ".legacy-review/design-guide-desktop.png"),
       fullPage: true,
     });
-    await page.locator("#query").fill("정보가 많은 관리 화면");
-    await page.locator("#search").evaluate((form) => form.requestSubmit());
-    await page.locator('.design-card[data-id="material-design"]').waitFor();
-    await page.locator("#filters summary").click();
-    await page.locator('#facets button[data-tag="minimal"]').click();
-    await page.locator('.design-card[data-id="flat-design"]').waitFor();
-    assert.equal(await page.locator(".design-card").count(), 1);
-    await page.locator('#facets button[data-tag="minimal"]').click();
-    await page.locator('.design-card[data-id="material-design"]').click();
+    const download = await page.request.get(await page.locator("#download").getAttribute("href"));
+    const downloaded = await download.json();
+    assert.equal(downloaded.id, "material-design");
+    assert.ok(downloaded.sourceFiles.every((file) => !Object.hasOwn(file, "absolutePath")));
+    await page.getByRole("button", { name: "미리보기", exact: true }).click();
     await page.frameLocator("#preview").locator(".theme-btn").nth(1).click();
     assert.match(
       await page.frameLocator("#preview").locator("body").getAttribute("data-theme"),
@@ -58,16 +48,8 @@ test("Pages landing → library → filtered detail → interactive preview and 
     );
     await page.reload();
     await page.locator("#title").filter({ hasText: "머티리얼 디자인" }).waitFor();
-    await page.getByRole("button", { name: "설명", exact: true }).click();
-    const download = await page.request.get(await page.locator("#download").getAttribute("href"));
-    const downloaded = await download.json();
-    assert.equal(downloaded.id, "material-design");
-    assert.ok(downloaded.sourceFiles.every((file) => !Object.hasOwn(file, "absolutePath")));
-    await page.getByRole("button", { name: "목록으로", exact: true }).click();
-    assert.equal(await page.locator("#query").inputValue(), "정보가 많은 관리 화면");
-    await page.getByRole("link", { name: "둘러보기", exact: true }).click();
-    await page.locator('.feature-row[href="#/components"]').click();
-    await page.locator('.design-card[data-id="component-modal"]').click();
+    assert.equal(await page.locator("#preview-panel").isVisible(), true);
+    await page.goto(`${base}design-library/#/components/component-modal?view=preview`);
     await page.frameLocator("#preview").locator("#demo-modal").waitFor();
     assert.equal(await page.frameLocator("#preview").locator(".component-card").count(), 1);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -76,7 +58,7 @@ test("Pages landing → library → filtered detail → interactive preview and 
       true,
     );
     await page.screenshot({
-      path: resolve(root, ".legacy-review/design-library-mobile.png"),
+      path: resolve(root, ".legacy-review/design-guide-mobile.png"),
       fullPage: true,
     });
     const catalog = await (
@@ -84,13 +66,13 @@ test("Pages landing → library → filtered detail → interactive preview and 
     ).json();
     for (const design of catalog.designs) {
       await page.goto(
-        `${base}design-library/#/${design.kind === "component" ? "components" : "trends"}/${design.id}`,
+        `${base}design-library/#/${design.kind === "component" ? "components" : "trends"}/${design.id}?view=preview`,
       );
       await page.locator("#title").filter({ hasText: design.title }).waitFor();
       await page.frameLocator("#preview").locator("body").waitFor();
     }
     await page.goto(`${base}design-library/#/trends?q=우주선엔진`);
-    await page.getByText("일치하는 디자인이 없습니다.", { exact: false }).waitFor();
+    await page.waitForURL(/trend-style\/index\.html$/);
     await page.goto(`${base}design-library/#/trends/unknown`);
     await page.locator("#error").filter({ hasText: "없는 디자인 ID" }).waitFor();
     await page.getByRole("link", { name: "Design Home", exact: true }).click();

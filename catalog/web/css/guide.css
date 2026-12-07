@@ -34,8 +34,7 @@ pre {
 
 #context {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 32px;
+  gap: 24px;
   background: var(--ui-surface);
   padding: 32px;
   border: 0px;
@@ -52,13 +51,28 @@ pre {
 
 @media (max-width: 760px) {
   #context {
-    grid-template-columns: 1fr;
     padding: 18px;
-    gap: 8px;
   }
 }
 @media (max-width: 640px) {
   #context {
     padding: 22px;
   }
+}
+
+/* Guide notes read like study notes: short headings, terse bullets, one readable column. */
+.guide-notes {
+  max-width: 68ch;
+}
+.guide-notes h3 {
+  margin: 28px 0 10px;
+  font-size: 17px;
+}
+.guide-notes h3:first-child {
+  margin-top: 0;
+}
+.guide-notes ul {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.75;
 }
