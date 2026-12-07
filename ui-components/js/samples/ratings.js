@@ -1,4 +1,5 @@
 import { announce } from "./lifecycle.js";
+import { bySampleId, replay } from "./sample-kit.js";
 import { tween } from "./tween.js";
 
 const syncStars = (root, value) => {
@@ -105,9 +106,7 @@ const strategies = {
       const next = stats();
       paint(next);
       countEl.textContent = `(${next.total}개 리뷰)`;
-      barsEl.classList.remove("is-updating");
-      void barsEl.offsetWidth;
-      barsEl.classList.add("is-updating");
+      replay(barsEl, "is-updating");
       tween(scope, {
         from: shown,
         to: next.avg,
@@ -163,9 +162,4 @@ const strategies = {
   },
 };
 
-export function rating(root, scope) {
-  const id =
-    root.closest("[data-comp-id]")?.dataset.compId ??
-    root.querySelector("[data-rating]")?.dataset.rating;
-  strategies[id]?.(root, scope);
-}
+export const rating = bySampleId(strategies);

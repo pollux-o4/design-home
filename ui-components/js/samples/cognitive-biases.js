@@ -1,7 +1,7 @@
 import { announce } from "./lifecycle.js";
+import { bySampleId, replay, won } from "./sample-kit.js";
 import { prefersReducedMotion as reduced, tween as run } from "./tween.js";
 // Strategy map: one entry per bias, dispatched from the panel's data-bias id.
-const won = (n) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const tween = (scope, from, to, ms, step) => run(scope, { from, to, ms, step });
 const act = (root, scope, name, handler) => {
   const el = root.querySelector(`[data-action="${name}"]`);
@@ -65,9 +65,7 @@ const strategies = {
     let positive = true;
     act(root, scope, "flip", () => {
       positive = !positive;
-      card.classList.remove("is-flipping");
-      void card.offsetWidth;
-      card.classList.add("is-flipping");
+      replay(card, "is-flipping");
       scope.later(
         () => {
           value.textContent = positive ? "80% 만족" : "20% 불만족";
@@ -103,9 +101,7 @@ const strategies = {
     act(root, scope, "join", (event) => {
       total += 1;
       count.textContent = total.toLocaleString("ko-KR");
-      count.classList.remove("is-bump");
-      void count.offsetWidth;
-      count.classList.add("is-bump");
+      replay(count, "is-bump");
       const me = document.createElement("span");
       me.className = "is-me";
       avatars.append(me);
@@ -187,6 +183,4 @@ const strategies = {
     for (const b of boxes) scope.on(b, "change", update);
   },
 };
-export function cognitiveBias(root, scope) {
-  strategies[root.dataset.sampleId]?.(root, scope);
-}
+export const cognitiveBias = bySampleId(strategies);

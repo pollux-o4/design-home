@@ -1,10 +1,6 @@
 import { announce } from "./lifecycle.js";
 import { track } from "./pointer-track.js";
-const restart = (el, cls) => {
-  el.classList.remove(cls);
-  void el.offsetWidth;
-  el.classList.add(cls);
-};
+import { bySampleId, replay as restart } from "./sample-kit.js";
 const strategies = {
   "gesture-tap"(root, scope) {
     const btn = root.querySelector("[data-tap]"),
@@ -294,6 +290,4 @@ const strategies = {
     set(1);
   },
 };
-export function gesture(root, scope) {
-  strategies[root.dataset.sampleId]?.(root, scope);
-}
+export const gesture = bySampleId(strategies);

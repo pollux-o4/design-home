@@ -44,7 +44,7 @@
       level: "basic",
       reference: ref,
       ...opts,
-      html: `<div class="rate-card" data-rating="${opts.id}"><p class="rate-prompt">${opts.prompt}</p>${opts.html}${status}</div>`,
+      html: `<div class="mock-card" data-rating="${opts.id}"><p class="mock-prompt">${opts.prompt}</p>${opts.html}${status}</div>`,
     });
 
   register(
