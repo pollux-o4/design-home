@@ -58,7 +58,7 @@ test("core dark-mode entry screens have no color contrast violations", async () 
     await page.emulateMedia({ colorScheme: "dark" });
     for (const path of [
       "index.html",
-      "design-library/#/features",
+      "design-library/#/trends/glassmorphism",
       "glossary/index.html",
       "libraries/index.html",
       "ui-components/index.html",

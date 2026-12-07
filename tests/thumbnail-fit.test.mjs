@@ -19,7 +19,7 @@ async function assertFittedImage(page, image, width) {
   await image.scrollIntoViewIfNeeded();
   await image.evaluate((image) => image.decode());
   for (const hover of [false, true]) {
-    if (hover) await image.hover();
+    if (hover) await image.hover({ force: true });
     else await page.mouse.move(0, 0);
     const fit = await image.evaluate((image) => {
       const style = getComputedStyle(image);
@@ -39,7 +39,7 @@ async function assertFittedImage(page, image, width) {
       const rect = image.getBoundingClientRect(),
         frame = image.parentElement.getBoundingClientRect();
       return {
-        id: image.closest(".design-card")?.dataset.id || image.id || image.src.split("/").pop(),
+        id: image.closest(".card")?.dataset.id || image.id || image.src.split("/").pop(),
         complete:
           image.naturalWidth * scale <= width + 1 && image.naturalHeight * scale <= height + 1,
         inFrame:
@@ -57,17 +57,15 @@ async function assertFittedImage(page, image, width) {
   }
 }
 
-test("every library thumbnail preserves the whole source without enlarging small captures", async () => {
+test("every study trend thumbnail preserves the whole source without enlarging small captures", async () => {
   const page = await browser.newPage();
   try {
-    for (const category of ["components", "trends"]) {
-      await page.goto(`${base}/design-library/#/${category}`);
-      await page.locator(".design-thumbnail").first().waitFor();
-      for (const width of [390, 768, 1440]) {
-        await page.setViewportSize({ width, height: 1000 });
-        for (const image of await page.locator(".design-thumbnail").all()) {
-          await assertFittedImage(page, image, width);
-        }
+    await page.goto(`${base}/trend-style/index.html`);
+    await page.locator(".card-art img").first().waitFor();
+    for (const width of [390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      for (const image of await page.locator(".card-art img").all()) {
+        await assertFittedImage(page, image, width);
       }
     }
   } finally {

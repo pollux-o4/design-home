@@ -24,7 +24,7 @@ after(async () => {
   );
 });
 for (const mode of [0, 1])
-  test(`${mode ? "static" : "local"}: style selection → detail, search recovery, keyboard, history, clipboard, responsive`, async () => {
+  test(`${mode ? "static" : "local"}: guide deep link, clipboard, history back to the Study item, responsive`, async () => {
     const base = bases[mode];
     const context = await browser.newContext({
       viewport: { width: 1440, height: 1000 },
@@ -45,41 +45,16 @@ for (const mode of [0, 1])
       await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       await page.locator("#copy-link").click();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
-      await page.locator("#show-guide").click();
       assert.equal(await page.locator("#guide-panel").isVisible(), true);
+      await page.locator("#show-preview").click();
       await page.reload();
-      await page.locator("#guide-panel").waitFor();
-      await page.locator("#back").click();
-      await page.locator(".design-card").first().waitFor();
-      await page.locator("#query").fill("우주선엔진");
-      await page.getByRole("button", { name: "전체 디자인 보기", exact: true }).waitFor();
-      await page.getByRole("button", { name: "전체 디자인 보기", exact: true }).click();
-      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 13);
-      assert.equal(await page.locator("#query").inputValue(), "");
-      await page.locator("#query").fill("미니멀");
-      await page.waitForFunction(
-        () =>
-          document.querySelector("main").getAttribute("aria-busy") === "false" &&
-          location.hash.includes("q="),
-      );
-      await page.locator("#clear-search").click();
-      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 13);
-      const card = page.locator(".design-card").nth(7),
-        id = await card.getAttribute("data-id");
-      await card.scrollIntoViewIfNeeded();
-      const scroll = await page.evaluate(() => scrollY);
-      await card.focus();
-      await page.keyboard.press("Enter");
-      await page.locator("#title").waitFor();
-      await page.goBack();
-      await page.waitForFunction((id) => document.activeElement?.dataset.id === id, id);
-      assert.ok(Math.abs((await page.evaluate(() => scrollY)) - scroll) < 10);
+      await page.locator("#preview-panel").waitFor();
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           true,
-          `library overflow ${width}`,
+          `guide overflow ${width}`,
         );
         await page.goto(`${base}/index.html`);
         assert.equal(
@@ -92,12 +67,10 @@ for (const mode of [0, 1])
           await page.evaluate(() => /\p{Emoji_Presentation}/u.test(document.body.innerText)),
           false,
         );
-        await page.goto(`${base}/design-library/#/trends`);
-        await page.locator(".design-card").first().waitFor();
+        await page.goto(`${base}/design-library/#/trends/glassmorphism?view=preview`);
+        await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       }
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.locator(".design-card").first().click();
-      await page.locator("#title").waitFor();
       assert.equal(
         await page
           .locator("#preview")
@@ -107,8 +80,9 @@ for (const mode of [0, 1])
       await page.locator("#mobile").click();
       assert.equal(await page.locator("#preview").evaluate((node) => node.clientWidth), 390);
       await page.locator("#back").click();
-      await page.locator(".design-card").nth(1).click();
-      await page.locator("#title").waitFor();
+      await page.waitForURL(/trend-style\/glassmorphism\.html$/);
+      await page.goBack();
+      await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       await page.waitForFunction(
         () => document.querySelector("main").getAttribute("aria-busy") === "false",
       );
@@ -123,7 +97,7 @@ for (const mode of [0, 1])
     }
   });
 
-test("home routes to five learning areas and keeps project review separate", async () => {
+test("home routes to five learning areas and has no separate library entry", async () => {
   const page = await browser.newPage();
   try {
     await page.goto(`${bases[0]}/index.html`);
@@ -143,7 +117,7 @@ test("home routes to five learning areas and keeps project review separate", asy
         "./higgsfield-insights/index.html",
       ],
     );
-    assert.equal(await page.locator('.library-invitation a[href="./design-library/"]').count(), 1);
+    assert.equal(await page.locator('a[href*="design-library"]').count(), 0);
     await page.locator("#dh-lang-en").click();
     assert.match(await page.locator(".hub-grid").innerText(), /Glossary/);
     await page.locator("#dh-lang-ko").click();
@@ -206,7 +180,7 @@ test("trend collection continues the home shell across mobile and desktop", asyn
         .evaluate((node) => getComputedStyle(node).transitionDuration),
       "0s",
     );
-    await page.locator(".card").first().focus();
+    await page.locator(".card .card-link").first().focus();
     await page.keyboard.press("Enter");
     await page.waitForURL("**/skeuomorphism.html");
     assert.deepEqual(failures, []);

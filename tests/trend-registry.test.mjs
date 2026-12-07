@@ -22,7 +22,9 @@ test("every registered trend id names its page, assets, preview, moods and Engli
     assert.ok(style.moods.length > 0 && style.moods.every((mood) => moods.has(mood)), style.id);
     assert.equal(typeof english[`trend_card_${style.id}`], "string", style.id);
   }
-  const copyKeys = Object.keys(english).filter((key) => /^trend_card_(?!explore$)/.test(key));
+  const copyKeys = Object.keys(english).filter((key) =>
+    /^trend_card_(?!(?:explore|guide)$)/.test(key),
+  );
   assert.deepEqual(
     copyKeys.filter((key) => !ids.has(key.slice(11))),
     [],

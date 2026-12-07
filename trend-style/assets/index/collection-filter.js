@@ -18,7 +18,7 @@ export function mountCollectionFilter(root = document) {
     index = cards.map((card) => {
       const moods = card.dataset.moods.split(" ");
       const text =
-        `${card.textContent} ${moods.map((item) => moodLabels[item]).join(" ")}`.toLocaleLowerCase();
+        `${card.textContent} ${card.dataset.keywords ?? ""} ${moods.map((item) => moodLabels[item]).join(" ")}`.toLocaleLowerCase();
       return { card, moods, text };
     });
   }
@@ -47,10 +47,11 @@ export function mountCollectionFilter(root = document) {
     filterCollection();
     search.focus();
   });
-  document.addEventListener("dh:language-change", () => {
+  function refresh() {
     buildIndex();
     filterCollection();
-  });
-  buildIndex();
-  filterCollection();
+  }
+  document.addEventListener("dh:language-change", refresh);
+  refresh();
+  return { refresh };
 }

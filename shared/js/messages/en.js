@@ -37,10 +37,6 @@ export default {
   card2_title: "Patterns",
   card2_desc: "Try inputs, interactions, and feedback yourself.",
   card2_action: "Explore patterns",
-  card3_tag: "Trends and components",
-  card3_title: "Design System Library",
-  card3_desc: "Browse design trends and components with live screens and notes.",
-  card3_action: "Open the library",
   footer_text: "© 2026 Design Home. A better way to explore design.",
   trend_search_label: "Search styles",
   trend_search_empty: "No matching styles. Try a different search or mood.",
@@ -62,6 +58,7 @@ export default {
   trend_header_subtitle:
     "Explore live interactive demonstrations of 15 iconic UI design trends from Skeuomorphism to Kinetic Typography.",
   trend_card_explore: "Explore Style",
+  trend_card_guide: "Apply guide",
   trend_card_skeuomorphism:
     "A polished style that recreates the texture and depth of real-world objects in digital interfaces.",
   "trend_card_flat-design": "A clear, minimal approach focused on bold color and essential form.",
@@ -114,8 +111,6 @@ export default {
   hub_eyebrow: "EXPLORE & LEARN",
   hub_title: "What would you like to explore?",
   home_preview_hint: "Hover or hold to see inside",
-  invitation_title: "Trends and components, in one place.",
-  invitation_desc: "Open live screens and read how each one is built and behaves.",
   home_glossary_title: "Glossary",
   home_glossary_desc: "Understand UI, UX, and motion terms visually.",
   home_glossary_action: "Look up a term",

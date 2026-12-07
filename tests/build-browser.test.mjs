@@ -36,7 +36,7 @@ test("built learning pages load, preserve interactions, and resolve under a depl
     "ui-components/index.html",
     "glossary/index.html",
     "libraries/index.html",
-    "design-library/index.html#/trends",
+    "design-library/index.html#/trends/glassmorphism",
     "trend-style/index.html",
     "trend-style/aurora-ui.html",
   ];
@@ -83,11 +83,12 @@ test("built learning pages load, preserve interactions, and resolve under a depl
             "true",
           );
         }
-        if (route === "design-library/index.html#/trends") {
-          assert.ok((await page.locator(".design-card").count()) > 0);
-          await page.locator("#query").fill("glass");
-          await page.locator(".design-card").first().waitFor();
-          assert.ok((await page.locator(".design-card").count()) > 0);
+        if (route === "design-library/index.html#/trends/glassmorphism") {
+          await page.locator("#back").waitFor();
+          assert.match(
+            await page.locator("#back").getAttribute("href"),
+            /trend-style\/glassmorphism\.html$/,
+          );
         }
         if (route === "trend-style/aurora-ui.html") {
           // Shared runtime scripts resolve under the deployment prefix.

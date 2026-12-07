@@ -4,6 +4,7 @@ import {
   collectStaticSiteAssets,
   collectStaticSitePages,
 } from "../scripts/site-build/static-site-assets.mjs";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
 
@@ -55,6 +56,18 @@ test("production asset inventory excludes workspace and tool data", async () => 
       fileNames.some((fileName) => fileName.startsWith(excludedPrefix)),
       false,
       excludedPrefix,
+    );
+  }
+});
+
+// Cross-document view transitions reject on cancelled navigations; every page must load the handler.
+test("ux_001: every production page settles cancelled view transitions", async () => {
+  for (const { fileName } of await collectStaticSitePages(root)) {
+    const source = await readFile(`${root}${fileName}`, "utf8");
+    assert.match(
+      source,
+      /shared\/js\/page-transitions\.js/u,
+      `${fileName} misses page-transitions.js`,
     );
   }
 });
