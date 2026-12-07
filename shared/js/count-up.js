@@ -3,7 +3,10 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const format = (value, decimals) =>
-    decimals > 0 ? value.toFixed(decimals) : Math.round(value).toLocaleString();
+    value.toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
 
   window.dhCountUp = (
     el,
