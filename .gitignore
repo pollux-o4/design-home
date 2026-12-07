@@ -24,3 +24,6 @@ yarn-error.log*
 .legacy-review/
 
 # Local Design Compare captures and invocation evidence
+
+# Claude Code personal settings
+.claude/settings.local.json
