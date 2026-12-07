@@ -5,6 +5,7 @@ import {
   collectStaticSitePages,
 } from "../scripts/site-build/static-site-assets.mjs";
 import { fileURLToPath } from "node:url";
+import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -26,7 +27,7 @@ test("production inputs include all learning and legacy pages for Vite multi-pag
     [...fileNames].filter(
       (fileName) => fileName.startsWith("trend-style/") && fileName.endsWith(".html"),
     ).length,
-    16,
+    trendStyles.length + 1,
   );
 });
 

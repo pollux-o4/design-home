@@ -37,6 +37,17 @@ test("all legacy trend pages load extracted assets without runtime or local asse
         .locator("..")
         .locator("button, input[type=radio]");
       if (await themeControls.count()) await themeControls.last().click({ force: true });
+      const shared = page.locator("[data-theme-switcher] [data-theme-value]");
+      if (await shared.count()) {
+        const expected = await shared.last().getAttribute("data-theme-value");
+        await shared.last().click({ force: true });
+        assert.equal(await page.locator("body").getAttribute("data-theme"), expected, file);
+        assert.equal(
+          await page.locator('[data-theme-value][aria-pressed="true"]').count(),
+          1,
+          file,
+        );
+      }
     }
     assert.deepEqual(errors, [], file);
     await page.close();

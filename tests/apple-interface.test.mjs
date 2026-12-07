@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { createStaticServer } from "./support/static-server.mjs";
 import { chromium } from "playwright";
 import { createHubServer } from "../design-compare/hub/server.js";
+import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
+const minimalStyles = trendStyles.filter(({ moods }) => moods.includes("minimal")).length;
 let browser, local, staticServer, bases;
 before(async () => {
   local = createHubServer();
@@ -172,7 +174,7 @@ test("trend collection continues the home shell across mobile and desktop", asyn
     };
     const home = await shell();
     await page.locator(".hub-card").first().click();
-    assert.equal(await page.locator(".grid .card").count(), 15);
+    assert.equal(await page.locator(".grid .card").count(), trendStyles.length);
     assert.deepEqual(await shell(), home);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -187,10 +189,10 @@ test("trend collection continues the home shell across mobile and desktop", asyn
       await image.evaluate((node) => node.decode());
     }
     await page.locator("#dh-lang-en").click();
-    assert.match(await page.locator(".hero-title").innerText(), /Fifteen possibilities/);
+    assert.match(await page.locator(".hero-title").innerText(), /Twenty-one possibilities/);
     assert.match(await page.locator(".card-desc").first().innerText(), /real-world objects/);
     await page.locator("#dh-lang-ko").click();
-    assert.match(await page.locator(".hero-title").innerText(), /열다섯 가지/);
+    assert.match(await page.locator(".hero-title").innerText(), /스물한 가지/);
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(
       await page
@@ -232,10 +234,13 @@ test("spotlight rotates, pauses, and mood filters work within the collection", a
     await page.waitForTimeout(5200);
     assert.equal(await active.innerText(), "Claymorphism");
     await page.locator('[data-mood="minimal"]').click();
-    assert.equal(await page.locator(".grid .card:visible").count(), 3);
-    assert.equal(await page.locator(".collection-count").innerText(), "3 / 15");
+    assert.equal(await page.locator(".grid .card:visible").count(), minimalStyles);
+    assert.equal(
+      await page.locator(".collection-count").innerText(),
+      `${minimalStyles} / ${trendStyles.length}`,
+    );
     await page.locator('[data-mood="all"]').click();
-    assert.equal(await page.locator(".grid .card:visible").count(), 15);
+    assert.equal(await page.locator(".grid .card:visible").count(), trendStyles.length);
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(await page.locator(".carousel-play").getAttribute("aria-pressed"), "true");
     for (const width of [320, 390, 768, 1440]) {
@@ -265,11 +270,11 @@ test("collection search combines with mood and recovers from empty results", asy
     await page.locator('[data-mood="all"]').click();
     assert.equal(await page.locator(".grid .card:visible").count(), 1);
     await search.fill("미니멀");
-    assert.equal(await page.locator(".grid .card:visible").count(), 3);
+    assert.equal(await page.locator(".grid .card:visible").count(), minimalStyles);
     await page.locator("#style-search-clear").click();
     assert.equal(await search.inputValue(), "");
     assert.equal(await search.evaluate((node) => node === document.activeElement), true);
-    assert.equal(await page.locator(".grid .card:visible").count(), 15);
+    assert.equal(await page.locator(".grid .card:visible").count(), trendStyles.length);
     assert.equal(await page.locator(".collection-empty").isVisible(), false);
     await page.setViewportSize({ width: 320, height: 800 });
     assert.equal(

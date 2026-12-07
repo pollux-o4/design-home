@@ -12,18 +12,25 @@ export function mountCollectionFilter(root = document) {
   const clear = root.querySelector("#style-search-clear");
   const empty = root.querySelector(".collection-empty");
   const count = root.querySelector(".collection-count");
+  // Search text is cached per card and rebuilt only when the language changes.
+  let index = [];
+  function buildIndex() {
+    index = cards.map((card) => {
+      const moods = card.dataset.moods.split(" ");
+      const text =
+        `${card.textContent} ${moods.map((item) => moodLabels[item]).join(" ")}`.toLocaleLowerCase();
+      return { card, moods, text };
+    });
+  }
   function filterCollection() {
     clear.hidden = !search.value;
     const mood = filters.find((filter) => filter.getAttribute("aria-pressed") === "true").dataset
       .mood;
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    cards.forEach((card) => {
-      const moods = card.dataset.moods.split(" ");
-      const text =
-        `${card.textContent} ${moods.map((item) => moodLabels[item]).join(" ")}`.toLocaleLowerCase();
+    for (const { card, moods, text } of index) {
       card.hidden =
         (mood !== "all" && !moods.includes(mood)) || !terms.every((term) => text.includes(term));
-    });
+    }
     const visible = cards.filter((card) => !card.hidden).length;
     count.textContent = `${visible} / ${cards.length}`;
     empty.hidden = visible !== 0;
@@ -40,5 +47,10 @@ export function mountCollectionFilter(root = document) {
     filterCollection();
     search.focus();
   });
-  document.addEventListener("dh:language-change", filterCollection);
+  document.addEventListener("dh:language-change", () => {
+    buildIndex();
+    filterCollection();
+  });
+  buildIndex();
+  filterCollection();
 }
