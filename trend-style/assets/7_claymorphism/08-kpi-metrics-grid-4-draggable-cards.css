@@ -13,6 +13,8 @@
   flex-direction: column;
   justify-content: space-between;
   min-height: 150px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .kpi-card:active {
   cursor: grabbing;

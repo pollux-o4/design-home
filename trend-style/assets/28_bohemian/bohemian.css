@@ -74,7 +74,8 @@ body {
 }
 
 .boho-poster {
-  width: min(560px, 100%);
+  /* Portrait poster: bound by viewport height so the title stays above the fold. */
+  width: min(100% - 2rem, 1200px, (100dvh - 6rem) * 0.72);
   background: var(--paper);
   border: 1px solid rgba(0, 0, 0, 0.1);
   padding: 28px;

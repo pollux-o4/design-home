@@ -76,7 +76,7 @@ body {
 }
 
 .lux-sheet {
-  width: min(820px, 100%);
+  width: min(100% - 2rem, 1280px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--bg);
   overflow: hidden;

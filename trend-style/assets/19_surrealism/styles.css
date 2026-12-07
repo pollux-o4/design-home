@@ -192,7 +192,8 @@ a {
 .poster {
   position: relative;
   min-height: max(640px, 100svh);
-  overflow: hidden;
+  overflow: clip;
+  min-width: 0;
   display: grid;
   align-items: end;
 }

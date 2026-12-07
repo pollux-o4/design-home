@@ -31,7 +31,9 @@
   justify-content: space-between;
   gap: 14px;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
+  min-width: 0;
+  overflow-wrap: anywhere;
   cursor: grab;
   user-select: none;
   transition:

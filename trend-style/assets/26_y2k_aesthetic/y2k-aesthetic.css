@@ -72,7 +72,7 @@ body {
 }
 
 .y2k-poster {
-  width: min(680px, 100%);
+  width: min(100% - 2rem, 1200px);
   min-height: 520px;
   padding: 36px 28px;
   border: 2px solid rgba(255, 255, 255, 0.55);

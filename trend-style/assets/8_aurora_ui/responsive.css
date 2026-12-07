@@ -23,7 +23,7 @@
   height: 100dvh;
   overflow-y: auto;
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .app-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "header" "sidebar" "main";
@@ -73,7 +73,7 @@
     max-width: calc(100vw - 24px);
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .sidebar {
     display: flex;
   }

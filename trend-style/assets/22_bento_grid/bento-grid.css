@@ -81,7 +81,7 @@ body {
 }
 
 .bento-shell {
-  max-width: 1080px;
+  width: min(100% - 2rem, 1440px);
   margin: 48px auto 0;
   display: grid;
   gap: 16px;

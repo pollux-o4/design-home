@@ -69,7 +69,7 @@ body {
 }
 
 .poster-frame {
-  width: min(760px, 100%);
+  width: min(100% - 2rem, 1280px);
   border: 1px solid var(--rule);
   display: grid;
   grid-template-columns: 42px 1fr 42px;
