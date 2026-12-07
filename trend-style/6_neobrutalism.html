@@ -3,26 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neobrutalism SaaS Analytics Dashboard</title>
+    <title>Neobrutalism — Raw Dash Analytics &amp; Widget Kit</title>
     <!-- Google Fonts for Neobrutalist Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@500;700;900&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/6_neobrutalism/styles.css">
+    <link rel="stylesheet" href="assets/6_neobrutalism/09-polish-tokens-states.css">
+    <link rel="stylesheet" href="assets/6_neobrutalism/10-widget-gallery.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
 
     <!-- ==========================================================================
        TOP-RIGHT 6-VERSION SWITCHER
        ========================================================================== -->
-    <div class="version-switcher">
-        <label>Theme Variant:</label>
-        <button class="version-btn active" onclick="switchTheme(1)">1</button>
-        <button class="version-btn" onclick="switchTheme(2)">2</button>
-        <button class="version-btn" onclick="switchTheme(3)">3</button>
-        <button class="version-btn" onclick="switchTheme(4)">4</button>
-        <button class="version-btn" onclick="switchTheme(5)">5</button>
-        <button class="version-btn" onclick="switchTheme(6)">6</button>
+    <div class="version-switcher" role="group" aria-labelledby="variantLabel">
+        <span class="switcher-label" id="variantLabel">Variant</span>
+        <button class="version-btn active" onclick="switchTheme(1)" aria-label="Cream Studio">Cream</button>
+        <button class="version-btn" onclick="switchTheme(2)" aria-label="Teal Workshop">Teal</button>
+        <button class="version-btn" onclick="switchTheme(3)" aria-label="Signal Yellow">Signal</button>
+        <button class="version-btn" onclick="switchTheme(4)" aria-label="Blueprint">Blue</button>
+        <button class="version-btn" onclick="switchTheme(5)" aria-label="Newsprint">Print</button>
+        <button class="version-btn" onclick="switchTheme(6)" aria-label="Night Shift">Night</button>
     </div>
 
     <!-- ==========================================================================
@@ -30,12 +33,12 @@
        ========================================================================== -->
     <header class="header">
         <div class="brand-container">
-            <a href="#" class="brand-logo">
-                ⚡ RAW_DASH <span>v2.4</span>
+            <a href="#main" class="brand-logo">
+                <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg> Raw Dash <span>v2.4</span>
             </a>
             <!-- Date Selector Dropdown -->
             <div class="select-wrapper">
-                <select class="brutal-select" id="dateRangeSelect" onchange="onDateRangeChange(this.value)">
+                <select class="brutal-select" id="dateRangeSelect" aria-label="Date range" onchange="onDateRangeChange(this.value)">
                     <option value="today">Today (Aug 4)</option>
                     <option value="week" selected>This Week</option>
                     <option value="month">This Month</option>
@@ -47,8 +50,8 @@
         <div class="header-controls">
             <!-- Profile Switcher -->
             <div class="select-wrapper">
-                <select class="brutal-select" id="profileSelect">
-                    <option value="acme">Acme Corp ⚡</option>
+                <select class="brutal-select" id="profileSelect" aria-label="Workspace">
+                    <option value="acme">Acme Corp</option>
                     <option value="stark">Stark Industries</option>
                     <option value="cyber">Cyberdyne Systems</option>
                 </select>
@@ -76,14 +79,14 @@
     <div class="dashboard-container">
         
         <!-- SIDEBAR WITH ACCORDION SUB-MENUS -->
-        <aside class="sidebar">
+        <nav class="sidebar" aria-label="Dashboard sections">
             <div class="sidebar-title">NAVIGATION MENU</div>
 
             <!-- Accordion Item 1: Analytics -->
             <div class="accordion-item open">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>📊 Analytics</span>
-                    <span class="icon-arrow">▼</span>
+                    <span>Analytics</span>
+                    <svg class="icon-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
                 </button>
                 <div class="accordion-content">
                     <ul class="nav-list">
@@ -98,8 +101,8 @@
             <!-- Accordion Item 2: Reports -->
             <div class="accordion-item">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>📁 Reports</span>
-                    <span class="icon-arrow">▼</span>
+                    <span>Reports</span>
+                    <svg class="icon-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
                 </button>
                 <div class="accordion-content">
                     <ul class="nav-list">
@@ -113,8 +116,8 @@
             <!-- Accordion Item 3: Team -->
             <div class="accordion-item">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>👥 Team Workspace</span>
-                    <span class="icon-arrow">▼</span>
+                    <span>Team Workspace</span>
+                    <svg class="icon-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
                 </button>
                 <div class="accordion-content">
                     <ul class="nav-list">
@@ -127,8 +130,8 @@
             <!-- Accordion Item 4: Settings -->
             <div class="accordion-item">
                 <button class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>⚙️ Settings</span>
-                    <span class="icon-arrow">▼</span>
+                    <span>Settings</span>
+                    <svg class="icon-arrow" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
                 </button>
                 <div class="accordion-content">
                     <ul class="nav-list">
@@ -142,32 +145,33 @@
             <!-- Sidebar Health Gauge Widget -->
             <div class="sidebar-widget">
                 <h4>CLUSTER CAPACITY</h4>
-                <div style="font-size: 0.8rem; font-weight: 800;">84% Nodes Active</div>
+                <div class="widget-meta">84% nodes active</div>
                 <div class="progress-bar-bg">
                     <div class="progress-bar-fill"></div>
                 </div>
             </div>
-        </aside>
+        </nav>
 
         <!-- MAIN DASHBOARD CONTENT -->
-        <main class="main-content">
+        <main class="main-content" id="main">
             
             <!-- MARQUEE TICKER RIBBON -->
-            <div class="marquee-strip">
+            <div class="marquee-strip" aria-hidden="true">
                 <div class="marquee-content">
-                    ⚡ LIVE SYSTEM METRICS • NO SOFT SHADOWS • HIGH CONTRAST DATA • 99.99% CLOUD UPTIME • DRAG WIDGETS TO REORDER • REALTIME SYNC ENABLED ⚡
+                    Live system metrics ✱ Hard shadows only ✱ High-contrast data ✱ 99.99% uptime ✱ Drag cards to reorder ✱ Realtime sync on ✱
                 </div>
             </div>
 
             <!-- DASHBOARD TOP CONTROLS & DATA TABS -->
             <div class="dash-top-bar">
                 <div>
-                    <h2>Performance Command Center</h2>
-                    <p style="font-weight: 700; opacity: 0.8; font-size: 0.9rem;">Realtime telemetry for project production clusters.</p>
+                    <p class="eyebrow">Week 32 · Production</p>
+                    <h1 class="page-title">Performance command center</h1>
+                    <p class="page-lede">Realtime telemetry for project production clusters.</p>
                 </div>
 
                 <!-- View Mode Tabs (Daily / Weekly / Monthly) -->
-                <div class="data-tabs">
+                <div class="data-tabs" role="group" aria-label="Period">
                     <button class="tab-btn" onclick="switchDataTab('daily', this)">Daily</button>
                     <button class="tab-btn active" onclick="switchDataTab('weekly', this)">Weekly</button>
                     <button class="tab-btn" onclick="switchDataTab('monthly', this)">Monthly</button>
@@ -182,13 +186,13 @@
                 <!-- KPI Card 1 -->
                 <div class="kpi-card draggable-card" draggable="true" id="card-1">
                     <div class="skeleton-overlay">
-                        <div class="skeleton-block" style="height: 20px; width: 60%;"></div>
-                        <div class="skeleton-block" style="height: 40px; width: 90%;"></div>
-                        <div class="skeleton-block" style="height: 24px; width: 40%;"></div>
+                        <div class="skeleton-block sk-h20 sk-w60"></div>
+                        <div class="skeleton-block sk-h40 sk-w90"></div>
+                        <div class="skeleton-block sk-h24 sk-w40"></div>
                     </div>
                     <div class="kpi-header">
                         <span class="kpi-label">TOTAL REVENUE</span>
-                        <span class="drag-handle" title="Drag to reorder">⠿</span>
+                        <span class="drag-handle" title="Drag to reorder" aria-hidden="true"><svg viewBox="0 0 10 16"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></svg></span>
                     </div>
                     <div class="kpi-value-container">
                         <div class="kpi-value" id="kpiValue1" data-target="128420" data-prefix="$" data-format="currency">$0</div>
@@ -202,13 +206,13 @@
                 <!-- KPI Card 2 -->
                 <div class="kpi-card draggable-card" draggable="true" id="card-2">
                     <div class="skeleton-overlay">
-                        <div class="skeleton-block" style="height: 20px; width: 60%;"></div>
-                        <div class="skeleton-block" style="height: 40px; width: 90%;"></div>
-                        <div class="skeleton-block" style="height: 24px; width: 40%;"></div>
+                        <div class="skeleton-block sk-h20 sk-w60"></div>
+                        <div class="skeleton-block sk-h40 sk-w90"></div>
+                        <div class="skeleton-block sk-h24 sk-w40"></div>
                     </div>
                     <div class="kpi-header">
                         <span class="kpi-label">ACTIVE USERS</span>
-                        <span class="drag-handle" title="Drag to reorder">⠿</span>
+                        <span class="drag-handle" title="Drag to reorder" aria-hidden="true"><svg viewBox="0 0 10 16"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></svg></span>
                     </div>
                     <div class="kpi-value-container">
                         <div class="kpi-value" id="kpiValue2" data-target="45210" data-prefix="" data-format="integer">0</div>
@@ -222,13 +226,13 @@
                 <!-- KPI Card 3 -->
                 <div class="kpi-card draggable-card" draggable="true" id="card-3">
                     <div class="skeleton-overlay">
-                        <div class="skeleton-block" style="height: 20px; width: 60%;"></div>
-                        <div class="skeleton-block" style="height: 40px; width: 90%;"></div>
-                        <div class="skeleton-block" style="height: 24px; width: 40%;"></div>
+                        <div class="skeleton-block sk-h20 sk-w60"></div>
+                        <div class="skeleton-block sk-h40 sk-w90"></div>
+                        <div class="skeleton-block sk-h24 sk-w40"></div>
                     </div>
                     <div class="kpi-header">
                         <span class="kpi-label">CONVERSION RATE</span>
-                        <span class="drag-handle" title="Drag to reorder">⠿</span>
+                        <span class="drag-handle" title="Drag to reorder" aria-hidden="true"><svg viewBox="0 0 10 16"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></svg></span>
                     </div>
                     <div class="kpi-value-container">
                         <div class="kpi-value" id="kpiValue3" data-target="4.85" data-suffix="%" data-format="decimal">0%</div>
@@ -242,13 +246,13 @@
                 <!-- KPI Card 4 -->
                 <div class="kpi-card draggable-card" draggable="true" id="card-4">
                     <div class="skeleton-overlay">
-                        <div class="skeleton-block" style="height: 20px; width: 60%;"></div>
-                        <div class="skeleton-block" style="height: 40px; width: 90%;"></div>
-                        <div class="skeleton-block" style="height: 24px; width: 40%;"></div>
+                        <div class="skeleton-block sk-h20 sk-w60"></div>
+                        <div class="skeleton-block sk-h40 sk-w90"></div>
+                        <div class="skeleton-block sk-h24 sk-w40"></div>
                     </div>
                     <div class="kpi-header">
                         <span class="kpi-label">AVG LATENCY</span>
-                        <span class="drag-handle" title="Drag to reorder">⠿</span>
+                        <span class="drag-handle" title="Drag to reorder" aria-hidden="true"><svg viewBox="0 0 10 16"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></svg></span>
                     </div>
                     <div class="kpi-value-container">
                         <div class="kpi-value" id="kpiValue4" data-target="42" data-suffix="ms" data-format="integer">0ms</div>
@@ -268,17 +272,17 @@
                 <!-- Line Chart Card -->
                 <div class="chart-card draggable-card" draggable="true" id="chartCard1">
                     <div class="skeleton-overlay">
-                        <div class="skeleton-block" style="height: 30px; width: 50%;"></div>
-                        <div class="skeleton-block" style="height: 200px; width: 100%;"></div>
+                        <div class="skeleton-block sk-h30 sk-w50"></div>
+                        <div class="skeleton-block sk-h200 sk-w100"></div>
                     </div>
                     <div class="chart-header">
                         <div>
                             <h3 class="chart-title">Revenue & Traffic Telemetry</h3>
-                            <span style="font-size: 0.75rem; font-weight: 700; opacity: 0.7;">Hover nodes for exact data values</span>
+                            <span class="chart-sub">Hover nodes for exact data values</span>
                         </div>
-                        <div style="display: flex; gap: 8px;">
-                            <span style="font-size: 0.75rem; font-weight: 900; background: var(--accent-primary); color: #FFF; padding: 2px 8px; border: 2px solid #000;">● REVENUE</span>
-                            <span style="font-size: 0.75rem; font-weight: 900; background: var(--accent-secondary); color: #000; padding: 2px 8px; border: 2px solid #000;">● TRAFFIC</span>
+                        <div class="legend">
+                            <span class="legend-chip legend-chip--rev">Revenue</span>
+                            <span class="legend-chip legend-chip--traffic">Traffic</span>
                         </div>
                     </div>
 
@@ -319,13 +323,13 @@
                 <!-- Bar Chart Card -->
                 <div class="chart-card draggable-card" draggable="true" id="chartCard2">
                     <div class="skeleton-overlay">
-                        <div class="skeleton-block" style="height: 30px; width: 50%;"></div>
-                        <div class="skeleton-block" style="height: 200px; width: 100%;"></div>
+                        <div class="skeleton-block sk-h30 sk-w50"></div>
+                        <div class="skeleton-block sk-h200 sk-w100"></div>
                     </div>
                     <div class="chart-header">
                         <div>
                             <h3 class="chart-title">Traffic Channels</h3>
-                            <span style="font-size: 0.75rem; font-weight: 700; opacity: 0.7;">Acquisition Sources</span>
+                            <span class="chart-sub">Acquisition Sources</span>
                         </div>
                     </div>
 
@@ -338,7 +342,7 @@
                             <rect class="chart-bar" x="85" y="90" width="36" height="130" fill="var(--accent-secondary)" stroke="var(--border-color)" stroke-width="3" data-channel="Direct Referral" data-share="28%"/>
                             <rect class="chart-bar" x="140" y="130" width="36" height="90" fill="var(--accent-tertiary)" stroke="var(--border-color)" stroke-width="3" data-channel="Social Media" data-share="18%"/>
                             <rect class="chart-bar" x="195" y="170" width="36" height="50" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="3" data-channel="Email Campaign" data-share="8%"/>
-                            <rect class="chart-bar" x="250" y="195" width="25" height="25" fill="#FF4757" stroke="var(--border-color)" stroke-width="3" data-channel="Affiliate" data-share="4%"/>
+                            <rect class="chart-bar" x="250" y="195" width="25" height="25" fill="var(--accent-quaternary)" stroke="var(--border-color)" stroke-width="3" data-channel="Affiliate" data-share="4%"/>
                         </svg>
 
                         <!-- Bar Chart Tooltip -->
@@ -348,6 +352,118 @@
 
             </div>
 
+
+            <!-- ==========================================================================
+               WIDGET KIT — masonry of small flat-fill cards
+               ========================================================================== -->
+            <section class="kit" aria-labelledby="kitTitle">
+                <header class="kit-head">
+                    <p class="eyebrow">Widget kit · 08 pieces</p>
+                    <h2 class="kit-title" id="kitTitle">Small cards, loud edges.</h2>
+                    <p class="kit-lede">Every piece below shares one outline weight, one offset shadow scale and one corner radius. Hover lifts the card; pressing sinks it into its shadow.</p>
+                </header>
+
+                <div class="kit-grid">
+                    <article class="w w--orange w--tall">
+                        <svg class="w-art" viewBox="0 0 200 140" aria-hidden="true">
+                            <rect x="40" y="70" width="120" height="56" rx="8"/>
+                            <path d="M58 126h84M70 70l8-22h44l8 22"/>
+                            <circle cx="100" cy="30" r="16"/>
+                            <path d="M92 28h0M108 28h0M94 36q6 5 12 0"/>
+                            <path d="M66 96h28M66 108h44M124 92l10 10 18-22"/>
+                        </svg>
+                        <p class="w-kicker">Onboarding · 1 of 3</p>
+                        <h3 class="w-title">Ship with us</h3>
+                        <p class="w-body">Connect one data source and Raw Dash builds your first board in under a minute.</p>
+                        <div class="w-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+                        <button type="button" class="btn-brutal btn-ink" onclick="kitToast('Source picker opened')">Connect a source</button>
+                    </article>
+
+                    <article class="w w--teal">
+                        <p class="w-kicker">Team plan</p>
+                        <p class="w-price"><span class="w-price-num">$24</span> <span class="w-price-unit">per seat / month</span></p>
+                        <ul class="w-list">
+                            <li>Unlimited dashboards</li>
+                            <li>90-day event history</li>
+                            <li>SSO and audit log</li>
+                        </ul>
+                        <button type="button" class="btn-brutal btn-paper" onclick="kitToast('Team plan selected')">Choose plan</button>
+                    </article>
+
+                    <article class="w w--yellow w--split">
+                        <div>
+                            <p class="w-kicker">Lisbon · Data center</p>
+                            <p class="w-big">29°</p>
+                            <p class="w-body">Clear. Cooling load nominal.</p>
+                        </div>
+                        <svg class="w-icon" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle cx="32" cy="32" r="12"/>
+                            <path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M19 45l-6 6"/>
+                        </svg>
+                    </article>
+
+                    <article class="w w--blue w--split">
+                        <div>
+                            <p class="w-kicker">Next sync</p>
+                            <p class="w-big w-big--mono">09:45</p>
+                            <p class="w-body">Nightly export, UTC+1</p>
+                        </div>
+                        <svg class="w-icon" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle cx="32" cy="32" r="24"/>
+                            <path d="M32 16v16l10 6"/>
+                        </svg>
+                    </article>
+
+                    <article class="w w--paper">
+                        <h3 class="w-title">Sign in</h3>
+                        <form class="w-form" onsubmit="kitSubmit(event)">
+                            <label for="kitEmail">Work email</label>
+                            <input class="brutal-input" id="kitEmail" type="email" autocomplete="off" placeholder="name@company.com" required>
+                            <label for="kitPass">Passphrase</label>
+                            <input class="brutal-input" id="kitPass" type="password" autocomplete="off" placeholder="At least 12 characters" required>
+                            <button type="submit" class="btn-brutal btn-block">Continue</button>
+                        </form>
+                        <p class="w-fine">Demo form — nothing is sent.</p>
+                    </article>
+
+                    <article class="w w--cream w--cta">
+                        <svg class="w-art w-art--small" viewBox="0 0 200 100" aria-hidden="true">
+                            <path d="M20 80 L70 40 L100 60 L150 20"/>
+                            <path d="M130 20h20v20"/>
+                            <rect x="14" y="74" width="12" height="12" rx="2"/>
+                        </svg>
+                        <h3 class="w-title w-title--xl">Start free.<br>Stay for the charts.</h3>
+                        <p class="w-body">14 days, no card, all features.</p>
+                        <button type="button" class="btn-brutal" onclick="kitToast('Trial workspace reserved')">Get started free</button>
+                    </article>
+
+                    <article class="w w--paper">
+                        <p class="w-kicker">Sprint 32 progress</p>
+                        <p class="w-big">68%</p>
+                        <div class="w-meter" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Sprint progress"><span></span></div>
+                        <ul class="w-avatars" aria-label="Assignees">
+                            <li class="av av--1">JK</li><li class="av av--2">MO</li><li class="av av--3">SR</li><li class="av av--4">+4</li>
+                        </ul>
+                    </article>
+
+                    <article class="w w--orange-soft">
+                        <p class="w-kicker">Alerts</p>
+                        <div class="w-toggle">
+                            <span id="tgLatency">Latency over 120 ms</span>
+                            <label class="switch"><input type="checkbox" checked aria-labelledby="tgLatency"><span class="slider"></span></label>
+                        </div>
+                        <div class="w-toggle">
+                            <span id="tgChurn">Churn spike</span>
+                            <label class="switch"><input type="checkbox" aria-labelledby="tgChurn"><span class="slider"></span></label>
+                        </div>
+                        <div class="w-toggle">
+                            <span id="tgDigest">Weekly digest</span>
+                            <label class="switch"><input type="checkbox" checked aria-labelledby="tgDigest"><span class="slider"></span></label>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -355,21 +471,21 @@
        MODAL POPUP: "+ NEW PROJECT" SLIDE-OVER
        ========================================================================== -->
     <div class="modal-backdrop" id="projectModal" onclick="handleBackdropClick(event)">
-        <div class="brutal-modal">
+        <div class="brutal-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
-                <h3>🚀 CREATE NEW PROJECT</h3>
-                <button class="modal-close" onclick="closeModal()">✕</button>
+                <h2 id="modalTitle">Create new project</h2>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
             </div>
             
             <form onsubmit="submitNewProject(event)">
                 <div class="form-group">
-                    <label class="form-label">Project Name</label>
+                    <label class="form-label" for="projectNameInput">Project name</label>
                     <input type="text" class="brutal-input" placeholder="e.g. Hyperion Engine v3" required id="projectNameInput">
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Category Sector</label>
-                    <select class="brutal-select" style="width: 100%;">
+                    <label class="form-label" for="categorySelect">Category</label>
+                    <select class="brutal-select brutal-select--full" id="categorySelect">
                         <option>Realtime Analytics</option>
                         <option>AI / Machine Learning</option>
                         <option>Infrastructure Monitoring</option>
@@ -378,36 +494,36 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Priority Status</label>
-                    <div style="display: flex; gap: 10px;">
-                        <button type="button" class="btn-brutal" style="flex: 1; padding: 6px; font-size: 0.75rem; background: var(--accent-tertiary); color: #000;">LOW</button>
-                        <button type="button" class="btn-brutal" style="flex: 1; padding: 6px; font-size: 0.75rem; background: var(--accent-secondary); color: #000;">MEDIUM</button>
-                        <button type="button" class="btn-brutal" style="flex: 1; padding: 6px; font-size: 0.75rem; background: var(--accent-primary); color: #FFF;">HIGH ⚡</button>
+                    <span class="form-label">Priority</span>
+                    <div class="priority-row">
+                        <button type="button" class="btn-brutal btn-chip btn-chip--low">Low</button>
+                        <button type="button" class="btn-brutal btn-chip btn-chip--mid">Medium</button>
+                        <button type="button" class="btn-brutal btn-chip btn-chip--high">High</button>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Accent Badge Theme</label>
+                    <span class="form-label">Accent badge</span>
                     <div class="color-badge-group">
-                        <div class="color-badge selected" style="background: #FF3366;" onclick="selectColorBadge(this)"></div>
-                        <div class="color-badge" style="background: #00F0FF;" onclick="selectColorBadge(this)"></div>
-                        <div class="color-badge" style="background: #CCFF00;" onclick="selectColorBadge(this)"></div>
-                        <div class="color-badge" style="background: #8E44AD;" onclick="selectColorBadge(this)"></div>
-                        <div class="color-badge" style="background: #FF6B6B;" onclick="selectColorBadge(this)"></div>
+                        <button type="button" class="color-badge color-badge--c1 selected" aria-label="Accent colour" onclick="selectColorBadge(this)"></button>
+                        <button type="button" class="color-badge color-badge--c2" aria-label="Accent colour" onclick="selectColorBadge(this)"></button>
+                        <button type="button" class="color-badge color-badge--c3" aria-label="Accent colour" onclick="selectColorBadge(this)"></button>
+                        <button type="button" class="color-badge color-badge--c4" aria-label="Accent colour" onclick="selectColorBadge(this)"></button>
+                        <button type="button" class="color-badge color-badge--c5" aria-label="Accent colour" onclick="selectColorBadge(this)"></button>
                     </div>
                 </div>
 
-                <div style="margin-top: 25px; display: flex; gap: 12px; justify-content: flex-end;">
-                    <button type="button" class="btn-brutal" style="background: #CCCCCC; color: #000;" onclick="closeModal()">Cancel</button>
-                    <button type="submit" class="btn-brutal">Create Project ⚡</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn-brutal btn-ghost" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-brutal">Create project</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div class="toast-notification" id="toast">
-        ⚡ PROJECT CREATED SUCCESSFULLY!
+    <div class="toast-notification" id="toast" role="status" aria-live="polite">
+        Project created
     </div>
 
     <!-- ==========================================================================
@@ -419,6 +535,7 @@
 <script src="assets/6_neobrutalism/02-metrics.js"></script>
 <script src="assets/6_neobrutalism/03-workspace.js"></script>
 <script src="assets/6_neobrutalism/04-feedback-and-startup.js"></script>
+<script src="assets/6_neobrutalism/05-widget-kit.js"></script>
 
 <!-- Draggable Theme Switcher Script -->
 <script src="../shared/js/draggable-switcher.js"></script>

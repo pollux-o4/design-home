@@ -8,7 +8,7 @@
   z-index: 10000;
   background: var(--surface-color);
   border: var(--border-width) solid var(--border-color);
-  box-shadow: var(--shadow-x) var(--shadow-y) 0 var(--shadow-color);
+  box-shadow: var(--shadow-lg);
   border-radius: var(--radius);
   padding: 8px 12px;
   display: flex;
@@ -43,7 +43,7 @@
 .version-btn:hover,
 .version-btn.active {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--on-primary);
   transform: translate(-2px, -2px);
-  box-shadow: 3px 3px 0 var(--border-color);
+  box-shadow: var(--shadow-sm);
 }

@@ -107,13 +107,13 @@ function switchDataTab(tabKey, btnElement) {
 }
 
 function onDateRangeChange(value) {
-  showToast(`DATE RANGE CHANGED TO: ${value.toUpperCase()} 📅`);
+  showToast(`DATE RANGE CHANGED TO: ${value.toUpperCase()}`);
   triggerMetricCountUp();
 }
 
 function toggleLiveSync(isSync) {
   if (isSync) {
-    showToast("REALTIME LIVE SYNC ENABLED ⚡");
+    showToast("REALTIME LIVE SYNC ENABLED");
   } else {
     showToast("LIVE SYNC PAUSED ⏸");
   }

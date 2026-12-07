@@ -13,7 +13,7 @@ function initChartTooltips() {
       const rev = node.getAttribute("data-rev");
       const traffic = node.getAttribute("data-traffic");
 
-      lineTooltip.innerHTML = `<strong>${date}</strong>: ${rev} | 👥 ${traffic}`;
+      lineTooltip.innerHTML = `<strong>${date}</strong>: ${rev} · ${traffic} visits`;
       lineTooltip.classList.add("visible");
 
       // Position Tooltip
@@ -106,7 +106,7 @@ function initDragAndDrop() {
           parent.insertBefore(draggedItem, draggable);
         }
 
-        showToast("WIDGET REORDERED 🔄");
+        showToast("WIDGET REORDERED");
       }
     });
   });

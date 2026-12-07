@@ -26,13 +26,13 @@
 
 .draggable-card.drag-over {
   border: 4px dashed var(--accent-primary) !important;
-  box-shadow: 0 0 15px var(--accent-primary) !important;
+  box-shadow: var(--shadow-md-accent) !important;
 }
 
 .kpi-card {
   background: var(--surface-color);
   border: var(--border-width) solid var(--border-color);
-  box-shadow: var(--shadow-x) var(--shadow-y) 0 var(--shadow-color);
+  box-shadow: var(--shadow-lg);
   border-radius: var(--radius);
   padding: 20px;
   display: flex;
@@ -90,8 +90,8 @@
   font-size: 0.75rem;
   font-weight: 800;
   padding: 4px 8px;
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0 #000000;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   border-radius: var(--radius);
 }
 
@@ -102,7 +102,7 @@
 
 .kpi-trend.down {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .kpi-subtext {

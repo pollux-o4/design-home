@@ -27,7 +27,7 @@
 
 .accordion-item {
   border: 3px solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   background: var(--surface-secondary);
   border-radius: var(--radius);
   margin-bottom: 12px;
@@ -94,7 +94,7 @@
 .nav-list li a:hover,
 .nav-list li a.active {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--on-primary);
   border-left: 4px solid var(--border-color);
 }
 
@@ -103,7 +103,7 @@
   margin-top: auto;
   background: var(--accent-tertiary);
   border: 3px solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   padding: 15px;
   color: #000000;
   border-radius: var(--radius);
@@ -117,7 +117,7 @@
 .progress-bar-bg {
   height: 12px;
   background: #ffffff;
-  border: 2px solid #000;
+  border: 2px solid var(--border-color);
   border-radius: 6px;
   overflow: hidden;
   margin-top: 8px;
@@ -144,7 +144,7 @@
   background: var(--text-color);
   color: var(--bg-color);
   border: var(--border-width) solid var(--border-color);
-  box-shadow: var(--shadow-x) var(--shadow-y) 0 var(--shadow-color);
+  box-shadow: var(--shadow-lg);
   padding: 10px 0;
   overflow: hidden;
   white-space: nowrap;
@@ -184,7 +184,7 @@
   background: var(--surface-color);
   padding: 6px;
   border: var(--border-width) solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius);
 }
 
@@ -204,7 +204,7 @@
 .tab-btn.active,
 .tab-btn:hover {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--on-primary);
   border: 2px solid var(--border-color);
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: var(--shadow-sm);
 }

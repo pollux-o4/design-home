@@ -12,7 +12,7 @@ function triggerToast(message) {
   const container = document.getElementById("toastContainer");
   const toast = document.createElement("div");
   toast.className = "brutal-toast";
-  toast.innerHTML = `<span>⚡</span> <span>${message}</span>`;
+  toast.innerHTML = `<span class="toast-mark" aria-hidden="true"><span>⚡</span> <span>#9632;</span> <span>${message}</span>`;
 
   container.appendChild(toast);
 

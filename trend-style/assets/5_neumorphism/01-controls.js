@@ -1,8 +1,3 @@
-/* Theme Switcher */
-function switchTheme(theme) {
-  document.body.setAttribute("data-theme", theme);
-}
-
 /* Profile Dropdown Toggle */
 function toggleProfileDropdown(e) {
   e.stopPropagation();

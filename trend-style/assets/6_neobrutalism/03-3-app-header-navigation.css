@@ -22,13 +22,13 @@
 
 .brand-logo {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-family: var(--font-heading);
   font-size: 1.4rem;
   font-weight: 900;
   padding: 8px 16px;
   border: var(--border-width) solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius);
   display: flex;
   align-items: center;
@@ -41,7 +41,7 @@
   color: #000000;
   font-size: 0.75rem;
   padding: 2px 6px;
-  border: 2px solid #000000;
+  border: 2px solid var(--border-color);
 }
 
 .header-controls {
@@ -65,7 +65,7 @@
   font-size: 0.9rem;
   padding: 8px 36px 8px 12px;
   border: 3px solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius);
   cursor: pointer;
   outline: none;
@@ -73,7 +73,7 @@
 
 .brutal-select:focus {
   background: var(--surface-color);
-  box-shadow: 6px 6px 0 var(--accent-primary);
+  box-shadow: var(--shadow-md-accent);
 }
 
 .select-wrapper::after {
@@ -90,13 +90,13 @@
 /* Action Buttons */
 .btn-brutal {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 800;
   padding: 10px 20px;
   border: 3px solid var(--border-color);
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius);
   cursor: pointer;
   display: inline-flex;
@@ -108,14 +108,14 @@
 
 .btn-brutal:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   background: var(--accent-secondary);
   color: #000000;
 }
 
 .btn-brutal:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--border-color);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Live Sync Toggle Switch */
@@ -126,7 +126,7 @@
   background: var(--surface-secondary);
   border: 3px solid var(--border-color);
   padding: 6px 12px;
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius);
 }
 
@@ -191,7 +191,7 @@ input:checked + .slider:before {
   background: var(--surface-color);
   border: 3px solid var(--border-color);
   padding: 6px 12px;
-  box-shadow: 4px 4px 0 var(--border-color);
+  box-shadow: var(--shadow-md);
   border-radius: var(--radius);
   cursor: pointer;
 }
@@ -200,7 +200,7 @@ input:checked + .slider:before {
   width: 28px;
   height: 28px;
   background: var(--accent-secondary);
-  border: 2px solid #000;
+  border: 2px solid var(--border-color);
   font-weight: 900;
   display: flex;
   align-items: center;

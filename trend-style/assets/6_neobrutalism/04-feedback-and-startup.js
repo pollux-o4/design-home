@@ -18,7 +18,7 @@ function submitNewProject(e) {
   e.preventDefault();
   const name = document.getElementById("projectNameInput").value;
   closeModal();
-  showToast(`PROJECT "${name.toUpperCase()}" CREATED! 🚀`);
+  showToast(`PROJECT "${name.toUpperCase()}" CREATED`);
   document.getElementById("projectNameInput").value = "";
 }
 

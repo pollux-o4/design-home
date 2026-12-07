@@ -4,32 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaaS Analytics Dashboard - Neumorphism Style</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="assets/5_neumorphism/styles.css">
+    <link rel="stylesheet" href="assets/5_neumorphism/10-device-widget-stack.css">
 </head>
 <body data-theme="classic">
 
     <!-- ----------------------------------------------------
          1. Fixed Top-Right Version Switcher (6 Variations)
     ---------------------------------------------------- -->
-    <div class="version-switcher">
-        <label for="themeSelect">Neumorphic Theme</label>
-        <div class="select-wrapper">
-            <select id="themeSelect" onchange="switchTheme(this.value)">
-                <option value="classic">1. Classic Light</option>
-                <option value="dark">2. Slate Dark Mode</option>
-                <option value="lavender">3. Lavender Aura</option>
-                <option value="mint">4. Cyber Mint Glow</option>
-                <option value="clay">5. Warm Sand Clay</option>
-                <option value="cobalt">6. Cobalt Midnight</option>
-            </select>
-            <svg class="select-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-        </div>
-    </div>
+    <nav class="version-switcher" data-theme-switcher aria-label="Neumorphic theme">
+        <span class="switcher-label">Theme</span>
+        <button type="button" data-theme-value="classic">Classic</button>
+        <button type="button" data-theme-value="dark">Slate</button>
+        <button type="button" data-theme-value="lavender">Lavender</button>
+        <button type="button" data-theme-value="mint">Mint</button>
+        <button type="button" data-theme-value="clay">Clay</button>
+        <button type="button" data-theme-value="cobalt">Cobalt</button>
+    </nav>
 
     <!-- ----------------------------------------------------
          2. Main Application Structure
@@ -188,6 +180,58 @@
                 </div>
                 <div class="view-meta-text">Last synchronized: 2 mins ago</div>
             </div>
+
+
+            <!-- Device widget stack: one extruded surface, brushed-metal edge -->
+            <section class="device-stack" aria-labelledby="deviceStackTitle">
+                <div class="device-intro">
+                    <p class="device-kicker">Control surface</p>
+                    <h2 id="deviceStackTitle">Everything pressed from one sheet.</h2>
+                    <p class="device-lede">Raised means available, pressed means on. Every state also changes its label and icon, so the surface never relies on shadow alone.</p>
+                </div>
+                <div class="device-body">
+                    <div class="widget widget-date" aria-live="off">
+                        <span class="widget-label">Today</span>
+                        <p class="date-big"><span id="wDate">9/08</span> <span id="wHour">6PM</span></p>
+                        <p class="date-sub" id="wDay">Tuesday</p>
+                    </div>
+                    <div class="widget widget-clock">
+                        <svg class="clock-face" viewBox="0 0 100 100" role="img" aria-labelledby="clockTitle">
+                            <title id="clockTitle">Analog clock</title>
+                            <circle class="clock-dial" cx="50" cy="50" r="44"/>
+                            <g class="clock-ticks">
+                                <line x1="50" y1="10" x2="50" y2="16"/><line x1="90" y1="50" x2="84" y2="50"/>
+                                <line x1="50" y1="90" x2="50" y2="84"/><line x1="10" y1="50" x2="16" y2="50"/>
+                            </g>
+                            <line id="handHour" class="hand hand-hour" x1="50" y1="50" x2="50" y2="28"/>
+                            <line id="handMin" class="hand hand-min" x1="50" y1="50" x2="50" y2="18"/>
+                            <line id="handSec" class="hand hand-sec" x1="50" y1="56" x2="50" y2="16"/>
+                            <circle class="clock-pin" cx="50" cy="50" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="widget widget-media">
+                        <div class="album" aria-hidden="true"><span></span></div>
+                        <div class="media-meta">
+                            <p class="media-title">Soft Shadows</p>
+                            <p class="media-artist">Halden Room</p>
+                        </div>
+                        <button type="button" class="neu-key media-play" id="mediaPlay" aria-pressed="false">
+                            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                            <span class="key-text">Play</span>
+                        </button>
+                    </div>
+                    <div class="widget widget-toggles">
+                        <button type="button" class="neu-pill" aria-pressed="true" data-on="Focus on" data-off="Focus off">
+                            <span class="pill-led" aria-hidden="true"></span><span class="pill-text">Focus on</span>
+                        </button>
+                        <button type="button" class="neu-pill" aria-pressed="false" data-on="Alerts on" data-off="Alerts off">
+                            <span class="pill-led" aria-hidden="true"></span><span class="pill-text">Alerts off</span>
+                        </button>
+                    </div>
+                    <div class="device-strip" aria-hidden="true"></div>
+                </div>
+            </section>
 
             <!-- KPI Metric Cards (Draggable Grid with Count-up Animations) -->
             <section class="kpi-grid" id="kpiGrid">
@@ -513,11 +557,13 @@
          4. Standard Vanilla JS Logic
     ---------------------------------------------------- -->
     <script src="../shared/js/example-interactions.js"></script>
+<script src="../shared/js/theme-switcher.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
 <script src="assets/5_neumorphism/01-controls.js"></script>
 <script src="assets/5_neumorphism/02-metrics.js"></script>
 <script src="assets/5_neumorphism/03-workspace.js"></script>
 <script src="assets/5_neumorphism/04-modal.js"></script>
+<script src="assets/5_neumorphism/05-device-widgets.js"></script>
 
 <!-- Draggable Theme Switcher Script -->
 <script src="../shared/js/draggable-switcher.js"></script>

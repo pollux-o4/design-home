@@ -1,0 +1,292 @@
+/* ==========================================================================
+   10. WIDGET KIT — masonry of flat-fill cards with line illustrations
+   ========================================================================== */
+.kit {
+  margin-top: 56px;
+}
+.kit-head {
+  max-width: 62ch;
+  margin-bottom: 28px;
+}
+.kit-title {
+  font-size: var(--fs-2xl);
+  margin: 6px 0 10px;
+}
+.kit-lede {
+  font-size: var(--fs-md);
+  color: var(--muted-color);
+  font-weight: 500;
+}
+
+.kit-grid {
+  columns: 3 260px;
+  column-gap: 24px;
+}
+
+.w {
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 22px;
+  color: #111111;
+  background: var(--surface-color);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+.w:hover {
+  transform: translate(var(--lift), var(--lift));
+  box-shadow: calc(var(--off) * 1.4) calc(var(--off) * 1.4) 0 var(--shadow-color);
+}
+.w--orange {
+  background: var(--accent-primary);
+  color: var(--on-primary);
+}
+.w--teal {
+  background: var(--accent-secondary);
+}
+.w--yellow {
+  background: var(--accent-tertiary);
+}
+.w--blue {
+  background: var(--accent-quaternary);
+}
+.w--cream {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+.w--paper {
+  background: var(--surface-color);
+  color: var(--text-color);
+}
+.w--orange-soft {
+  background: var(--surface-secondary);
+  color: var(--text-color);
+}
+.w--split {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.w-kicker {
+  opacity: 1;
+}
+.w-title {
+  font-size: var(--fs-xl);
+}
+.w-title--xl {
+  font-size: var(--fs-2xl);
+}
+.w-body {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.w-fine {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.w-big {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.w-big--mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.04em;
+}
+
+/* Line illustrations inherit the card's ink colour */
+.w-art,
+.w-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.w-art {
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  color: #111111;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+.w-art--small {
+  background: var(--accent-tertiary);
+}
+.w-icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+
+.w-dots {
+  display: flex;
+  gap: 6px;
+}
+.w-dots span {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.w-dots .on {
+  background: currentColor;
+  width: 26px;
+  border-radius: 999px;
+}
+
+.w-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.w-price-num {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.w-price-unit {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.w-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.w-list li {
+  padding-left: 22px;
+  position: relative;
+}
+.w-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 12px;
+  height: 7px;
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.btn-ink {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+.btn-paper {
+  background: #ffffff;
+  color: #111111;
+}
+.btn-block {
+  width: 100%;
+}
+
+.w-form {
+  display: grid;
+  gap: 8px;
+}
+.w-form label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.w-form .brutal-input {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+.w-form .btn-brutal {
+  margin-top: 8px;
+}
+
+.w-meter {
+  height: 18px;
+  background: var(--surface-secondary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.w-meter span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  background: var(--accent-secondary);
+  border-right: var(--border-width) solid var(--border-color);
+}
+.w-avatars {
+  list-style: none;
+  display: flex;
+}
+.av {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-left: -8px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: #111111;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 50%;
+}
+.av:first-child {
+  margin-left: 0;
+}
+.av--1 {
+  background: var(--accent-primary);
+  color: var(--on-primary);
+}
+.av--2 {
+  background: var(--accent-tertiary);
+}
+.av--3 {
+  background: var(--accent-quaternary);
+}
+.av--4 {
+  background: var(--surface-color);
+  color: var(--text-color);
+}
+
+.w-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  padding: 8px 0;
+  border-top: 2px dashed var(--border-color);
+}
+.w-toggle:first-of-type {
+  border-top: 0;
+}
+
+@media (max-width: 600px) {
+  .kit {
+    margin-top: 40px;
+  }
+  .kit-grid {
+    columns: 1;
+  }
+  .w {
+    padding: 18px;
+  }
+}

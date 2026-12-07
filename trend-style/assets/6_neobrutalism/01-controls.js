@@ -13,7 +13,7 @@ function switchTheme(themeId) {
     }
   });
 
-  showToast(`THEME VARIANT ${themeId} ACTIVATED ⚡`);
+  showToast(`THEME VARIANT ${themeId} ACTIVATED`);
 }
 
 /* --------------------------------------------------------------------------
