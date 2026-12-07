@@ -38,43 +38,6 @@ body {
   place-items: center;
 }
 
-.version-switcher {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 20;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 999px;
-  background: rgba(16, 23, 20, 0.72);
-  color: #f8f6f0;
-  backdrop-filter: blur(8px);
-}
-
-.vs-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.version-btn {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.version-btn.active {
-  background: #e7e2d3;
-  color: #101714;
-}
-
 .lux-sheet {
   width: min(100% - 2rem, 1280px);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -178,4 +141,11 @@ body {
   * {
     transition: none !important;
   }
+}
+
+.version-switcher {
+  --vs-surface: rgba(16, 23, 20, 0.72);
+  --vs-ink: var(--ink);
+  --vs-accent: #e7e2d3;
+  --vs-on-accent: #101714;
 }

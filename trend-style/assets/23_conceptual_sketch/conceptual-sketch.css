@@ -35,39 +35,6 @@ body {
   padding: 24px;
 }
 
-.version-switcher {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border: 1px solid var(--rule);
-  background: var(--paper);
-}
-
-.vs-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.version-btn {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  padding: 4px 8px;
-  cursor: pointer;
-}
-
-.version-btn.active {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .poster-frame {
   width: min(100% - 2rem, 1280px);
   border: 1px solid var(--rule);
@@ -161,4 +128,11 @@ body {
   * {
     transition: none !important;
   }
+}
+
+.version-switcher {
+  --vs-surface: var(--paper);
+  --vs-ink: var(--ink);
+  --vs-accent: var(--ink);
+  --vs-on-accent: var(--paper);
 }

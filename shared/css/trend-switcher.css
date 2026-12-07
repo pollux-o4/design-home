@@ -1,0 +1,41 @@
+/* Floating theme switcher shared by trend pages; each page only sets the --vs-* tokens. */
+.version-switcher {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vs-border, color-mix(in srgb, currentColor 18%, transparent));
+  background: var(--vs-surface, Canvas);
+  color: var(--vs-ink, CanvasText);
+  backdrop-filter: blur(10px);
+}
+
+.vs-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.version-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.version-btn.active {
+  background: var(--vs-accent, currentColor);
+  color: var(--vs-on-accent, Canvas);
+}

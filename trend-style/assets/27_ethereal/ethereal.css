@@ -35,42 +35,6 @@ body {
   padding: 24px;
 }
 
-.version-switcher {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 20;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.55);
-  color: #fff;
-  backdrop-filter: blur(10px);
-}
-
-.vs-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.version-btn {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.version-btn.active {
-  background: var(--ink);
-  color: #111827;
-}
-
 .ethereal-frame {
   width: min(100% - 2rem, 1240px);
   min-height: 520px;
@@ -164,4 +128,11 @@ body {
   * {
     transition: none !important;
   }
+}
+
+.version-switcher {
+  --vs-surface: rgba(15, 23, 42, 0.55);
+  --vs-ink: var(--ink);
+  --vs-accent: var(--ink);
+  --vs-on-accent: #111827;
 }

@@ -35,41 +35,6 @@ body {
   place-items: center;
 }
 
-.version-switcher {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 20;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(17, 17, 17, 0.8);
-  color: #fff;
-}
-
-.vs-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.version-btn {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 12px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.version-btn.active {
-  background: var(--accent);
-  color: #fff;
-}
-
 .mag-page {
   width: min(100% - 2rem, 1280px);
   background: var(--paper);
@@ -142,4 +107,11 @@ body {
   * {
     transition: none !important;
   }
+}
+
+.version-switcher {
+  --vs-surface: rgba(17, 17, 17, 0.8);
+  --vs-ink: #fff;
+  --vs-accent: var(--accent);
+  --vs-on-accent: #fff;
 }
