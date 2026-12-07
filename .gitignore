@@ -28,3 +28,6 @@ yarn-error.log*
 # Claude Code personal settings
 .claude/settings.local.json
 .shots/
+
+# init-rules common rules (symlink)
+.init_rules

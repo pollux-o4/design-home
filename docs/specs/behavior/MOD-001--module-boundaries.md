@@ -1,6 +1,6 @@
 # MOD-001 · 모듈 계약
 
-범위: 학습 카탈로그(`catalog/`)와 학습 화면의 조립 경계. 결정: ADR-0003.
+범위: 학습 카탈로그(`catalog/`)와 학습 화면의 조립 경계. 결정: ADR-0005.
 
 사전 조건·입력: `design-home-library/documents/`의 schemaVersion 1 디자인 문서, 샘플 ID, URL.
 
