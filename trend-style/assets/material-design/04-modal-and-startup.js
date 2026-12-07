@@ -1,10 +1,10 @@
 // Modal Controls
-DesignExampleInteractions.installModal("projectModal", "open");
+window.dhDashboard.installModal("projectModal", "open");
 
 function closeModalOnBackdrop(e) {
-  if (e.target.classList.contains("modal-overlay")) {
-    closeModal();
-  }
+  window.dhDashboard.closeModalOnBackdrop(e, ".modal-overlay", {
+    onClose: closeModal,
+  });
 }
 
 function handleFormSubmit(e) {

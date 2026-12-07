@@ -1,6 +1,6 @@
 // 7. Modal / Slide-Over & Toast Notification
 // --------------------------------------------------
-DesignExampleInteractions.installModal("project-modal", "active");
+window.dhDashboard.installModal("project-modal", "active");
 
 function closeModalOnOverlay(e) {
   if (e.target.id === "project-modal") {

@@ -1,7 +1,7 @@
 /* --------------------------------------------------------------------------
    7. MODAL SLIDE-OVER & TOAST LOGIC
    -------------------------------------------------------------------------- */
-DesignExampleInteractions.installModal("projectModal", "active");
+window.dhDashboard.installModal("projectModal", "active");
 
 function handleBackdropClick(e) {
   if (e.target.id === "projectModal") {
@@ -23,12 +23,11 @@ function submitNewProject(e) {
 }
 
 function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.add("show");
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 3000);
+  window.dhDashboard.showToast(msg, {
+    toastSelector: "#toast",
+    showClass: "show",
+    durationMs: 3000,
+  });
 }
 
 /* --------------------------------------------------------------------------

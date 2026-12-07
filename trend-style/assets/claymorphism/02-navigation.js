@@ -21,17 +21,10 @@ function toggleAccordion(headerEl) {
    5. DROPDOWN TOGGLES (DATE & PROFILE)
    -------------------------------------------------------------------------- */
 function toggleDropdown(wrapperId) {
-  const wrapper = document.getElementById(wrapperId);
-  const isCurrentlyActive = wrapper.classList.contains("active");
-
-  // Close all dropdowns first
-  document
-    .querySelectorAll(".clay-dropdown-wrapper")
-    .forEach((dw) => dw.classList.remove("active"));
-
-  if (!isCurrentlyActive) {
-    wrapper.classList.add("active");
-  }
+  window.dhDashboard.toggleDropdown(wrapperId, {
+    dropdownSelector: ".clay-dropdown-wrapper",
+    openClass: "active",
+  });
 }
 
 function selectDateRange(rangeText) {

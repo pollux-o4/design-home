@@ -1,7 +1,7 @@
 /* ==========================================================================
    9. MODAL SLIDE-OVER POPUP ("+ NEW PROJECT")
    ========================================================================== */
-DesignExampleInteractions.installModal("newProjectModal", "active");
+window.dhDashboard.installModal("newProjectModal", "active");
 
 function closeModalOnBackdrop(e) {
   if (e.target === document.getElementById("newProjectModal")) {

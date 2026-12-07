@@ -38,7 +38,7 @@ document.querySelectorAll(".kpi-card, .task-item").forEach((item) => {
 const kpiGrid = document.getElementById("kpiGrid");
 kpiGrid.addEventListener("dragover", (e) => {
   e.preventDefault();
-  const afterElement = getDragAfterElement(kpiGrid, e.clientX);
+  const afterElement = window.dhDashboard.dragAfter(kpiGrid, { x: e.clientX, y: e.clientY });
   if (draggedItem && draggedItem.classList.contains("kpi-card")) {
     if (afterElement == null) {
       kpiGrid.appendChild(draggedItem);
@@ -47,8 +47,6 @@ kpiGrid.addEventListener("dragover", (e) => {
     }
   }
 });
-
-const getDragAfterElement = DesignExampleInteractions.dragAfter;
 
 function toggleTaskCompletion(taskItem) {
   taskItem.classList.toggle("completed");

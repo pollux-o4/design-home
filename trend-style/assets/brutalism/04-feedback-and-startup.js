@@ -1,5 +1,5 @@
 // 8. MODAL SLIDE-OVER ENGINE
-DesignExampleInteractions.installModal("projectModal", "open");
+window.dhDashboard.installModal("projectModal", "open");
 
 function submitProject() {
   const projName = document.getElementById("projNameInput").value || "PROJECT_ALPHA";

@@ -27,30 +27,20 @@ document.addEventListener("click", function (e) {
 
 // Accordion Toggle
 function toggleAccordion(headerEl) {
-  const item = headerEl.parentElement;
-  const isOpen = item.classList.contains("open");
-
-  // Optionally close other accordions
-  document.querySelectorAll(".nav-item").forEach((el) => {
-    if (el !== item) el.classList.remove("open");
+  window.dhDashboard.toggleAccordion(headerEl, {
+    itemSelector: ".nav-item",
+    exclusive: true,
   });
-
-  if (isOpen) {
-    item.classList.remove("open");
-  } else {
-    item.classList.add("open");
-  }
 }
 
 // Dropdown Handlers
 function toggleDropdown(id) {
-  const el = document.getElementById(id);
-  const isOpen = el.classList.contains("open");
-  closeAllDropdowns();
-  if (!isOpen) el.classList.add("open");
+  window.dhDashboard.toggleDropdown(id, {
+    closeAll: closeAllDropdowns,
+  });
 }
 
-const closeAllDropdowns = DesignExampleInteractions.closeDropdowns;
+const closeAllDropdowns = () => window.dhDashboard.closeDropdowns();
 
 document.addEventListener("click", function (e) {
   if (!e.target.closest(".dropdown")) {

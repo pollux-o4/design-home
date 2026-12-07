@@ -1,12 +1,12 @@
 /* --------------------------------------------------------------------------
    9. SLIDE-OVER MODAL POPUP ENGINE
    -------------------------------------------------------------------------- */
-DesignExampleInteractions.installModal("modal-overlay", "active");
+window.dhDashboard.installModal("modal-overlay", "active");
 
 function closeModalOnBackdrop(e) {
-  if (e.target.id === "modal-overlay") {
-    closeModal();
-  }
+  window.dhDashboard.closeModalOnBackdrop(e, "modal-overlay", {
+    onClose: closeModal,
+  });
 }
 
 function selectPriority(pillEl) {

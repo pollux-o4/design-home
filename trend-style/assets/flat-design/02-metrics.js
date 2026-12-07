@@ -1,9 +1,9 @@
 // 4. Tab Switcher with Skeleton Loading & Count-Up Animation
 // --------------------------------------------------------------------------
 function switchDataTab(mode, btn) {
-  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  triggerDataRefresh();
+  window.dhDashboard.switchDataTab(btn, {
+    onComplete: triggerDataRefresh,
+  });
 }
 
 function triggerDataRefresh() {

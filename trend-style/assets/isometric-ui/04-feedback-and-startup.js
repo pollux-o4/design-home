@@ -1,7 +1,7 @@
 /* ==========================================================================
    9. MODAL SLIDE-OVER & TOAST NOTIFICATIONS
    ========================================================================== */
-DesignExampleInteractions.installModal("modalBackdrop", "open");
+window.dhDashboard.installModal("modalBackdrop", "open");
 
 function handleBackdropClick(e) {
   if (e.target.id === "modalBackdrop") closeModal();

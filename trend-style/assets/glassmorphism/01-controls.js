@@ -2,30 +2,17 @@
    Accordion Menu Toggle
    ========================================================================== */
 function toggleAccordion(itemId) {
-  const targetItem = document.getElementById(itemId);
-  const isOpen = targetItem.classList.contains("open");
-
-  document.querySelectorAll(".accordion-item").forEach((item) => {
-    item.classList.remove("open");
+  window.dhDashboard.toggleAccordion(itemId, {
+    itemSelector: ".accordion-item",
+    exclusive: true,
   });
-
-  if (!isOpen) {
-    targetItem.classList.add("open");
-  }
 }
 
 /* ==========================================================================
    Dropdown Switchers (Profile & Date Range)
    ========================================================================== */
 function toggleDropdown(dropdownId) {
-  const dropdown = document.getElementById(dropdownId);
-  const isOpen = dropdown.classList.contains("open");
-
-  document.querySelectorAll(".dropdown").forEach((d) => d.classList.remove("open"));
-
-  if (!isOpen) {
-    dropdown.classList.add("open");
-  }
+  window.dhDashboard.toggleDropdown(dropdownId);
 }
 
 // Close dropdowns when clicking outside

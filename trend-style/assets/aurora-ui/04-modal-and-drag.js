@@ -52,7 +52,13 @@ function setupDraggableGrid(gridId) {
 
     item.addEventListener("dragover", (e) => {
       e.preventDefault();
-      const afterElement = getDragAfterElement(grid, e.clientX, e.clientY);
+      const afterElement = window.dhDashboard.dragAfter(
+        grid,
+        { x: e.clientX, y: e.clientY },
+        {
+          itemSelector: '[draggable="true"]',
+        },
+      );
       if (afterElement == null) {
         grid.appendChild(draggedItem);
       } else {
@@ -60,26 +66,6 @@ function setupDraggableGrid(gridId) {
       }
     });
   });
-}
-
-function getDragAfterElement(container, x, y) {
-  const draggableElements = [...container.querySelectorAll('[draggable="true"]:not(.dragging)')];
-
-  return draggableElements.reduce(
-    (closest, child) => {
-      const box = child.getBoundingClientRect();
-      const offsetX = x - box.left - box.width / 2;
-      const offsetY = y - box.top - box.height / 2;
-      const offset = Math.sqrt(offsetX * offsetX + offsetY * offsetY);
-
-      if (offset < closest.offset) {
-        return { offset: offset, element: child };
-      } else {
-        return closest;
-      }
-    },
-    { offset: Number.POSITIVE_INFINITY },
-  ).element;
 }
 
 setupDraggableGrid("kpiGrid");

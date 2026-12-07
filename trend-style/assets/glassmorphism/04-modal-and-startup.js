@@ -1,7 +1,7 @@
 /* ==========================================================================
    Modal Slide-Over Handler ("+ New Project")
    ========================================================================== */
-DesignExampleInteractions.installModal("projectModal", "active");
+window.dhDashboard.installModal("projectModal", "active");
 
 function handleFormSubmit(e) {
   e.preventDefault();
@@ -16,17 +16,13 @@ function handleFormSubmit(e) {
 }
 
 function showToast(message) {
-  const container = document.getElementById("toastContainer");
-  const toast = document.createElement("div");
-  toast.className = "toast-glass";
-  toast.innerHTML = message;
-  container.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transform = "translateX(100%)";
-    setTimeout(() => toast.remove(), 300);
-  }, 3500);
+  window.dhDashboard.showToast(message, {
+    containerSelector: "#toastContainer",
+    toastClass: "toast-glass",
+    html: true,
+    durationMs: 3500,
+    fadeStyle: true,
+  });
 }
 
 /* ==========================================================================

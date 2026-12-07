@@ -30,7 +30,7 @@ test("intent search ranks explicit design facets and explains evidence without i
 test("design context resolves every real stylesheet and script and bounds emitted source", async () => {
   const result = await getDesignContext("material-design");
   assert.ok(result.sourceFiles.some((file) => file.path.endsWith("01-design-tokens.css")));
-  assert.ok(result.sourceFiles.some((file) => file.path.endsWith("example-interactions.js")));
+  assert.ok(result.sourceFiles.some((file) => file.path.endsWith("dashboard-kit.js")));
   assert.ok(result.interactions.includes("프로젝트 생성 모달"));
   assert.ok(result.budget.emittedCharacters <= result.budget.maxCharacters);
   assert.ok(result.sourceFiles.some((file) => file.truncated));

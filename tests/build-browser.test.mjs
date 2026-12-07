@@ -90,7 +90,8 @@ test("built learning pages load, preserve interactions, and resolve under a depl
           assert.ok((await page.locator(".design-card").count()) > 0);
         }
         if (route === "trend-style/aurora-ui.html") {
-          assert.equal(await page.locator(".drag-handle-hint").count(), 1);
+          // Shared runtime scripts resolve under the deployment prefix.
+          assert.equal(await page.evaluate(() => typeof window.dhDashboard?.dragAfter), "function");
         }
       }
     } finally {

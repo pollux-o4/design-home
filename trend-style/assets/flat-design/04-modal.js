@@ -1,6 +1,6 @@
 // 7. Modal / Slide-Over Functions
 // --------------------------------------------------------------------------
-DesignExampleInteractions.installModal("projectModal", "active");
+window.dhDashboard.installModal("projectModal", "active");
 
 function handleCreateProject(e) {
   e.preventDefault();

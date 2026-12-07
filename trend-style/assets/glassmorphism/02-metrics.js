@@ -19,25 +19,25 @@ function runAllCountUps() {
    Data Tabs & Skeleton Loading Trigger
    ========================================================================== */
 function switchDataTab(mode, btnEl) {
-  document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.remove("active"));
-  btnEl.classList.add("active");
+  window.dhDashboard.switchDataTab(btnEl, {
+    onSwitch: () => {
+      // Update KPI target numbers based on tab mode
+      const revEl = document.getElementById("val-revenue");
+      const usrEl = document.getElementById("val-users");
 
-  // Update KPI target numbers based on tab mode
-  const revEl = document.getElementById("val-revenue");
-  const usrEl = document.getElementById("val-users");
-
-  if (mode === "daily") {
-    revEl.setAttribute("data-target", "18420");
-    usrEl.setAttribute("data-target", "6210");
-  } else if (mode === "weekly") {
-    revEl.setAttribute("data-target", "128450");
-    usrEl.setAttribute("data-target", "48290");
-  } else if (mode === "monthly") {
-    revEl.setAttribute("data-target", "542100");
-    usrEl.setAttribute("data-target", "194200");
-  }
-
-  triggerSkeletonReload();
+      if (mode === "daily") {
+        revEl.setAttribute("data-target", "18420");
+        usrEl.setAttribute("data-target", "6210");
+      } else if (mode === "weekly") {
+        revEl.setAttribute("data-target", "128450");
+        usrEl.setAttribute("data-target", "48290");
+      } else if (mode === "monthly") {
+        revEl.setAttribute("data-target", "542100");
+        usrEl.setAttribute("data-target", "194200");
+      }
+    },
+    onComplete: triggerSkeletonReload,
+  });
 }
 
 function triggerSkeletonReload() {

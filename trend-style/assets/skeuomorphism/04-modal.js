@@ -9,13 +9,15 @@ const goalValBadge = document.getElementById("goalValBadge");
 const toast = document.getElementById("toast");
 
 function openModal() {
-  skeuoAudio.playSwitch();
-  modal.classList.add("active");
+  window.dhDashboard.openModal(modal, {
+    onOpen: () => skeuoAudio.playSwitch(),
+  });
 }
 
 function closeModal() {
-  skeuoAudio.playClick();
-  modal.classList.remove("active");
+  window.dhDashboard.closeModal(modal, {
+    onClose: () => skeuoAudio.playClick(),
+  });
 }
 
 openModalBtn.addEventListener("click", openModal);

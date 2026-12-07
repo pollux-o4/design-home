@@ -2,26 +2,19 @@
 // 1. Accordion Navigation Logic
 // --------------------------------------------------------------------------
 function toggleAccordion(header) {
-  const item = header.parentElement;
-  const isOpen = item.classList.contains("open");
-
-  // Close all items if desired or toggle current
-  item.classList.toggle("open");
+  window.dhDashboard.toggleAccordion(header);
 }
 
 // --------------------------------------------------------------------------
 // 3. Dropdown Menu Handlers
 // --------------------------------------------------------------------------
 function toggleDropdown(id) {
-  const dropdown = document.getElementById(id);
-  const isOpen = dropdown.classList.contains("open");
-  closeAllDropdowns();
-  if (!isOpen) {
-    dropdown.classList.add("open");
-  }
+  window.dhDashboard.toggleDropdown(id, {
+    closeAll: closeAllDropdowns,
+  });
 }
 
-const closeAllDropdowns = DesignExampleInteractions.closeDropdowns;
+const closeAllDropdowns = () => window.dhDashboard.closeDropdowns();
 
 window.addEventListener("click", function (e) {
   if (!e.target.closest(".dropdown")) {

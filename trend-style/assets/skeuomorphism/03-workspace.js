@@ -19,7 +19,7 @@ grid.addEventListener("dragend", (e) => {
 
 grid.addEventListener("dragover", (e) => {
   e.preventDefault();
-  const afterElement = getDragAfterElement(grid, e.clientX);
+  const afterElement = window.dhDashboard.dragAfter(grid, { x: e.clientX, y: e.clientY });
   if (draggedItem) {
     if (afterElement == null) {
       grid.appendChild(draggedItem);
@@ -28,8 +28,6 @@ grid.addEventListener("dragover", (e) => {
     }
   }
 });
-
-const getDragAfterElement = DesignExampleInteractions.dragAfter;
 
 // 8. Line Chart Interactive Tooltip
 const nodes = document.querySelectorAll(".chart-node");

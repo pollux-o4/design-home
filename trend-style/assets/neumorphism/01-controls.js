@@ -15,15 +15,13 @@ window.addEventListener("click", () => {
 
 /* Accordion Menu Handler */
 function toggleAccordion(header) {
-  const item = header.parentElement;
-  const isOpen = item.classList.contains("open");
-
-  // Optional: close other accordions
-  document.querySelectorAll(".accordion-item").forEach((el) => el.classList.remove("open"));
+  const wasOpen = header.parentElement.classList.contains("open");
   document.querySelectorAll(".accordion-header").forEach((el) => el.classList.remove("active"));
-
-  if (!isOpen) {
-    item.classList.add("open");
+  window.dhDashboard.toggleAccordion(header, {
+    itemSelector: ".accordion-item",
+    exclusive: true,
+  });
+  if (!wasOpen) {
     header.classList.add("active");
   }
 }

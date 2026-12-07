@@ -40,7 +40,7 @@ function triggerSkeletonAndRefresh() {
 }
 
 function switchDataTab(btn, mode) {
-  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  triggerSkeletonAndRefresh();
+  window.dhDashboard.switchDataTab(btn, {
+    onComplete: triggerSkeletonAndRefresh,
+  });
 }

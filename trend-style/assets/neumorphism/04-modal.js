@@ -1,5 +1,5 @@
 /* Modal Popup Controls */
-DesignExampleInteractions.installModal("newProjectModal", "open");
+window.dhDashboard.installModal("newProjectModal", "open");
 
 function updateBudgetValue(val) {
   document.getElementById("budgetValue").textContent = `$${parseInt(val).toLocaleString()}`;

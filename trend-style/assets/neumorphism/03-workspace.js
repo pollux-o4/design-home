@@ -1,35 +1,11 @@
 /* Draggable Dashboard Cards Logic */
 function initDragAndDrop() {
-  const grid = document.getElementById("kpiGrid");
-  let draggedItem = null;
-
-  grid.addEventListener("dragstart", (e) => {
-    if (e.target.classList.contains("kpi-card")) {
-      draggedItem = e.target;
-      e.target.classList.add("dragging");
-    }
-  });
-
-  grid.addEventListener("dragend", (e) => {
-    if (e.target.classList.contains("kpi-card")) {
-      e.target.classList.remove("dragging");
-    }
-  });
-
-  grid.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    const afterElement = getDragAfterElement(grid, e.clientX);
-    if (draggedItem) {
-      if (afterElement == null) {
-        grid.appendChild(draggedItem);
-      } else {
-        grid.insertBefore(draggedItem, afterElement);
-      }
-    }
+  window.dhDashboard.initDragAndDrop({
+    containerSelector: "#kpiGrid",
+    itemSelector: ".kpi-card",
+    axis: "grid",
   });
 }
-
-const getDragAfterElement = DesignExampleInteractions.dragAfter;
 
 /* Kanban Drag & Drop */
 function dragKanban(e) {
