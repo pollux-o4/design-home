@@ -2,7 +2,7 @@
    THEME VARIATIONS (V1 - V6 Switcher)
    -------------------------------------------------------------------------- */
 /* V1: Kinetic Spring */
-body.theme-v1 {
+body[data-theme="v1"] {
   --bg-main: #0b0f19;
   --bg-sidebar: #111827;
   --bg-card: rgba(17, 24, 39, 0.8);
@@ -12,7 +12,7 @@ body.theme-v1 {
 }
 
 /* V2: Tactile Haptic Modern */
-body.theme-v2 {
+body[data-theme="v2"] {
   --bg-main: #0d1117;
   --bg-sidebar: #161b22;
   --bg-card: #21262d;
@@ -25,7 +25,7 @@ body.theme-v2 {
 }
 
 /* V3: Fluid Liquid Morph */
-body.theme-v3 {
+body[data-theme="v3"] {
   --bg-main: #13091e;
   --bg-sidebar: #1d0f2f;
   --bg-card: rgba(35, 18, 54, 0.7);
@@ -38,7 +38,7 @@ body.theme-v3 {
 }
 
 /* V4: Quantum Particle Glow */
-body.theme-v4 {
+body[data-theme="v4"] {
   --bg-main: #030712;
   --bg-sidebar: #0b1329;
   --bg-card: rgba(15, 23, 42, 0.85);
@@ -50,7 +50,7 @@ body.theme-v4 {
 }
 
 /* V5: Hyper-Minimal Glass */
-body.theme-v5 {
+body[data-theme="v5"] {
   --bg-main: #090d16;
   --bg-sidebar: rgba(15, 23, 42, 0.6);
   --bg-card: rgba(255, 255, 255, 0.04);
@@ -63,7 +63,7 @@ body.theme-v5 {
 }
 
 /* V6: Cyberpunk Synthwave */
-body.theme-v6 {
+body[data-theme="v6"] {
   --bg-main: #070012;
   --bg-sidebar: #0e0024;
   --bg-card: rgba(26, 0, 48, 0.85);

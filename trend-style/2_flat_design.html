@@ -10,19 +10,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/2_flat_design/styles.css">
 </head>
-<body class="theme-v1">
+<body data-theme="v1">
 
     <!-- ==========================================================================
          TOP-RIGHT FIXED VERSION SWITCHER (6 Flat Aesthetic Variations)
          ========================================================================== -->
-    <div class="version-switcher" title="Switch Flat Design Theme Variant">
+    <div data-theme-switcher class="version-switcher" title="Switch Flat Design Theme Variant">
         <label>Theme</label>
-        <button class="version-btn active" data-version="1" onclick="switchTheme('v1')" title="V1: Classic Swiss Flat">1</button>
-        <button class="version-btn" data-version="2" onclick="switchTheme('v2')" title="V2: Soft Pastel Flat">2</button>
-        <button class="version-btn" data-version="3" onclick="switchTheme('v3')" title="V3: Midnight Dark Flat">3</button>
-        <button class="version-btn" data-version="4" onclick="switchTheme('v4')" title="V4: High-Contrast Corporate Flat">4</button>
-        <button class="version-btn" data-version="5" onclick="switchTheme('v5')" title="V5: Geometric Memphis Block">5</button>
-        <button class="version-btn" data-version="6" onclick="switchTheme('v6')" title="V6: Nordic Minimal Mono">6</button>
+        <button class="version-btn active" data-theme-value="v1" title="V1: Classic Swiss Flat">1</button>
+        <button class="version-btn" data-theme-value="v2" title="V2: Soft Pastel Flat">2</button>
+        <button class="version-btn" data-theme-value="v3" title="V3: Midnight Dark Flat">3</button>
+        <button class="version-btn" data-theme-value="v4" title="V4: High-Contrast Corporate Flat">4</button>
+        <button class="version-btn" data-theme-value="v5" title="V5: Geometric Memphis Block">5</button>
+        <button class="version-btn" data-theme-value="v6" title="V6: Nordic Minimal Mono">6</button>
     </div>
 
     <!-- ==========================================================================
@@ -543,6 +543,7 @@
          ========================================================================== -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/2_flat_design/01-controls.js"></script>
 <script src="assets/2_flat_design/02-metrics.js"></script>
 <script src="assets/2_flat_design/03-workspace.js"></script>

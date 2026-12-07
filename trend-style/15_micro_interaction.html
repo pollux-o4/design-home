@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/15_micro_interaction/styles.css">
 </head>
-<body class="theme-v1">
+<body data-theme="v1">
 
 <!-- Quantum Canvas for V4 Particle Effect -->
 <canvas id="quantumCanvas"></canvas>
@@ -21,13 +21,13 @@
   <div class="switcher-title">
     <span>✨</span> Micro-Style
   </div>
-  <div class="switcher-buttons">
-    <button class="v-btn active" onclick="setTheme('v1')" title="V1 Spring Dynamics">V1 Spring</button>
-    <button class="v-btn" onclick="setTheme('v2')" title="V2 Tactile Haptic">V2 Tactile</button>
-    <button class="v-btn" onclick="setTheme('v3')" title="V3 Fluid Morph">V3 Liquid</button>
-    <button class="v-btn" onclick="setTheme('v4')" title="V4 Quantum Particle">V4 Quantum</button>
-    <button class="v-btn" onclick="setTheme('v5')" title="V5 Hyper Glass">V5 Glass</button>
-    <button class="v-btn" onclick="setTheme('v6')" title="V6 Cyberpunk Synth">V6 Cyber</button>
+  <div data-theme-switcher class="switcher-buttons">
+    <button class="v-btn active" data-theme-value="v1" title="V1 Spring Dynamics">V1 Spring</button>
+    <button class="v-btn" data-theme-value="v2" title="V2 Tactile Haptic">V2 Tactile</button>
+    <button class="v-btn" data-theme-value="v3" title="V3 Fluid Morph">V3 Liquid</button>
+    <button class="v-btn" data-theme-value="v4" title="V4 Quantum Particle">V4 Quantum</button>
+    <button class="v-btn" data-theme-value="v5" title="V5 Hyper Glass">V5 Glass</button>
+    <button class="v-btn" data-theme-value="v6" title="V6 Cyberpunk Synth">V6 Cyber</button>
   </div>
 </div>
 
@@ -521,6 +521,7 @@
 
 <!-- JavaScript Core Logic -->
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/15_micro_interaction/01-controls.js"></script>
 <script src="assets/15_micro_interaction/02-metrics-and-burst.js"></script>
 <script src="assets/15_micro_interaction/03-workspace.js"></script>

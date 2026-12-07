@@ -1,19 +1,5 @@
 // --------------------------------------------------------------------------
-// 1. Theme Switcher Logic
-// --------------------------------------------------------------------------
-function switchTheme(versionClass) {
-  document.body.className = "theme-" + versionClass;
-  const buttons = document.querySelectorAll(".version-btn");
-  buttons.forEach((btn) => {
-    btn.classList.remove("active");
-    if (btn.getAttribute("data-version") === versionClass.replace("v", "")) {
-      btn.classList.add("active");
-    }
-  });
-}
-
-// --------------------------------------------------------------------------
-// 2. Accordion Navigation Logic
+// 1. Accordion Navigation Logic
 // --------------------------------------------------------------------------
 function toggleAccordion(header) {
   const item = header.parentElement;

@@ -30,7 +30,7 @@ body {
   opacity: 0;
   transition: opacity 0.5s ease;
 }
-body.theme-v4 #quantumCanvas {
+body[data-theme="v4"] #quantumCanvas {
   opacity: 0.8;
 }
 

@@ -86,7 +86,7 @@ function initQuantumCanvas() {
   }));
 
   function loop() {
-    if (!document.body.classList.contains("theme-v4")) return;
+    if (document.body.dataset.theme !== "v4") return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = "rgba(56, 189, 248, 0.6)";
 

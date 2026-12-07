@@ -3,7 +3,7 @@
    -------------------------------------------------------------------------- */
 
 /* V1: Classic Swiss Flat */
-body.theme-v1 {
+body[data-theme="v1"] {
   --bg-body: #f1f5f9;
   --bg-card: #ffffff;
   --bg-sidebar: #0f172a;
@@ -22,7 +22,7 @@ body.theme-v1 {
 }
 
 /* V2: Soft Pastel Flat */
-body.theme-v2 {
+body[data-theme="v2"] {
   --bg-body: #faf5ff;
   --bg-card: #ffffff;
   --bg-sidebar: #4c1d95;
@@ -48,7 +48,7 @@ body.theme-v2 {
 }
 
 /* V3: Midnight Dark Flat */
-body.theme-v3 {
+body[data-theme="v3"] {
   --bg-body: #090d16;
   --bg-card: #111827;
   --bg-sidebar: #0f172a;
@@ -74,7 +74,7 @@ body.theme-v3 {
 }
 
 /* V4: High-Contrast Corporate Flat */
-body.theme-v4 {
+body[data-theme="v4"] {
   --bg-body: #f8fafc;
   --bg-card: #ffffff;
   --bg-sidebar: #0284c7;
@@ -101,7 +101,7 @@ body.theme-v4 {
 }
 
 /* V5: Geometric Memphis Flat */
-body.theme-v5 {
+body[data-theme="v5"] {
   --bg-body: #fff7ed;
   --bg-card: #ffffff;
   --bg-sidebar: #0d9488;
@@ -129,7 +129,7 @@ body.theme-v5 {
 }
 
 /* V6: Nordic Mono Flat */
-body.theme-v6 {
+body[data-theme="v6"] {
   --bg-body: #e2e8f0;
   --bg-card: #ffffff;
   --bg-sidebar: #334155;

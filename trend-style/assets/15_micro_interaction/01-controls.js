@@ -1,21 +1,11 @@
 /* --------------------------------------------------------------------------
    1. THEME SWITCHER LOGIC (V1 - V6)
    -------------------------------------------------------------------------- */
-function setTheme(themeKey) {
-  document.body.className = `theme-${themeKey}`;
-
-  // Update active button state
-  document.querySelectorAll(".v-btn").forEach((btn) => btn.classList.remove("active"));
-  event.target.classList.add("active");
-
+document.addEventListener("dh:theme-change", ({ detail: { theme } }) => {
   // Trigger count-up animation and chart refresh
   triggerSkeletonLoad();
-
-  // Quantum particle canvas trigger if V4
-  if (themeKey === "v4") {
-    initQuantumCanvas();
-  }
-}
+  if (theme === "v4") initQuantumCanvas();
+});
 
 /* --------------------------------------------------------------------------
    2. ACCORDION SIDEBAR LOGIC
