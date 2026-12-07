@@ -63,3 +63,23 @@ test("collection copy states the registered trend count", async () => {
   assert.match(html, new RegExp(`${count}가지 핵심`));
   assert.match(english.trend_header_title, new RegExp(`^${count} `));
 });
+
+test("pages on the shared switcher set only its --vs-* token contract", async () => {
+  const contract = new Set([
+    "--vs-surface",
+    "--vs-ink",
+    "--vs-accent",
+    "--vs-on-accent",
+    "--vs-border",
+  ]);
+  for (const { page } of trendStyles) {
+    const html = await readFile(`${root}trend-style/${page}.html`, "utf8");
+    if (!html.includes("trend-switcher.css")) continue;
+    const dir = `${root}trend-style/assets/${page}/`;
+    const files = (await readdir(dir)).filter((name) => name.endsWith(".css"));
+    const css = (await Promise.all(files.map((name) => readFile(dir + name, "utf8")))).join("\n");
+    const used = new Set(css.match(/--vs-[a-z-]+(?=\s*:)/g) ?? []);
+    assert.ok(used.has("--vs-accent"), `${page} must set --vs-accent`);
+    for (const token of used) assert.ok(contract.has(token), `${page} sets unknown ${token}`);
+  }
+});

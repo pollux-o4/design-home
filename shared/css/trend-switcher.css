@@ -39,3 +39,21 @@
   background: var(--vs-accent, currentColor);
   color: var(--vs-on-accent, Canvas);
 }
+
+/* Small screens: dock to the bottom thumb zone so it never covers a poster masthead. */
+@media (max-width: 600px) {
+  .version-switcher {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 12px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    flex-wrap: nowrap;
+  }
+
+  body:has(> .version-switcher) {
+    padding-bottom: 76px;
+  }
+}
