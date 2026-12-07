@@ -1,10 +1,11 @@
 .mock-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 20px;
+  padding: clamp(14px, 4vw, 20px);
   border-radius: 16px;
   background: var(--ui-surface);
   border: 1px solid var(--ui-border, var(--ui-secondary));

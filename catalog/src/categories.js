@@ -34,6 +34,16 @@ const definitions = [
     label: "커머스와 가격",
     aliases: ["커머스", "쇼핑", "가격", "할인", "쿠폰", "commerce", "pricing"],
   },
+  {
+    id: "ai-interface",
+    label: "AI 인터페이스",
+    aliases: ["AI", "인공지능", "챗봇", "생성형", "답변", "LLM", "ai", "chat"],
+  },
+  {
+    id: "data-viz",
+    label: "데이터 시각화",
+    aliases: ["차트", "그래프", "시각화", "대시보드", "chart", "graph", "data visualization"],
+  },
 ];
 
 const CATEGORIES = Object.freeze(
