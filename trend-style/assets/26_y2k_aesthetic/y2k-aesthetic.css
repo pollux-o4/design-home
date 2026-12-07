@@ -1,0 +1,175 @@
+:root {
+  --sky-top: #4b55d6;
+  --sky-bot: #a5b4fc;
+  --pink: #f472b6;
+  --ink: #ffffff;
+}
+
+body[data-theme="cyber"] {
+  --sky-top: #0f172a;
+  --sky-bot: #312e81;
+  --pink: #22d3ee;
+  --ink: #e0f2fe;
+}
+
+body[data-theme="bubble"] {
+  --sky-top: #ec4899;
+  --sky-bot: #fbcfe8;
+  --pink: #fde047;
+  --ink: #3b0764;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 100%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Inter", sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.version-switcher {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+}
+
+.vs-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.version-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.version-btn.active {
+  background: var(--pink);
+  color: #111827;
+  font-weight: 700;
+}
+
+.y2k-poster {
+  width: min(680px, 100%);
+  min-height: 520px;
+  padding: 36px 28px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.45), transparent 36%),
+    radial-gradient(circle at 80% 72%, rgba(255, 255, 255, 0.36), transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.spark {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  transition: transform 0.3s ease;
+}
+
+.s1 {
+  top: 24px;
+  left: 24px;
+}
+
+.s2 {
+  bottom: 72px;
+  left: 36px;
+}
+
+.y2k-poster.boost .spark {
+  transform: scale(1.22) rotate(18deg);
+}
+
+.chrome-line {
+  font-weight: 900;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  letter-spacing: 0.08em;
+  color: var(--pink);
+  text-shadow: 2px 2px 0 #1a1033;
+}
+
+.script-word {
+  font-family: "Georgia", serif;
+  font-style: italic;
+  color: #fef08a;
+  font-size: 1.35em;
+}
+
+.y2k-head h1 {
+  margin-top: 8px;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  letter-spacing: 0.06em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.lyric {
+  font-style: italic;
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+}
+
+.orbit-ring {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  transform: rotate(-2deg);
+}
+
+.y2k-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.barcode {
+  width: 110px;
+  height: 34px;
+}
+
+.y2k-btn {
+  border: 2px solid #1a1033;
+  background: var(--pink);
+  color: #1a1033;
+  padding: 8px 16px;
+  font-weight: 800;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

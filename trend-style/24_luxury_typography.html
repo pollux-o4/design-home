@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Typography — Quiet Horizon</title>
+  <link rel="stylesheet" href="assets/24_luxury_typography/luxury-typography.css">
+</head>
+<body data-theme="obsidian">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Editorial tone">
+    <span class="vs-label">Tone</span>
+    <button class="version-btn" data-theme-value="obsidian">Obsidian</button>
+    <button class="version-btn" data-theme-value="ivory">Ivory</button>
+    <button class="version-btn" data-theme-value="emerald">Emerald</button>
+  </div>
+
+  <main class="lux-sheet">
+    <header class="lux-top">
+      <span>EDITION NO. 24</span>
+      <span class="year-pill">2026</span>
+      <span>QUIET ARCHIVE</span>
+    </header>
+
+    <section class="lux-hero" aria-labelledby="lux-title">
+      <h1 id="lux-title">
+        <span class="swash">Quiet</span>
+        <span class="sub">BEYOND</span>
+        <span class="roman">SILENCE</span>
+      </h1>
+      <div class="lux-notes">
+        <p>When nothing competes for attention, every hairline serif carries weight.</p>
+        <p>Proportion, negative space, and deliberate contrast.</p>
+      </div>
+    </section>
+
+    <section class="lux-horizon" aria-hidden="true">
+      <svg viewBox="0 0 800 220" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hillGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--hill-a)"/>
+            <stop offset="100%" stop-color="var(--hill-b)"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 70 Q260 110 520 155 T800 175 V220 H0 Z" fill="url(#hillGrad)"/>
+        <path d="M398 24 L402 104 M368 64 L432 64" stroke="var(--ink)" stroke-width="1.2" opacity="0.65"/>
+        <circle cx="400" cy="64" r="5" fill="var(--ink)" opacity="0.8"/>
+      </svg>
+    </section>
+
+    <footer class="lux-foot">
+      <span>HIGHLAND STUDY</span>
+      <button class="lux-btn" type="button" id="toggle-tracking">Adjust Tracking</button>
+    </footer>
+  </main>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/24_luxury_typography/luxury-typography.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

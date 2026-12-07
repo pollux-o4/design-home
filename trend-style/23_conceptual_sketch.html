@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conceptual Sketch — Ink &amp; Paper Table</title>
+  <link rel="stylesheet" href="assets/23_conceptual_sketch/conceptual-sketch.css">
+</head>
+<body data-theme="ivory">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Paper tone">
+    <span class="vs-label">Ink</span>
+    <button class="version-btn" data-theme-value="ivory">Ivory</button>
+    <button class="version-btn" data-theme-value="charcoal">Charcoal</button>
+    <button class="version-btn" data-theme-value="blueprint">Draft</button>
+  </div>
+
+  <main class="poster-frame">
+    <aside class="rail rail-left" aria-hidden="true">
+      <span>STUDIO TABLE</span>
+      <span>19:30</span>
+      <span>TWO GLASSES</span>
+    </aside>
+
+    <section class="canvas" aria-labelledby="sketch-title">
+      <svg class="sketch-svg" viewBox="0 0 420 460" role="img" aria-label="Hand-drawn ink sketch of a bistro table with carafe and glasses">
+        <g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M90 130 C110 45, 225 45, 245 130"/>
+          <path d="M120 128 C132 72, 200 72, 212 128"/>
+          <path d="M26 200 L394 176"/>
+          <path d="M40 200 L22 420 M110 195 L88 420 M180 190 L165 420 M250 185 L245 420 M325 180 L335 420"/>
+          <path d="M58 64 L58 242 C58 252, 98 252, 98 242 L98 118 C98 94, 84 82, 84 64 Z"/>
+          <path d="M150 142 L206 142 C204 198, 152 198, 150 142 Z"/>
+          <path d="M178 192 L178 260 M154 260 L202 260"/>
+          <path d="M258 176 L316 176 C314 236, 260 236, 258 176 Z"/>
+          <path d="M287 228 L287 302 M260 302 L314 302"/>
+          <path d="M254 44 C264 78, 294 94, 286 122 C280 140, 266 150, 276 168" stroke-width="2.6"/>
+          <ellipse cx="145" cy="348" rx="68" ry="44"/>
+          <path d="M208 286 L246 364" stroke-width="3.2"/>
+        </g>
+        <g fill="var(--accent-ink)" opacity="0.22">
+          <path d="M154 166 Q178 158 202 166 Q194 190 178 190 Q162 190 154 166 Z"/>
+          <path d="M262 204 Q287 196 312 204 Q304 226 287 226 Q270 226 262 204 Z"/>
+        </g>
+      </svg>
+
+      <footer class="poster-foot">
+        <div class="meta">
+          <p class="meta-title">EVENING STUDY</p>
+          <p>INK ON COTTON · NO. 23</p>
+        </div>
+        <h1 id="sketch-title">A LA TABLE</h1>
+        <button class="sketch-toggle" type="button" id="toggle-notes">Toggle Margin</button>
+      </footer>
+    </section>
+
+    <aside class="rail rail-right" aria-hidden="true">
+      <span>INK &amp; PAPER</span>
+      <span>EVENING</span>
+      <span>EDITION 04</span>
+    </aside>
+  </main>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/23_conceptual_sketch/conceptual-sketch.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

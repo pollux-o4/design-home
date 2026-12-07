@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bento Grid — Modular Brand System</title>
+  <link rel="stylesheet" href="assets/22_bento_grid/bento-grid.css">
+</head>
+<body data-theme="forest">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Bento palette">
+    <span class="vs-label">Palette</span>
+    <button class="version-btn" data-theme-value="forest">Forest</button>
+    <button class="version-btn" data-theme-value="slate">Slate</button>
+    <button class="version-btn" data-theme-value="sand">Sand</button>
+  </div>
+
+  <main class="bento-shell">
+    <header class="bento-header">
+      <div class="brand-lockup">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 12 C14 6, 26 18, 34 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M6 21 C14 15, 26 27, 34 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M6 30 C14 24, 26 36, 34 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Modular Identity · No. 22</p>
+          <h1>Kestrel Studio</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn" type="button" id="shuffle-focus">Cycle Focus</button>
+      </div>
+    </header>
+
+    <section class="bento-grid" aria-label="Bento modular showcase">
+      <article class="tile tile-hero" data-focusable>
+        <span class="tile-tag">Brand Mark</span>
+        <div class="hero-emblem">
+          <svg viewBox="0 0 120 80" aria-hidden="true">
+            <path d="M16 24 C38 8, 82 40, 104 24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+            <path d="M16 44 C38 28, 82 60, 104 44" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+            <path d="M16 64 C38 48, 82 80, 104 64" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+          <strong>Kestrel</strong>
+        </div>
+        <p class="tile-caption">One mark, every surface, the same calm cadence.</p>
+      </article>
+
+      <article class="tile tile-stat" data-focusable>
+        <span class="tile-tag">Weekly Velocity</span>
+        <div class="stat-value">94<small>%</small></div>
+        <div class="mini-bars" aria-hidden="true">
+          <span style="--h: 55%"></span>
+          <span style="--h: 72%"></span>
+          <span style="--h: 64%"></span>
+          <span style="--h: 88%"></span>
+          <span style="--h: 94%"></span>
+        </div>
+      </article>
+
+      <article class="tile tile-quote" data-focusable>
+        <span class="tile-tag">Principle</span>
+        <h2>One grid, zero clutter.</h2>
+        <p>Every module owns a single metric, action, or artifact.</p>
+      </article>
+
+      <article class="tile tile-device" data-focusable>
+        <span class="tile-tag">Mobile Widget</span>
+        <div class="widget-preview">
+          <div class="widget-row">
+            <span>Focus Sprint</span>
+            <strong>42m</strong>
+          </div>
+          <div class="widget-progress"><span style="width: 78%"></span></div>
+          <div class="widget-row muted">
+            <span>Tasks Done</span>
+            <strong>10 / 12</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile tile-swatch" data-focusable>
+        <span class="tile-tag">System Tokens</span>
+        <ul class="swatch-list">
+          <li><i class="dot d1"></i><span>Moss 900</span></li>
+          <li><i class="dot d2"></i><span>Lime 400</span></li>
+          <li><i class="dot d3"></i><span>Paper 100</span></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="../shared/js/example-interactions.js"></script>
+  <script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/22_bento_grid/bento-grid.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

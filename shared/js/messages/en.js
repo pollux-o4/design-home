@@ -86,6 +86,13 @@ export default {
   trend_card_20:
     "Engraved classical illustration and serif type, re-set as modern editorial design.",
   trend_card_21: "Stamp-edged photos, tape, and handwritten notes arranged like a travel journal.",
+  trend_card_22: "Modular bento-box cards organizing brand identity, metrics, and widgets cleanly.",
+  trend_card_23: "Hand-drawn ink linework and editorial margin notes on warm cotton paper.",
+  trend_card_24: "High-contrast serif display type with dramatic tracking and atmospheric depth.",
+  trend_card_25: "Bold condensed mastheads and layered magazine compositions with crisp contrast.",
+  trend_card_26: "Dreamy sky gradients, chrome accents, starbursts, and early-2000s nostalgia.",
+  trend_card_27: "Soft-focus atmospheric blurs and translucent haze for a weightless mood.",
+  trend_card_28: "Earthy botanical block prints and warm vintage market typography.",
   hub_eyebrow: "EXPLORE & LEARN",
   hub_title: "What would you like to explore?",
   home_preview_hint: "Hover or hold to see inside",

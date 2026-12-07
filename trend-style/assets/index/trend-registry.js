@@ -150,4 +150,55 @@ export const trendStyles = [
     title: "Scrapbook",
     description: "우표 테두리 사진과 테이프, 손글씨 메모를 붙여 만든 여행 일기 같은 화면.",
   },
+  {
+    page: "22_bento_grid",
+    preview: "bento-grid",
+    moods: ["minimal"],
+    title: "Bento Grid",
+    description:
+      "도시락 칸처럼 나뉜 모듈형 카드 그리드에 브랜드 지표와 위젯을 깔끔하게 담는 레이아웃.",
+  },
+  {
+    page: "23_conceptual_sketch",
+    preview: "conceptual-sketch",
+    moods: ["soft"],
+    title: "Conceptual Sketch",
+    description: "손으로 그린 듯한 잉크 선화와 여백의 궤선으로 감성적인 포스터를 구성하는 스타일.",
+  },
+  {
+    page: "24_luxury_typography",
+    preview: "luxury-typography",
+    moods: ["minimal", "immersive"],
+    title: "Luxury Typography",
+    description: "고대비 세리프와 극적인 자간, 어두운 풍경 배경으로 품격을 강조하는 타이포그래피.",
+  },
+  {
+    page: "25_editorial_design",
+    preview: "editorial-design",
+    moods: ["vivid", "minimal"],
+    title: "Editorial Design",
+    description:
+      "거대한 압축 제호와 대담한 단색·일러스트 대비로 잡지 지면처럼 구성하는 편집 디자인.",
+  },
+  {
+    page: "26_y2k_aesthetic",
+    preview: "y2k-aesthetic",
+    moods: ["vivid"],
+    title: "Y2K Aesthetic",
+    description: "크롬 광택과 별빛 스파클, 파스텔 하늘 그래디언트가 어우러진 2000년대 감성.",
+  },
+  {
+    page: "27_ethereal",
+    preview: "ethereal",
+    moods: ["immersive", "soft"],
+    title: "Ethereal",
+    description: "부드럽게 번지는 빛과 반투명 안개 레이어로 몽환적인 분위기를 만드는 스타일.",
+  },
+  {
+    page: "28_bohemian",
+    preview: "bohemian",
+    moods: ["soft"],
+    title: "Bohemian",
+    description: "따뜻한 보태니컬 블록 프린트와 흙빛·꽃빛 팔레트로 자유로운 마켓 감성을 담은 화면.",
+  },
 ].map((style, index) => ({ ...style, number: index + 1 }));
