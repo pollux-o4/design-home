@@ -24,7 +24,8 @@
     "secrets": "node scripts/security/secrets.mjs full",
     "secrets:staged": "node scripts/security/secrets.mjs staged",
     "secrets:push": "node scripts/security/secrets.mjs push",
-    "check:cycles": "knip --cycles"
+    "check:cycles": "knip --cycles",
+    "review:shots": "node scripts/review/trend-shots.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
