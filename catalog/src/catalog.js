@@ -1,5 +1,6 @@
 import { isAbsolute } from "node:path";
 import { validateTags, tagDetails } from "./tags.js";
+import { isCategory, categoryOf } from "./categories.js";
 
 const textList = (value) => Array.isArray(value) && value.every((item) => typeof item === "string");
 const text = (value) => typeof value === "string" && value.trim().length > 0;
@@ -42,6 +43,10 @@ const RULES = [
     `${key} 문자열 목록 필요`,
   ]),
   [
+    ({ kind, category }) => kind !== "component" || isCategory(category),
+    "component는 정의된 category 필요",
+  ],
+  [
     ({ capture }) =>
       capture === undefined ||
       (text(capture?.selector) && typeof capture.parts === "object" && capture.parts !== null),
@@ -67,6 +72,7 @@ export function parseDesignDocument(source, documentPath = "<document>") {
     kind: data.kind === "page" || !data.kind ? "trend" : data.kind,
     tags,
     tagDetails: details,
+    categoryLabel: categoryOf(data.category)?.label ?? null,
     intent: details.map((tag) => tag.label),
     documentation: source.slice(match[0].length).trim(),
     documentPath,

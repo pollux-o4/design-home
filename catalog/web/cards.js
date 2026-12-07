@@ -1,6 +1,7 @@
 import { element } from "./dom.js";
 import { icon } from "../../shared/js/icons.js";
 import { kindOf } from "../src/kinds.js";
+import { groupByCategory } from "../src/categories.js";
 
 function thumbnail(design, previewUrl) {
   const image = element("img", null, "design-thumbnail");
@@ -13,7 +14,8 @@ function thumbnail(design, previewUrl) {
   return image;
 }
 
-export function renderResults(result, { select, reset, previewUrl }) {
+// Browsing groups by category; a search keeps relevance order in one flat list.
+export function renderResults(result, { select, reset, previewUrl, grouped }) {
   document.querySelector("#count").textContent = `${result.results.length}개`;
   document.querySelector("#notice").textContent = result.unmatchedTerms?.length
     ? `다른 표현으로도 검색해보세요: ${result.unmatchedTerms.join(", ")}`
@@ -32,30 +34,41 @@ export function renderResults(result, { select, reset, previewUrl }) {
     empty.append(clear);
     list.append(empty);
   }
-  for (const design of result.results) {
-    const card = element("button", null, "design-card");
-    card.type = "button";
-    card.dataset.id = design.id;
-    card.append(
-      thumbnail(design, previewUrl),
-      element("span", kindOf(design.kind).label, "card-label"),
-      element("strong", design.title),
-      element("p", design.summary),
-      element("span", null, "card-action"),
-    );
-    card.querySelector(".card-action").append(icon("chevron"));
-    const reasons = design.reasons?.map((reason) =>
-      typeof reason === "string" ? reason : `${reason.term} → ${reason.matched}`,
-    );
-    if (reasons?.length) card.title = reasons.join(" · ");
-    const tags = element("div", null, "tags");
-    for (const tag of (design.tagDetails ?? []).slice(0, 2)) {
-      const badge = element("span", tag.label);
-      badge.title = `${tag.groupLabel} · ${tag.id}`;
-      tags.append(badge);
+  for (const { category, items } of grouped
+    ? groupByCategory(result.results)
+    : [{ category: null, items: result.results }]) {
+    if (category) {
+      const heading = element("h3", category.label, "result-group");
+      heading.dataset.category = category.id;
+      list.append(heading);
     }
-    card.append(tags);
-    card.addEventListener("click", () => select(design.id));
-    list.append(card);
+    for (const design of items) list.append(designCard(design, select, previewUrl));
   }
+}
+
+function designCard(design, select, previewUrl) {
+  const card = element("button", null, "design-card");
+  card.type = "button";
+  card.dataset.id = design.id;
+  card.append(
+    thumbnail(design, previewUrl),
+    element("span", kindOf(design.kind).label, "card-label"),
+    element("strong", design.title),
+    element("p", design.summary),
+    element("span", null, "card-action"),
+  );
+  card.querySelector(".card-action").append(icon("chevron"));
+  const reasons = design.reasons?.map((reason) =>
+    typeof reason === "string" ? reason : `${reason.term} → ${reason.matched}`,
+  );
+  if (reasons?.length) card.title = reasons.join(" · ");
+  const tags = element("div", null, "tags");
+  for (const tag of (design.tagDetails ?? []).slice(0, 2)) {
+    const badge = element("span", tag.label);
+    badge.title = `${tag.groupLabel} · ${tag.id}`;
+    tags.append(badge);
+  }
+  card.append(tags);
+  card.addEventListener("click", () => select(design.id));
+  return card;
 }

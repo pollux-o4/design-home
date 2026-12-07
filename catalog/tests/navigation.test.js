@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { library } from "../home-library.js";
 
-// The library is the source of truth for how many trend cards the list shows.
-const trendCount = library
-  .search("", undefined, undefined)
-  .results.filter((item) => item.kind === "trend").length;
+// The library is the source of truth for how many cards the list shows.
+const countOf = (kind) =>
+  library.search("", undefined, undefined).results.filter((item) => item.kind === kind).length;
+const trendCount = countOf("trend");
+const componentCount = countOf("component");
 import { createCatalogServer } from "../server.js";
 
 test("mobile follows category → list → detail, restores the list and supports a direct detail shortcut", async () => {
@@ -32,7 +33,7 @@ test("mobile follows category → list → detail, restores the list and support
     await page.getByRole("heading", { name: "컴포넌트", exact: true }).waitFor();
     const modal = page.locator('.design-card[data-id="component-modal"]');
     await modal.waitFor();
-    assert.equal(await page.locator(".design-card").count(), 13);
+    assert.equal(await page.locator(".design-card").count(), componentCount);
     await modal.click();
     await page.locator("#title").filter({ hasText: "프로젝트 입력 모달" }).waitFor();
     await page.frameLocator("#preview").locator("#demo-modal").waitFor();

@@ -106,3 +106,29 @@ test("repository reuses parsed documents until a file changes", async () => {
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("components require a declared category and list groups follow the category order", async () => {
+  const { groupByCategory } = await import("../src/categories.js");
+  assert.throws(
+    () => parseDesignDocument(doc({ ...metadata, kind: "component", category: "unknown" })),
+    /category/,
+  );
+  const parsed = parseDesignDocument(
+    doc({ ...metadata, kind: "component", category: "notifications-and-feedback" }),
+  );
+  assert.equal(parsed.categoryLabel, "알림과 피드백");
+  const groups = groupByCategory([
+    { id: "a", category: "navigation" },
+    { id: "b", category: "notifications-and-feedback" },
+    { id: "c" },
+    { id: "d", category: "navigation" },
+  ]);
+  assert.deepEqual(
+    groups.map(({ category, items }) => [category?.id ?? null, items.map((item) => item.id)]),
+    [
+      ["notifications-and-feedback", ["b"]],
+      ["navigation", ["a", "d"]],
+      [null, ["c"]],
+    ],
+  );
+});

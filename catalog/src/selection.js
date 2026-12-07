@@ -1,4 +1,5 @@
 import { TAGS, resolveTagIds } from "./tags.js";
+import { categoryOf } from "./categories.js";
 
 const stopWords = new Set([
   "화면",
@@ -35,6 +36,7 @@ function fieldsOf(item) {
         ...(item.keywords ?? []),
         ...(item.useCases ?? []),
         item.category,
+        ...(categoryOf(item.category)?.aliases ?? []),
         ...(item.tags ?? []).filter((tag) => !TAGS[tag]),
       ]
         .filter(Boolean)

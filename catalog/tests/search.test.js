@@ -12,7 +12,10 @@ test("intent search ranks explicit design facets and explains evidence without i
   assert.ok(result.results[0].reasons.some((reason) => reason.matched === "관리"));
   assert.equal(searchDesigns("블로그 글 상세").results.length, 0);
   const minimal = searchDesigns("차분하고 미니멀한 화면").results;
-  assert.equal(minimal.length, 7);
+  const calmOrMinimal = library
+    .designs()
+    .filter((design) => design.tags.some((tag) => tag === "minimal" || tag === "calm"));
+  assert.equal(minimal.length, calmOrMinimal.length);
   for (const id of [
     "component-form-validation",
     "component-password-field",
@@ -85,4 +88,11 @@ test("related tags come from current results and explicit filters intersect", ()
   );
   assert.deepEqual(searchDesigns("우주엔진").relatedTags, []);
   assert.throws(() => searchDesigns("", ["invalid"]), /정의되지 않은/);
+});
+
+test("category words find every notification and feedback component", () => {
+  const ids = searchDesigns("알림")
+    .results.filter((item) => item.category === "notifications-and-feedback")
+    .map((item) => item.id);
+  assert.equal(ids.length, 8);
 });

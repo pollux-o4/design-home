@@ -57,6 +57,7 @@ export function createListView(source, { previewUrl }) {
       renderResults(result, {
         reset: resetSearch,
         previewUrl,
+        grouped: !query && !tags.length,
         select(itemId) {
           origins.set(category, { id: itemId, scroll: window.scrollY });
           navigate(category, itemId, params);
