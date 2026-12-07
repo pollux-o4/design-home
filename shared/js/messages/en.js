@@ -54,11 +54,11 @@ export default {
   trend_slide_6: "Soft shapes and playful dimension. Interfaces with a little warmth.",
   trend_slide_1: "Less decoration. More clarity. Color and form in perfect balance.",
   trend_slide_13: "Organic curves and flowing shapes. A rhythm inspired by nature.",
-  trend_hero_title: "One screen.<br><span>Twenty-one possibilities.</span>",
+  trend_hero_title: "One screen.<br><span>Twenty-eight possibilities.</span>",
   trend_hero_subtitle: "Texture and light. Color and motion.<br>Find a style for your next screen.",
   trend_collection_title: "Different feelings. Shared possibilities.",
   trend_collection_desc: "Follow your mood. Find a style that feels like you.",
-  trend_header_title: "21 Modern Design Trends",
+  trend_header_title: "28 Modern Design Trends",
   trend_header_subtitle:
     "Explore live interactive demonstrations of 15 iconic UI design trends from Skeuomorphism to Kinetic Typography.",
   trend_card_explore: "Explore Style",

@@ -56,3 +56,10 @@ test("every trend page is registered and new pages use the shared theme switcher
     "trend-style/list.md numbers must match trend-registry.js",
   );
 });
+
+test("collection copy states the registered trend count", async () => {
+  const count = trendStyles.length;
+  const html = await readFile(`${root}trend-style/index.html`, "utf8");
+  assert.match(html, new RegExp(`${count}가지 핵심`));
+  assert.match(english.trend_header_title, new RegExp(`^${count} `));
+});
