@@ -206,7 +206,7 @@ export const trendStyles = [
     preview: "cyberpunk",
     moods: ["vivid", "immersive"],
     title: "Cyberpunk",
-    description: "네온 글리치와 스캔라인, 어두운 사이버네틱 아이덴티티 포스터.",
+    description: "빗속 네온 디스토피아 골목과 수직 간판, 젖은 노면 반사가 어우러진 포스터.",
   },
   {
     page: "30_anthropomorphic",
@@ -227,7 +227,7 @@ export const trendStyles = [
     preview: "cybercore",
     moods: ["minimal", "vivid"],
     title: "Cybercore",
-    description: "액체 크롬 블러와 미세 테크 타이포, 매트릭스 블록이 어우러진 미래지향적 화면.",
+    description: "액체 크롬 블러와 RGB 글리치 디지털 아이덴티티, 매트릭스 블록이 어우러진 화면.",
   },
   {
     page: "33_synthwave",

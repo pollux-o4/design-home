@@ -3,11 +3,11 @@
   const node = document.getElementById("cc-node");
   if (!btn || !node) return;
 
-  const nodes = ["NODE: ALPHA-7", "NODE: DELTA-3", "NODE: OMEGA-9"];
+  const states = ["LOADING IDENTITY // 64%", "LOADING IDENTITY // 89%", "IDENTITY SYNCED // 100%"];
   let idx = 0;
 
   btn.addEventListener("click", () => {
-    idx = (idx + 1) % nodes.length;
-    node.textContent = nodes[idx];
+    idx = (idx + 1) % states.length;
+    node.textContent = states[idx];
   });
 })();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cybercore — Liquid Chrome Matrix</title>
+  <title>Cybercore — Liquid Chrome &amp; Digital Identity</title>
   <link rel="stylesheet" href="../shared/css/trend-controls.css">
   <link rel="stylesheet" href="../shared/css/trend-switcher.css">
   <link rel="stylesheet" href="assets/32_cybercore/cybercore.css">
@@ -31,15 +31,27 @@
     <section class="cc-poster" id="poster" aria-labelledby="cc-title">
       <div class="cc-aura" aria-hidden="true"></div>
       <div class="cc-grid-bg" aria-hidden="true"></div>
+      <div class="cc-pixelsort cc-pixelsort-top" aria-hidden="true"></div>
+      <div class="cc-pixelsort cc-pixelsort-bottom" aria-hidden="true"></div>
 
       <div class="cc-micro-cols">
         <div>
           <p class="cc-micro-hd">ALLOY // SPEC-04</p>
-          <p class="cc-micro-copy">LIQUID METAL SURFACE · SPECULAR 0.94 · REFRACTION 1.33</p>
+          <p class="cc-micro-copy">LIQUID METAL SURFACE &middot; SPECULAR 0.94 &middot; REFRACTION 1.33</p>
         </div>
-        <div>
-          <p class="cc-micro-hd">NODE // 32-CHROME</p>
-          <p class="cc-micro-copy">ZERO-VISCOSITY MESH · Y2K VECTOR SHELL · 240HZ</p>
+        <div class="cc-identity-box">
+          <div class="cc-ring-wrap" aria-hidden="true">
+            <svg class="cc-scan-ring" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="32" cy="32" r="17" fill="none" stroke="var(--chrome-hi)" stroke-width="1.5" stroke-dasharray="18 8" />
+            </svg>
+          </div>
+          <div>
+            <p class="cc-micro-hd" id="cc-node">LOADING IDENTITY // 64%</p>
+            <div class="cc-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Identity load progress">
+              <span class="cc-progress-fill"></span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -64,7 +76,18 @@
         <ellipse cx="560" cy="270" rx="46" ry="14" transform="rotate(24 560 270)" fill="#ffffff" opacity="0.45" />
       </svg>
 
-      <h1 class="cc-headline" id="cc-title">cybercore</h1>
+      <h1 class="cc-headline" id="cc-title" data-text="cybercore">
+        <span class="cc-rgb-r" aria-hidden="true">cybercore</span>
+        <span class="cc-rgb-b" aria-hidden="true">cybercore</span>
+        <span class="cc-rgb-main">cybercore</span>
+      </h1>
+
+      <aside class="cc-confession" aria-label="Identity terminal log">
+        <p class="cc-micro-hd">[IDENTITY_BUFFER // TRACE]</p>
+        <p class="cc-term-line">&gt; signal_check: self_state_mismatch</p>
+        <p class="cc-term-line">&gt; memory_thread: drifting_in_mesh</p>
+        <p class="cc-term-line">&gt; recovery: chrome_shell_active</p>
+      </aside>
 
       <div class="cc-bottom-bar">
         <svg class="cc-qr" viewBox="0 0 84 84" role="img" aria-label="Matrix QR code">
@@ -79,8 +102,8 @@
             <rect x="58" y="58" width="8" height="18" /><rect x="70" y="64" width="8" height="14" />
           </g>
         </svg>
-        <p class="cc-band">LIQUID CHROME MATRIX &middot; SPECULAR ALLOY &middot; 2000/2026</p>
-        <button class="cc-btn" id="cc-ping" type="button">Ping Matrix</button>
+        <p class="cc-band">LIQUID CHROME MATRIX &middot; LOADING IDENTITY &middot; 2000/2026</p>
+        <button class="cc-btn" id="cc-cycle-btn" type="button">Scan Identity</button>
       </div>
     </section>
 
@@ -88,7 +111,7 @@
       <article class="cc-card">
         <p class="cc-micro-hd">SURFACE // 01</p>
         <h2>Specular Chrome</h2>
-        <p>Stretched lowercase display type paired with blurred cobalt atmosphere and crisp QR telemetry.</p>
+        <p>Stretched lowercase display type with RGB-split glitch, liquid chrome geometry, and identity-buffer telemetry.</p>
         <p class="cc-status" id="cc-status" role="status" aria-live="polite">MESH: READY</p>
       </article>
 

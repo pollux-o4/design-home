@@ -1,10 +1,10 @@
 (function () {
-  const poster = document.getElementById("cp-poster");
-  const btn = document.getElementById("cp-glitch-btn");
+  const poster = document.getElementById("poster");
+  const btn = document.getElementById("cp-pulse");
   const status = document.getElementById("cp-status");
   if (!poster || !btn || !status) return;
 
-  const states = ["SYNC: ONLINE", "SYNC: OVERRIDE", "SYNC: LOCKED"];
+  const states = ["GRID: OVERLOAD", "GRID: SURGE", "GRID: BLACKOUT"];
   let idx = 0;
 
   btn.addEventListener("click", () => {

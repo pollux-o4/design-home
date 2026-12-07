@@ -93,10 +93,11 @@ export default {
   trend_card_26: "Dreamy sky gradients, chrome accents, starbursts, and early-2000s nostalgia.",
   trend_card_27: "Soft-focus atmospheric blurs and translucent haze for a weightless mood.",
   trend_card_28: "Earthy botanical block prints and warm vintage market typography.",
-  trend_card_29: "Glitch neon identity poster with scanlines and cybernetic geometry.",
+  trend_card_29:
+    "Rain-soaked neon dystopian city alley with vertical signage and wet-street reflections.",
   trend_card_30: "Bold flat cartoon mascot with glasses and expressive hand shapes.",
   trend_card_31: "Engraved ornate frame and classic letterpress specimen typography.",
-  trend_card_32: "Liquid chrome blur, micro tech type, and matrix block grids.",
+  trend_card_32: "Liquid chrome blur, RGB-split glitch identity UI, and matrix block grids.",
   trend_card_33: "80s sunset perspective grid with chrome typography and neon glow.",
   trend_card_34: "Bubble tag street lettering paired with a compact beat player UI.",
   trend_card_35: "Pointed cathedral arch, dark filigree frame, and nocturnal type.",
