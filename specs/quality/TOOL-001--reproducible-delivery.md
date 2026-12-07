@@ -1,6 +1,6 @@
 # TOOL-001 · 재현 가능한 개발과 전달
 
-범위·환경: mise 고정 Node·pnpm·Gitleaks, 루트 workspace, CI Linux와 Playwright Chromium·Firefox·WebKit. 선택 이유: ADR-0002.
+범위·환경: mise 고정 Node·pnpm·Gitleaks, 루트 pnpm 설정, CI Linux와 Playwright Chromium·Firefox·WebKit. 선택 이유: ADR-0004.
 
 입력: 잠금 파일, 작업 트리와 다른 staged blob, 새 브랜치·태그·기존 ref의 push 정보, 기본·하위 배포 경로.
 
@@ -8,4 +8,4 @@
 
 실패 복구: 검사 실패 시 해당 커밋·푸시를 차단한다. UI 변경 후 취소와 최종 상태를 기존 UX-001로 검증한다. 자격증명 발견 시 폐기·재발급 후 기록 정리 범위를 결정한다.
 
-완료 기준: tool_001의 staged/부분 스테이징·새 ref·tag 보안 사례 통과, Biome·Knip 종료 코드 0, 기존 전체 테스트와 기본·prefix 빌드 브라우저 검증 통과, 독립 패키지 계약 유지. GitHub 필수 검사는 게시된 CI 체크 이름과 일치시킨다.
+완료 기준: tool_001의 staged/부분 스테이징·새 ref·tag 보안 사례 통과, Biome·Knip 종료 코드 0, 기존 전체 테스트와 기본·prefix 빌드 브라우저 검증 통과. GitHub 필수 검사는 게시된 CI 체크 이름과 일치시킨다.

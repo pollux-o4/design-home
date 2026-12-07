@@ -4,13 +4,13 @@
 
 ## 개발과 배포
 
-`mise run dev`는 학습 화면용 Vite 서버다. 로컬 호출 기록·검토 API가 필요하면 별도 터미널에서 `mise run hub`를 실행한다. Vite는 `/api`를 허브로 전달한다. 검토 CLI의 독립 패키징은 기존 prepack 계약을 유지한다.
+`mise run hub`는 사이트 전체와 카탈로그 검색 API를 제공하는 로컬 서버다(포트 4184). `mise run dev`는 학습 화면용 Vite 서버이며 `/api`를 이 서버로 전달한다. 디자인 문서를 바꾸면 `pnpm build:library`로 정적 데이터와 미리보기를 갱신한다.
 
 `mise run build` 결과인 dist만 정적 호스트에 배포한다. 하위 경로 배포는 Vite의 `--base`로 지정한다. HTML의 module script는 빌드하고, classic script와 순서 의존 자산은 원본으로 보존한다. 공개 자산 목록 밖의 개발 도구·시험 자료·로컬 기록은 포함하지 않는다.
 
 ## 품질과 비밀정보
 
-`mise run check`는 린트·포맷·미사용 코드·빠른 계약 검증이다. `mise run test`는 빌드 후 전체 브라우저·패키징 검증이다. `mise run secrets`는 전체 Git 이력을 검사한다. 실제 명령 정의는 package.json이 소유한다.
+`mise run check`는 린트·포맷·미사용 코드·빠른 계약 검증이다. `mise run test`는 빌드 후 전체 브라우저 검증이다. `mise run secrets`는 전체 Git 이력을 검사한다. 실제 명령 정의는 package.json이 소유한다.
 
 커밋은 실제 인덱스 내용의 비밀정보·Biome 검사, 푸시는 전송할 커밋의 비밀정보·빠른 검증을 실행한다. 부분 스테이징에서 작업 트리의 다른 내용으로 검사를 대체하거나 자동 재스테이징하지 않는다. 로컬 hook 우회를 보완하기 위해 CI에서 같은 기준과 전체 e2e를 실행한다.
 
