@@ -1,7 +1,6 @@
 // --------------------------------------------------------------------------
 // 1. TOP-RIGHT 6-VERSION THEME SWITCHER
 // --------------------------------------------------------------------------
-const vButtons = document.querySelectorAll(".v-btn");
 const themePillName = document.getElementById("themePillName");
 const currentThemeBadge = document.getElementById("currentThemeBadge");
 
@@ -14,25 +13,18 @@ const themeNames = {
   v6: "6. Tactical Lime",
 };
 
-vButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    vButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+document.addEventListener("dh:theme-change", (event) => {
+  const theme = event.detail.theme;
+  if (theme === "v1") {
+    document.documentElement.removeAttribute("data-theme");
+  }
 
-    const theme = btn.getAttribute("data-theme");
-    if (theme === "v1") {
-      document.documentElement.removeAttribute("data-theme");
-    } else {
-      document.documentElement.setAttribute("data-theme", theme);
-    }
+  const tName = themeNames[theme] || "1. Cyber Neon";
+  themePillName.textContent = tName;
+  currentThemeBadge.textContent = tName;
 
-    const tName = themeNames[theme] || "1. Cyber Neon";
-    themePillName.textContent = tName;
-    currentThemeBadge.textContent = tName;
-
-    // Re-trigger countup & chart node update
-    triggerCountUp();
-  });
+  // Re-trigger countup & chart node update
+  triggerCountUp();
 });
 
 // --------------------------------------------------------------------------

@@ -45,11 +45,9 @@ class SkeuoAudio {
 }
 const skeuoAudio = new SkeuoAudio();
 
-// 1. Theme Switcher Logic
-const themeSelect = document.getElementById("themeSelect");
-themeSelect.addEventListener("change", (e) => {
+// 1. Theme Switcher Side Effect
+document.addEventListener("dh:theme-change", () => {
   skeuoAudio.playSwitch();
-  document.body.setAttribute("data-theme", e.target.value);
 });
 
 // 2. Accordion Sidebar Logic

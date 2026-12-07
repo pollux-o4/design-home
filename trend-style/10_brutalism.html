@@ -9,13 +9,13 @@
 <body data-theme="v1">
 
     <!-- FIXED TOP-RIGHT 6-VERSION SWITCHER -->
-    <div class="version-switcher" id="versionSwitcher" role="group" aria-label="Theme versions">
-        <button class="version-btn active" data-v="v1">V1: RAW_RED</button>
-        <button class="version-btn" data-v="v2">V2: CYBER_YELLOW</button>
-        <button class="version-btn" data-v="v3">V3: MATRIX_DARK</button>
-        <button class="version-btn" data-v="v4">V4: SWISS_GRID</button>
-        <button class="version-btn" data-v="v5">V5: PRINT_ZINE</button>
-        <button class="version-btn" data-v="v6">V6: OBSIDIAN_ACID</button>
+    <div class="version-switcher" id="versionSwitcher" data-theme-switcher role="group" aria-label="Theme versions">
+        <button class="version-btn active" data-theme-value="v1">V1: RAW_RED</button>
+        <button class="version-btn" data-theme-value="v2">V2: CYBER_YELLOW</button>
+        <button class="version-btn" data-theme-value="v3">V3: MATRIX_DARK</button>
+        <button class="version-btn" data-theme-value="v4">V4: SWISS_GRID</button>
+        <button class="version-btn" data-theme-value="v5">V5: PRINT_ZINE</button>
+        <button class="version-btn" data-theme-value="v6">V6: OBSIDIAN_ACID</button>
     </div>
 
 
@@ -509,6 +509,7 @@
     <!-- JAVASCRIPT LOGIC -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/10_brutalism/01-controls.js"></script>
 <script src="assets/10_brutalism/02-metrics.js"></script>
 <script src="assets/10_brutalism/03-workspace.js"></script>

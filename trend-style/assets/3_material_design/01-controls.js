@@ -1,17 +1,6 @@
-// Theme Switcher Engine
-const themeBtns = document.querySelectorAll(".theme-btn");
-const body = document.body;
-
-themeBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.getAttribute("data-target");
-    body.setAttribute("data-theme", target);
-    themeBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    // Re-trigger count-up animations on theme switch for delight
-    animateMetrics();
-  });
+// Re-trigger count-up animations on theme switch for delight
+document.addEventListener("dh:theme-change", () => {
+  animateMetrics();
 });
 
 // Material Ripple Click Effect

@@ -168,7 +168,7 @@
                 <!-- 6-Version Switcher (Top-Right Fixed Requirement) -->
                 <div class="switcher-box">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
-                    <select class="switcher-select" id="themeSwitcher">
+                    <select class="switcher-select" id="themeSwitcher" data-theme-switcher>
                         <option value="v1-nordic">1. Nordic Night</option>
                         <option value="v2-dawn">2. Dawn Glow</option>
                         <option value="v3-cyber">3. Cyber Aurora</option>
@@ -493,6 +493,7 @@
 
     <!-- JavaScript logic -->
     <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/8_aurora_ui/01-theme-and-metrics.js"></script>
 <script src="assets/8_aurora_ui/02-data-and-chart.js"></script>
 <script src="assets/8_aurora_ui/03-navigation.js"></script>

@@ -16,14 +16,14 @@
     <!-- ==========================================================================
          FIXED TOP-RIGHT 6-VERSION SWITCHER
          ========================================================================== -->
-    <div class="version-switcher" id="versionSwitcher">
+    <div class="version-switcher" id="versionSwitcher" data-theme-switcher="html">
         <span class="switcher-label" id="currentThemeBadge">1. Cyber Neon</span>
-        <button class="v-btn active" data-theme="v1" title="Cyber Neon Theme">V1</button>
-        <button class="v-btn" data-theme="v2" title="OLED Mint Theme">V2</button>
-        <button class="v-btn" data-theme="v3" title="Solar Gold Theme">V3</button>
-        <button class="v-btn" data-theme="v4" title="Synth Crimson Theme">V4</button>
-        <button class="v-btn" data-theme="v5" title="GitHub Slate Theme">V5</button>
-        <button class="v-btn" data-theme="v6" title="Tactical Lime Theme">V6</button>
+        <button class="v-btn active" data-theme-value="v1" title="Cyber Neon Theme">V1</button>
+        <button class="v-btn" data-theme-value="v2" title="OLED Mint Theme">V2</button>
+        <button class="v-btn" data-theme-value="v3" title="Solar Gold Theme">V3</button>
+        <button class="v-btn" data-theme-value="v4" title="Synth Crimson Theme">V4</button>
+        <button class="v-btn" data-theme-value="v5" title="GitHub Slate Theme">V5</button>
+        <button class="v-btn" data-theme-value="v6" title="Tactical Lime Theme">V6</button>
     </div>
 
     <!-- ==========================================================================
@@ -617,6 +617,7 @@
          ========================================================================== -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/9_dark_mode_ui/01-controls.js"></script>
 <script src="assets/9_dark_mode_ui/02-metrics.js"></script>
 <script src="assets/9_dark_mode_ui/03-workspace.js"></script>

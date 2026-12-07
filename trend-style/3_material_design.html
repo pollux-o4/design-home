@@ -12,14 +12,14 @@
 <body data-theme="v1">
 
     <!-- Top-Right Version Switcher -->
-    <div class="version-switcher">
+    <div class="version-switcher" data-theme-switcher>
         <span class="switcher-title">M3 Style</span>
-        <button class="theme-btn active md-ripple" data-target="v1" title="V1: Material You Light">1</button>
-        <button class="theme-btn md-ripple" data-target="v2" title="V2: Material You Dark">2</button>
-        <button class="theme-btn md-ripple" data-target="v3" title="V3: High-Contrast Blue">3</button>
-        <button class="theme-btn md-ripple" data-target="v4" title="V4: Monochromatic Eco">4</button>
-        <button class="theme-btn md-ripple" data-target="v5" title="V5: Outlined Modern Teal">5</button>
-        <button class="theme-btn md-ripple" data-target="v6" title="V6: Cyber Sunset Dark">6</button>
+        <button class="theme-btn active md-ripple" data-theme-value="v1" title="V1: Material You Light">1</button>
+        <button class="theme-btn md-ripple" data-theme-value="v2" title="V2: Material You Dark">2</button>
+        <button class="theme-btn md-ripple" data-theme-value="v3" title="V3: High-Contrast Blue">3</button>
+        <button class="theme-btn md-ripple" data-theme-value="v4" title="V4: Monochromatic Eco">4</button>
+        <button class="theme-btn md-ripple" data-theme-value="v5" title="V5: Outlined Modern Teal">5</button>
+        <button class="theme-btn md-ripple" data-theme-value="v6" title="V6: Cyber Sunset Dark">6</button>
     </div>
 
     <!-- Sidebar Accordion -->
@@ -414,6 +414,7 @@
     <!-- JavaScript Interactions Engine -->
     <script src="../shared/js/example-interactions.js"></script>
 <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/3_material_design/01-controls.js"></script>
 <script src="assets/3_material_design/02-metrics.js"></script>
 <script src="assets/3_material_design/03-workspace.js"></script>

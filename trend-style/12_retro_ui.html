@@ -65,7 +65,7 @@
       <!-- 6-VERSION SWITCHER -->
       <div class="version-switcher-box">
         <label for="version-select">THEME:</label>
-        <select id="version-select" onchange="switchTheme(this.value)">
+        <select id="version-select" data-theme-switcher>
           <option value="theme-var-1">1. Win95 Classic</option>
           <option value="theme-var-2">2. CRT Matrix Green</option>
           <option value="theme-var-3">3. 8-Bit Synth Arcade</option>
@@ -384,6 +384,7 @@
        JAVASCRIPT LOGIC & INTERACTION
        ========================================== -->
   <!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
 <script src="assets/12_retro_ui/01-controls-and-audio.js"></script>
 <script src="assets/12_retro_ui/02-metrics.js"></script>
 <script src="assets/12_retro_ui/03-workspace.js"></script>

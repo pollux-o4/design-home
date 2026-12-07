@@ -36,11 +36,12 @@ function playBeep(freq = 440, duration = 0.08, type = "square") {
 /* ------------------------------------------
    2. THEME SWITCHER (6 VARIATIONS)
    ------------------------------------------ */
-function switchTheme(themeClass) {
+document.addEventListener("dh:theme-change", (event) => {
+  const themeClass = event.detail.theme;
   document.body.className = themeClass;
   playBeep(520, 0.1, "sine");
   appendTerminalLog(`THEME SWITCHED TO: ${themeClass.toUpperCase()}`);
-}
+});
 
 function toggleCRT(enabled) {
   const overlay = document.getElementById("crt-overlay");

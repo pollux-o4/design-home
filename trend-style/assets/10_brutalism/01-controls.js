@@ -3,16 +3,13 @@
    ========================================================================== */
 
 // 1. VERSION / THEME SWITCHER LOGIC
-const versionBtns = document.querySelectorAll(".version-btn");
-versionBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    versionBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const themeVal = btn.getAttribute("data-v");
-    document.body.setAttribute("data-theme", themeVal);
-    triggerToast(`THEME CHANGED TO: ${btn.innerText}`);
-  });
+document.addEventListener("dh:theme-change", (event) => {
+  const activeBtn = document.querySelector(
+    `.version-btn[data-theme-value="${event.detail.theme}"]`,
+  );
+  if (activeBtn) {
+    triggerToast(`THEME CHANGED TO: ${activeBtn.innerText}`);
+  }
 });
 
 // 2. ACCORDION SIDEBAR TOGGLE

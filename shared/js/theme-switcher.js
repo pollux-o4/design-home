@@ -6,8 +6,11 @@
 (function () {
   function mount(switcher) {
     var root = switcher.dataset.themeSwitcher === "html" ? document.documentElement : document.body;
-    var buttons = Array.prototype.slice.call(switcher.querySelectorAll("[data-theme-value]"));
-    if (!buttons.length) return;
+    var isSelect = switcher.tagName === "SELECT";
+    var buttons = isSelect
+      ? []
+      : Array.prototype.slice.call(switcher.querySelectorAll("[data-theme-value]"));
+    if (!isSelect && !buttons.length) return;
 
     function render() {
       var theme = root.dataset.theme;
@@ -23,6 +26,14 @@
       root.dataset.theme = theme;
       render();
       document.dispatchEvent(new CustomEvent("dh:theme-change", { detail: { theme: theme } }));
+    }
+
+    if (isSelect) {
+      if (!root.dataset.theme && switcher.value) root.dataset.theme = switcher.value;
+      switcher.addEventListener("change", function () {
+        select(switcher.value);
+      });
+      return;
     }
 
     if (!root.dataset.theme) root.dataset.theme = buttons[0].dataset.themeValue;

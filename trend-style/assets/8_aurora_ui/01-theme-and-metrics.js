@@ -2,7 +2,7 @@
 // 1. Theme Switcher Logic (6 Versions)
 // ----------------------------------------------------
 const themeSwitcher = document.getElementById("themeSwitcher");
-themeSwitcher.addEventListener("change", (e) => {
+document.addEventListener("dh:theme-change", (event) => {
   document.body.classList.remove(
     "v1-nordic",
     "v2-dawn",
@@ -11,9 +11,9 @@ themeSwitcher.addEventListener("change", (e) => {
     "v5-mono",
     "v6-pastel",
   );
-  document.body.classList.add(e.target.value);
+  document.body.classList.add(event.detail.theme);
   triggerCountUp();
-  showToast(`Theme switched to: ${e.target.options[e.target.selectedIndex].text}`);
+  showToast(`Theme switched to: ${themeSwitcher.options[themeSwitcher.selectedIndex].text}`);
 });
 
 // ----------------------------------------------------
