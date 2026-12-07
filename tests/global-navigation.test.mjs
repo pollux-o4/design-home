@@ -85,6 +85,11 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         await page.keyboard.press("Tab");
         assert.equal(
           await page.evaluate(() => document.activeElement.textContent.trim()),
+          "Higgsfield Insights",
+        );
+        await page.keyboard.press("Tab");
+        assert.equal(
+          await page.evaluate(() => document.activeElement.textContent.trim()),
           "Design System Library",
         );
         await page.locator(".hero-actions .btn-primary").focus();

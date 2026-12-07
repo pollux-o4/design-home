@@ -4,7 +4,7 @@
 
 Design Home은 디자인 학습 제품이다. Design System Library는 트렌드·컴포넌트 설명을 실제 화면과 함께 탐색하는 학습 카탈로그이며 `catalog/`가 소유한다. 설명 문서의 원본은 `design-home-library/documents/`다.
 
-학습 화면의 구조는 [Design Home 컴포넌트 지도](docs/design-home-components.md)에서 확인한다.
+학습 화면의 구조는 [Design Home 컴포넌트 지도](docs/design-home-components.md), Higgsfield 워크플로·영상 제작 자료는 `higgsfield-insights/`에서 확인한다.
 
 ## 로컬 서버 실행
 
@@ -16,7 +16,7 @@ Design System Library 주소는 `http://127.0.0.1:4184/design-library/`다. 종�
 
 ## 탐색
 
-- 학습 제품: Patterns · Glossary · Trends · Libraries. `docs`에서 컴포넌트 관심사를 검색한다.
+- 학습 제품: Patterns · Glossary · Trends · Libraries · Higgsfield Insights. `docs`에서 컴포넌트 관심사를 검색한다.
 - 계약·선택: `specs`의 MOD-001 · UX-001, `decisions`의 ARCH-001.
 
 개발·검증 명령은 각 package.json과 mise.toml이 원본이다. 모듈 경계를 바꾸면 MOD-001, 화면·효과를 바꾸면 UX-001 기준을 적용한다.

@@ -126,6 +126,39 @@
   margin-left: 20px;
   border-radius: 99px;
 }
+.learning-art--higgsfield-insights {
+  position: relative;
+  color: #f5f1ff;
+  background: linear-gradient(145deg, #261e45, #51408a 58%, #a05fb4);
+}
+.learning-art--higgsfield-insights span {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  font: 600 10px / 1 var(--font-mono);
+  opacity: 0.76;
+}
+.learning-art--higgsfield-insights i {
+  position: absolute;
+  width: 32px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 12%);
+}
+.learning-art--higgsfield-insights i:first-of-type {
+  transform: translateX(-13px) rotate(-12deg);
+}
+.learning-art--higgsfield-insights i:last-of-type {
+  transform: translateX(13px) rotate(12deg);
+}
+.learning-art--higgsfield-insights b {
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  font: 700 8px / 1 var(--font-mono);
+  letter-spacing: 0.1em;
+}
 .learning-art--glossary {
   display: flex;
   justify-content: center;

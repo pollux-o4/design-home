@@ -40,7 +40,7 @@ for (const mode of [0, 1])
     await page.route("https://**/*", (route) => route.abort());
     try {
       await page.goto(`${base}/index.html`);
-      assert.equal(await page.locator(".hub-grid .hub-card").count(), 4);
+      assert.equal(await page.locator(".hub-grid .hub-card").count(), 5);
       await page.goto(`${base}/design-library/#/trends/glassmorphism`);
       await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       await page.locator("#copy-link").click();
@@ -123,7 +123,7 @@ for (const mode of [0, 1])
     }
   });
 
-test("home routes to four learning areas and keeps project review separate", async () => {
+test("home routes to five learning areas and keeps project review separate", async () => {
   const page = await browser.newPage();
   try {
     await page.goto(`${bases[0]}/index.html`);
@@ -140,6 +140,7 @@ test("home routes to four learning areas and keeps project review separate", asy
         "./ui-components/index.html",
         "./glossary/index.html",
         "./libraries/index.html",
+        "./higgsfield-insights/index.html",
       ],
     );
     assert.equal(await page.locator('.library-invitation a[href="./design-library/"]').count(), 1);

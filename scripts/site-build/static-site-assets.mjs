@@ -4,6 +4,7 @@ import { join, relative, resolve, sep } from "node:path";
 const publicExtensions = new Set([".css", ".js", ".json", ".md", ".png", ".svg"]);
 const publicTrees = [
   "assets",
+  "higgsfield-insights",
   "design-home-library",
   "catalog/web",
   "catalog/src",

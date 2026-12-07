@@ -31,6 +31,12 @@
       label: "용어집",
       icon: "library",
     },
+    {
+      path: "higgsfield-insights/",
+      key: "nav_higgsfield_insights",
+      label: "Higgsfield Insights",
+      icon: "layers",
+    },
   ];
   const activeStudy = studies.find((item) =>
     currentPath.startsWith(new URL(item.path, root).pathname),
