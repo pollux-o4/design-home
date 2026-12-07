@@ -69,6 +69,16 @@ test("core dark-mode entry screens have no color contrast violations", async () 
         await page.locator("#category-ui").click();
         await page.locator(".term-row").first().hover();
       }
+      // Measure contrast at rest: entry fades (content-arrive) dim text while they run.
+      await page.waitForLoadState("networkidle");
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime))
+            .map((a) => a.finished.catch(() => {})),
+        ),
+      );
       await page.addScriptTag({ content: axe });
       const violations = await page.evaluate(
         async () =>
