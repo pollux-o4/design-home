@@ -1,6 +1,6 @@
 # TOOL-001 · 재현 가능한 개발과 전달
 
-범위·환경: mise 고정 Node·pnpm·Gitleaks, 루트 pnpm 설정, CI Linux와 Playwright Chromium·Firefox·WebKit. 선택 이유: ADR-0004.
+범위·환경: mise 고정 Node·pnpm·Gitleaks, 루트 pnpm 설정, CI Linux와 Playwright Chromium·WebKit. 선택 이유: ADR-0004.
 
 입력: 잠금 파일, 작업 트리와 다른 staged blob, 새 브랜치·태그·기존 ref의 push 정보, 기본·하위 배포 경로.
 

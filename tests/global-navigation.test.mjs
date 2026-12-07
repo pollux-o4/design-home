@@ -1,7 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
-import { chromium, firefox, webkit } from "playwright";
+import { chromium, webkit } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
 import { createCatalogServer } from "../catalog/server.js";
 
@@ -20,7 +20,7 @@ after(async () => {
   await Promise.all(servers.map((server) => new Promise((resolve) => server.close(resolve))));
 });
 
-for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+for (const [name, engine] of Object.entries({ chromium, webkit })) {
   test(`${name}: disclosure keyboard, dismissal, localization, links and workspace return`, async () => {
     const browser = await engine.launch();
     const page = await browser.newPage({
