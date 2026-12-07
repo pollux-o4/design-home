@@ -54,7 +54,7 @@ for (const mode of [0, 1])
       await page.locator("#query").fill("우주선엔진");
       await page.getByRole("button", { name: "전체 디자인 보기", exact: true }).waitFor();
       await page.getByRole("button", { name: "전체 디자인 보기", exact: true }).click();
-      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 15);
+      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 13);
       assert.equal(await page.locator("#query").inputValue(), "");
       await page.locator("#query").fill("미니멀");
       await page.waitForFunction(
@@ -63,7 +63,7 @@ for (const mode of [0, 1])
           location.hash.includes("q="),
       );
       await page.locator("#clear-search").click();
-      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 15);
+      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 13);
       const card = page.locator(".design-card").nth(7),
         id = await card.getAttribute("data-id");
       await card.scrollIntoViewIfNeeded();
@@ -194,10 +194,10 @@ test("trend collection continues the home shell across mobile and desktop", asyn
       await image.evaluate((node) => node.decode());
     }
     await page.locator("#dh-lang-en").click();
-    assert.match(await page.locator(".hero-title").innerText(), /Twenty-one possibilities/);
+    assert.match(await page.locator(".hero-title").innerText(), /Thirty-five possibilities/);
     assert.match(await page.locator(".card-desc").first().innerText(), /real-world objects/);
     await page.locator("#dh-lang-ko").click();
-    assert.match(await page.locator(".hero-title").innerText(), /스물한 가지/);
+    assert.match(await page.locator(".hero-title").innerText(), /서른다섯 가지/);
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(
       await page
@@ -208,7 +208,7 @@ test("trend collection continues the home shell across mobile and desktop", asyn
     );
     await page.locator(".card").first().focus();
     await page.keyboard.press("Enter");
-    await page.waitForURL("**/1_skeuomorphism.html");
+    await page.waitForURL("**/skeuomorphism.html");
     assert.deepEqual(failures, []);
   } finally {
     await page.close();

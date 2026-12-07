@@ -38,7 +38,7 @@ test("built learning pages load, preserve interactions, and resolve under a depl
     "libraries/index.html",
     "design-library/index.html#/trends",
     "trend-style/index.html",
-    "trend-style/8_aurora_ui.html",
+    "trend-style/aurora-ui.html",
   ];
 
   for (const target of [
@@ -89,7 +89,7 @@ test("built learning pages load, preserve interactions, and resolve under a depl
           await page.locator(".design-card").first().waitFor();
           assert.ok((await page.locator(".design-card").count()) > 0);
         }
-        if (route === "trend-style/8_aurora_ui.html") {
+        if (route === "trend-style/aurora-ui.html") {
           assert.equal(await page.locator(".drag-handle-hint").count(), 1);
         }
       }

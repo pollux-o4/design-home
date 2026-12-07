@@ -15,7 +15,7 @@ test("production inputs include all learning and legacy pages for Vite multi-pag
   for (const requiredFile of [
     "index.html",
     "trend-style/index.html",
-    "trend-style/15_micro_interaction.html",
+    "trend-style/wabi-sabi.html",
     "ui-components/index.html",
     "glossary/index.html",
     "libraries/index.html",

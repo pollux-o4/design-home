@@ -1,18 +1,18 @@
 const pad = (number) => String(number).padStart(2, "0");
 
-function card({ page, preview, moods, title, description, number }) {
+function card({ id, moods, title, description, number }) {
   const link = document.createElement("a");
-  link.href = `${page}.html`;
+  link.href = `${id}.html`;
   link.className = "card";
   link.dataset.moods = moods.join(" ");
   link.innerHTML = `
     <div class="card-art">
-      <img src="../design-library/previews/${preview}.png" alt="" width="640" height="450" loading="lazy" />
+      <img src="../design-library/previews/${id}.png" alt="" width="640" height="450" loading="lazy" />
     </div>
     <div>
       <div class="card-num">Trend ${pad(number)}</div>
       <h2 class="card-title"></h2>
-      <p class="card-desc" data-i18n="trend_card_${number}"></p>
+      <p class="card-desc" data-i18n="trend_card_${id}"></p>
     </div>
     <div class="card-footer">
       <span data-i18n="trend_card_explore">스타일 탐색</span>
@@ -28,7 +28,7 @@ export function renderCollection(grid, styles) {
 }
 
 export function labelSpotlight(carousel, styles) {
-  const numbers = new Map(styles.map(({ page, number }) => [`${page}.html`, number]));
+  const numbers = new Map(styles.map(({ id, number }) => [`${id}.html`, number]));
   for (const slide of carousel.querySelectorAll("[data-slide]")) {
     const eyebrow = slide.querySelector("[data-spotlight-label]");
     const number = numbers.get(slide.getAttribute("href"));

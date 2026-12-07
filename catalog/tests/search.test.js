@@ -23,7 +23,7 @@ test("intent search ranks explicit design facets and explains evidence without i
   assert.ok(
     searchDesigns("강렬한 타이포그래피").results.some((item) => item.id === "kinetic-typography"),
   );
-  assert.equal(searchDesigns("").results.filter((item) => item.kind === "trend").length, 15);
+  assert.equal(searchDesigns("").results.filter((item) => item.kind === "trend").length, 13);
   assert.ok(searchDesigns("").results.some((item) => item.id === "component-modal"));
 });
 

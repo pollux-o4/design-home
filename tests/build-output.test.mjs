@@ -10,7 +10,7 @@ const outputRoot = join(root, "dist");
 test("built site contains every learning page and the static catalog modules", async () => {
   for (const fileName of [
     "index.html",
-    "trend-style/15_micro_interaction.html",
+    "trend-style/wabi-sabi.html",
     "ui-components/index.html",
     "glossary/index.html",
     "libraries/index.html",
