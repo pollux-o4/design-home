@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { library } from "../home-library.js";
+
+// The library is the source of truth for how many trend cards the list shows.
+const trendCount = library
+  .search("", undefined, undefined)
+  .results.filter((item) => item.kind === "trend").length;
 import { createCatalogServer } from "../server.js";
 
 test("mobile follows category → list → detail, restores the list and supports a direct detail shortcut", async () => {
@@ -19,7 +25,7 @@ test("mobile follows category → list → detail, restores the list and support
     await page.getByRole("link", { name: /디자인 트렌드/ }).click();
     await page.getByRole("heading", { name: "디자인 트렌드", exact: true }).waitFor();
     await page.locator(".design-card").first().waitFor();
-    assert.equal(await page.locator(".design-card").count(), 15);
+    assert.equal(await page.locator(".design-card").count(), trendCount);
     assert.equal(await page.locator("#detail").isVisible(), false);
     await page.getByRole("link", { name: "둘러보기", exact: true }).click();
     await page.locator('.feature-row[href="#/components"]').click();

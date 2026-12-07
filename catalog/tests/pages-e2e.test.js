@@ -4,6 +4,12 @@ import { createStaticServer } from "../../tests/support/static-server.mjs";
 import { mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
+import { library } from "../home-library.js";
+
+// The library is the source of truth for how many trend cards the list shows.
+const trendCount = library
+  .search("", undefined, undefined)
+  .results.filter((item) => item.kind === "trend").length;
 
 test("Pages landing → library → filtered detail → interactive preview and restored deep link", async () => {
   const root = resolve(".");
@@ -29,7 +35,7 @@ test("Pages landing → library → filtered detail → interactive preview and 
     await page.locator(".library-invitation a").click();
     await page.getByRole("link", { name: /디자인 트렌드/ }).click();
     await page.locator(".design-card").first().waitFor();
-    assert.equal(await page.locator(".design-card").count(), 15);
+    assert.equal(await page.locator(".design-card").count(), trendCount);
     assert.match(await page.locator(".brand").textContent(), /Design System Library/);
     await mkdir(resolve(root, ".legacy-review"), { recursive: true });
     await page.screenshot({
