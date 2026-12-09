@@ -44,15 +44,17 @@ Patterns의 종류별 분류는 `pattern-topics/*`, UX 관점의 원칙 분류�
 
 여러 샘플이 같은 동작을 쓰면 엔진 하나와 데이터 표로 표현한다. 새 항목은 표에 행을 더하고, 엔진 코드는 바꾸지 않는다.
 
-| 엔진        | 위치                                                     | 소유하는 규칙                                                                   |
-| ----------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 정의 팩토리 | `sample-definition.js`                                   | 샘플 마크업 감싸기, 상태 알림 영역(`status: true`), 용어집·라이브러리 메타 전달 |
-| 수명주기    | `samples/lifecycle.js`                                   | `on`·`later`·`every`·`own` 해제, `announce`                                     |
-| 모드 전환   | `samples/sample-kit.js` `modeSwitch`                     | `[data-mode-switch]` 버튼의 `aria-pressed`·방향키, `data-mode-panel` 표시       |
-| 전환 프리셋 | `samples/motion-presets.js`                              | `flip`(측정→변경→역재생), 화면 전환 표(앞으로 열고 같은 표를 거꾸로 재생)       |
-| 스크롤 관찰 | `samples/scroll-effects.js` `observeScroll`              | 등장은 IntersectionObserver 하나, 진행은 프레임당 한 번                         |
-| 포인터      | `samples/pointer-track.js`, `samples/pointer-effects.js` | 끌기·가장자리 스와이프, 좌표 효과는 프레임당 한 번 쓰기와 캐시한 영역           |
-| 장치 프레임 | `css/controls/mock-card.css` `.mock-phone`               | 휴대폰·브라우저·워치 화면을 겹쳐 그리는 공용 틀                                 |
+| 엔진        | 위치                                                     | 소유하는 규칙                                                                    |
+| ----------- | -------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 정의 팩토리 | `sample-definition.js`                                   | 샘플 마크업 감싸기, 상태 알림 영역(`status: true`), 용어집·라이브러리 메타 전달  |
+| 수명주기    | `samples/lifecycle.js`                                   | `on`·`later`·`every`·`own` 해제, `announce`                                      |
+| 모드 전환   | `samples/sample-kit.js` `modeSwitch`                     | `[data-mode-switch]` 버튼의 `aria-pressed`·방향키, `data-mode-panel` 표시        |
+| 전환 프리셋 | `samples/motion-presets.js`                              | `flip`(측정→변경→역재생), 화면 전환 표(앞으로 열고 같은 표를 거꾸로 재생)        |
+| 스크롤 관찰 | `samples/scroll-effects.js` `observeScroll`              | 등장은 IntersectionObserver 하나, 진행은 프레임당 한 번                          |
+| 포인터      | `samples/pointer-track.js`, `samples/pointer-effects.js` | 끌기·가장자리 스와이프, 좌표 효과는 프레임당 한 번 쓰기와 캐시한 영역            |
+| 장치 프레임 | `css/controls/mock-card.css` `.mock-phone`               | 휴대폰·브라우저·워치 화면을 겹쳐 그리는 공용 틀                                  |
+| 흐름        | `samples/flow.js` `createFlow`                           | 상태 표 하나로 단계 지도·화면 레이어·`data-event` 이동, 맨 위 레이어만 조작 가능 |
+| 숫자 칸     | `samples/cell-input.js` `cellInput`                      | 인증번호·PIN 칸 이동·지우기·붙여넣기 분배                                        |
 
 아이콘 변신처럼 상태가 둘뿐인 표현은 `aria-pressed`를 유일한 상태로 두고 CSS가 두 모양과 전환을 그린다.
 
