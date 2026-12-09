@@ -45,8 +45,7 @@
   margin: 18px 0 26px;
   font-size: 18px;
 }
-.home-page:not(.trends-page)
-  :is(.hero-subtitle, .preview-hint, .eyebrow, .library-invitation p:last-child, footer p) {
+.home-page:not(.trends-page) :is(.hero-subtitle, .preview-hint, .eyebrow, footer p) {
   color: color-mix(in srgb, var(--ui-secondary) 80%, var(--ui-text));
 }
 .home-page:not(.trends-page) .hero-actions {

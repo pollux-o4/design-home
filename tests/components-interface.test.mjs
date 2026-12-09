@@ -72,7 +72,7 @@ test("component browsing, full sample bounds, search recovery and official refer
     assert.equal(await reference.getAttribute("target"), "_blank");
     assert.match(
       await reference.getAttribute("href"),
-      /^https:\/\/(developer\.mozilla\.org|developer\.apple\.com|www\.w3\.org)\//,
+      /^https:\/\/(developer\.mozilla\.org|developer\.apple\.com|www\.w3\.org|www\.deceptive\.design)\//,
     );
     assert.equal(await page.locator("#code-modal-overlay").count(), 0);
     assert.ok(

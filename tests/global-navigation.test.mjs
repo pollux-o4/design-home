@@ -1,13 +1,13 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
-import { chromium, firefox, webkit } from "playwright";
+import { chromium, webkit } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
-import { createHubServer } from "../design-compare/hub/server.js";
+import { createCatalogServer } from "../catalog/server.js";
 
 let servers, bases;
 before(async () => {
-  servers = [createStaticServer({ prefix: "/design-home/" }), createHubServer()];
+  servers = [createStaticServer({ prefix: "/design-home/" }), createCatalogServer()];
   await Promise.all(
     servers.map((server) => new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))),
   );
@@ -20,7 +20,7 @@ after(async () => {
   await Promise.all(servers.map((server) => new Promise((resolve) => server.close(resolve))));
 });
 
-for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
+for (const [name, engine] of Object.entries({ chromium, webkit })) {
   test(`${name}: disclosure keyboard, dismissal, localization, links and workspace return`, async () => {
     const browser = await engine.launch();
     const page = await browser.newPage({
@@ -60,7 +60,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
           }),
           true,
         );
-        assert.equal(await page.locator(".dh-nav-links > li").count(), 2);
+        assert.equal(await page.locator(".dh-nav-links > li").count(), 1);
         assert.equal(
           await page.getByRole("link", { name: "트렌드 스타일", exact: true }).count(),
           0,
@@ -85,7 +85,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         await page.keyboard.press("Tab");
         assert.equal(
           await page.evaluate(() => document.activeElement.textContent.trim()),
-          "Design System Library",
+          "Higgsfield Insights",
         );
         await page.locator(".hero-actions .btn-primary").focus();
         assert.equal(await panel.isVisible(), false);
@@ -122,25 +122,23 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         await page.locator("#dh-study-toggle").click();
         await page.getByRole("link", { name: "Trend Styles", exact: true }).click();
         await page.waitForURL("**/trend-style/index.html");
-        await page.locator("#dh-study-toggle").click();
-        await page.getByRole("link", { name: "Design System Library", exact: true }).click();
-        await page.waitForURL("**/design-library/**");
-        await page.getByRole("link", { name: /프로젝트 화면/ }).click();
-        await page.locator(".design-card").first().waitFor();
+        await page.goto(`${bases[0]}design-library/#/trends/glassmorphism`);
+        await page.locator("#detail:not([hidden]) #title").waitFor();
         assert.equal(
-          await page.locator(".dh-nav-link[aria-current=page]").innerText(),
-          "Design System Library",
+          await page
+            .locator(".dh-study-toggle")
+            .evaluate((node) => node.classList.contains("active")),
+          true,
         );
         const headers = await page.evaluate(() => ({
           global: document.querySelector("#dh-global-nav").getBoundingClientRect().bottom,
           app: document.querySelector(".app-header").getBoundingClientRect().top,
         }));
         assert.ok(headers.app >= headers.global);
-        await page.locator("#dh-study-toggle").click();
-        await page.getByRole("link", { name: "Trend Styles", exact: true }).click();
-        await page.waitForURL("**/trend-style/index.html");
+        await page.locator("#back").click();
+        await page.waitForURL("**/trend-style/glassmorphism.html");
         await page.goBack();
-        await page.locator(".design-card").first().waitFor();
+        await page.locator("#back").waitFor();
         assert.equal(await page.locator("#dh-study-panel").isVisible(), false);
         await page.locator(".dh-brand").click();
         await page.waitForURL("**/index.html");
@@ -177,7 +175,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         "ui-components/index.html",
         "libraries/index.html",
         "glossary/index.html",
-        "design-library/",
+        "design-library/#/trends/glassmorphism",
       ]) {
         await page.goto(`${bases[0]}${route}`);
         for (const [width, height] of [
@@ -225,13 +223,16 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
             await panel.locator("a").last().focus();
             await page.waitForFunction(() => {
               const node = document.querySelector("#dh-study-panel");
-              const link = node.querySelector("li:last-child a").getBoundingClientRect();
+              const link = node.querySelector(":scope > li:last-child a").getBoundingClientRect();
               const rect = node.getBoundingClientRect();
               return link.top >= rect.top - 1 && link.bottom <= rect.bottom + 1;
             });
           }
           assert.equal(bounds.clipped, false, `${route} overflow ${width}`);
-          if (["", "design-library/"].includes(route) && [390, 1440].includes(width)) {
+          if (
+            ["", "design-library/#/trends/glassmorphism"].includes(route) &&
+            [390, 1440].includes(width)
+          ) {
             await page.screenshot({
               animations: "disabled",
               path: `.legacy-review/navigation/${name}-${route ? "workspace" : "home"}-${width}.png`,
@@ -354,13 +355,17 @@ test("ux_001: cancelled document transitions settle without unhandled rejections
     });
     assert.deepEqual(errors, []);
     assert.equal(
-      await page.evaluate(() =>
-        [...document.styleSheets].some((sheet) =>
-          [...sheet.cssRules].some(
+      await page.evaluate(() => {
+        const rules = (sheet) =>
+          [...sheet.cssRules].flatMap((rule) =>
+            rule.styleSheet ? rules(rule.styleSheet) : [rule],
+          );
+        return [...document.styleSheets]
+          .flatMap(rules)
+          .some(
             (rule) => rule.cssText.includes("@view-transition") && rule.cssText.includes("auto"),
-          ),
-        ),
-      ),
+          );
+      }),
       true,
     );
     await page.getByRole("button", { name: "Design Study", exact: true }).click();

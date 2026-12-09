@@ -1,0 +1,417 @@
+.gesture-panel {
+  --g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  justify-items: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.gesture-panel > * {
+  width: 100%;
+}
+.gesture-panel > .ui-btn,
+.gesture-panel > .gesture-hold,
+.gesture-panel > .gesture-photo {
+  width: auto;
+}
+.gesture-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gesture-row {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--ui-bg);
+  user-select: none;
+  touch-action: none;
+}
+.gesture-row:focus-visible {
+  outline: 2px solid var(--ui-action);
+}
+/* Tap */
+.gesture-tap {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s var(--g-ease);
+}
+.gesture-tap:active {
+  transform: scale(0.96);
+}
+.gesture-ripple {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  pointer-events: none;
+  animation: g-ripple 0.6s var(--g-ease) forwards;
+}
+@keyframes g-ripple {
+  to {
+    transform: scale(18);
+    opacity: 0;
+  }
+}
+/* Long press */
+.gesture-hold {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.6s var(--g-ease);
+  touch-action: none;
+  user-select: none;
+}
+.gesture-hold svg {
+  position: absolute;
+  inset: 8px;
+  transform: rotate(-90deg);
+}
+.gesture-hold circle {
+  fill: none;
+  stroke: var(--ui-action);
+  stroke-width: 3;
+  stroke-dasharray: 107;
+  stroke-dashoffset: 107;
+}
+.gesture-hold.is-holding {
+  transform: scale(0.92);
+}
+.gesture-hold.is-holding circle {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s linear;
+}
+.gesture-menu {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.gesture-menu[hidden] {
+  display: none;
+}
+.gesture-menu.is-open {
+  animation: g-rise 0.35s var(--g-ease);
+}
+@keyframes g-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+}
+/* Double tap */
+.gesture-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #5b8def, #a77bf3);
+  cursor: pointer;
+  user-select: none;
+}
+.gesture-heart {
+  width: 56px;
+  height: 56px;
+  background: #fff;
+  clip-path: path(
+    "M28 50 C10 36 2 26 2 16 C2 8 8 2 16 2 C21 2 25 5 28 9 C31 5 35 2 40 2 C48 2 54 8 54 16 C54 26 46 36 28 50Z"
+  );
+  opacity: 0;
+  transform: scale(0);
+}
+.gesture-heart.is-burst {
+  animation: g-heart 0.8s var(--g-ease);
+}
+@keyframes g-heart {
+  30% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1) translateY(-12px);
+  }
+}
+/* Swipe */
+.gesture-viewport {
+  overflow: hidden;
+  border-radius: 16px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.gesture-track {
+  display: flex;
+  transform: translateX(calc(var(--offset, 0%) + var(--drag, 0px)));
+  transition: transform 0.4s var(--g-ease);
+}
+.is-dragging .gesture-track {
+  transition: none;
+}
+.gesture-card {
+  display: grid;
+  gap: 6px;
+  flex: 0 0 100%;
+  min-height: 110px;
+  padding: 18px;
+  border-radius: 16px;
+  color: #fff;
+  background: #1d1d1f;
+  user-select: none;
+}
+.gesture-card[data-tone="1"] {
+  background: #2f6fde;
+}
+.gesture-card[data-tone="2"] {
+  background: #1f9d63;
+}
+.gesture-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.gesture-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ui-line);
+  transition:
+    width 0.3s var(--g-ease),
+    background 0.3s;
+}
+.gesture-dots .is-active {
+  width: 18px;
+  background: var(--ui-action);
+}
+/* Swipe to delete */
+.gesture-swipe-row {
+  position: relative;
+  display: grid;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ui-danger);
+  transition:
+    opacity 0.3s,
+    grid-template-rows 0.3s var(--g-ease),
+    margin 0.3s;
+  grid-template-rows: 1fr;
+}
+.gesture-swipe-row.is-removing {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -8px;
+}
+.gesture-swipe-row > * {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+.gesture-delete {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 88px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gesture-swipe-row .gesture-row {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  transform: translateX(var(--x, 0px));
+  transition: transform 0.3s var(--g-ease);
+}
+.gesture-swipe-row .gesture-row.is-dragging,
+.gesture-list .gesture-row.is-dragging {
+  transition: none;
+}
+/* Edge swipe */
+.gesture-screen {
+  position: relative;
+  display: grid;
+  min-height: 170px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+}
+.gesture-page {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px;
+  background: var(--ui-surface);
+}
+.gesture-page.is-back {
+  filter: brightness(0.92);
+  transform: translateX(-24%);
+  transition:
+    transform 0.4s var(--g-ease),
+    filter 0.4s;
+}
+.gesture-page.is-front {
+  position: relative;
+  box-shadow: -8px 0 24px rgb(0 0 0 / 0.12);
+  transform: translateX(var(--x, 0px));
+  transition: transform 0.4s var(--g-ease);
+  touch-action: pan-y;
+}
+.gesture-page.is-front.is-dragging {
+  transition: none;
+}
+.is-popped .is-front {
+  transform: translateX(105%);
+}
+.is-popped .is-back {
+  filter: none;
+  transform: none;
+}
+.gesture-edge-hint {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: linear-gradient(var(--ui-action), transparent);
+  opacity: 0.5;
+  animation: g-edge 1.8s ease-in-out infinite;
+}
+@keyframes g-edge {
+  50% {
+    opacity: 0.1;
+  }
+}
+/* Drag */
+[data-drag] .gesture-row {
+  cursor: grab;
+  transform: translateY(var(--y, 0px));
+  transition:
+    transform 0.25s var(--g-ease),
+    box-shadow 0.2s;
+}
+[data-drag] .gesture-row.is-dragging {
+  position: relative;
+  z-index: 1;
+  cursor: grabbing;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.16);
+  scale: 1.03;
+}
+/* Pull to refresh */
+.gesture-pull {
+  position: relative;
+  min-height: 150px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.gesture-pull ul {
+  transform: translateY(var(--pull, 0px));
+  transition: transform 0.35s var(--g-ease);
+}
+.gesture-pull.is-dragging ul {
+  transition: none;
+}
+.gesture-spinner {
+  position: absolute;
+  top: calc(var(--pull, 0px) / 2 - 14px);
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border: 3px solid var(--ui-line);
+  border-top-color: var(--ui-action);
+  border-radius: 50%;
+  opacity: calc(var(--pull, 0px) / 56px);
+  transform: rotate(calc(var(--pull, 0px) * 4deg / 1px));
+}
+.gesture-pull.is-loading .gesture-spinner {
+  animation: g-spin 0.7s linear infinite;
+}
+.gesture-row.is-new {
+  animation: g-rise 0.4s var(--g-ease);
+  background: var(--ui-info-soft);
+}
+@keyframes g-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Pinch */
+.gesture-zoom {
+  height: 160px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ui-bg);
+  touch-action: none;
+}
+.gesture-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(var(--ui-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--ui-line) 1px, transparent 1px) 0 0 / 24px 24px;
+  transform: scale(var(--scale, 1));
+  transition: transform 0.2s var(--g-ease);
+}
+.gesture-map span {
+  position: absolute;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-action);
+}
+.gesture-map span:nth-child(1) {
+  top: 30%;
+  left: 20%;
+  width: 40%;
+}
+.gesture-map span:nth-child(2) {
+  top: 48%;
+  left: 30%;
+  width: 50%;
+  background: var(--ui-line);
+}
+.gesture-map span:nth-child(3) {
+  top: 66%;
+  left: 25%;
+  width: 30%;
+  background: var(--ui-line);
+}
+.gesture-map b {
+  position: absolute;
+  right: 12%;
+  bottom: 12%;
+  color: var(--ui-action);
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gesture-panel *,
+  .gesture-panel {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

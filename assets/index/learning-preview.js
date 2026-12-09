@@ -1,7 +1,7 @@
 import { previewMotion } from "./preview-motion.js";
 import { previewSlides } from "./preview-slides.js";
 
-const entries = [...document.querySelectorAll(".learning-entry")];
+const entries = [...document.querySelectorAll(".learning-entry[data-preview]")];
 let activePreview;
 const states = entries.map((entry) => {
   const slides = previewSlides(entry);

@@ -1,6 +1,6 @@
 (function () {
   const { define, register, icon } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   register(
     "state-morphing",
     "상태에 따라 변하는 UI",

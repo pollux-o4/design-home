@@ -33,7 +33,7 @@ test("every opened topic presents Basic then Advanced without switching or hidin
     await page.locator("#summary-content-motion-expressive").click();
     assert.equal(
       await page.locator("#panel-content-motion-expressive .component-card:visible").count(),
-      6,
+      8,
     );
   } finally {
     await browser.close();

@@ -128,3 +128,28 @@ export function accessibleContrast(root, scope) {
   scope.on(background, "input", update);
   update();
 }
+
+const schemeLabels = { light: "라이트", dark: "다크" };
+export function accessibleColorScheme(root, scope) {
+  const preview = root.querySelector("[data-scheme-preview]");
+  const radios = [...root.querySelectorAll("[data-scheme]")];
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let choice = "system";
+  function render(shouldAnnounce) {
+    const resolved = choice === "system" ? (system.matches ? "dark" : "light") : choice;
+    preview.dataset.resolved = resolved;
+    for (const radio of radios)
+      radio.setAttribute("aria-checked", String(radio.dataset.scheme === choice));
+    const text = `${schemeLabels[resolved]}${choice === "system" ? " (시스템)" : ""}`;
+    root.querySelector("[data-scheme-output]").value = text;
+    if (shouldAnnounce) announce(root, `색 체계: ${text}`);
+  }
+  scope.on(root, "click", (event) => {
+    const radio = event.target.closest("[data-scheme]");
+    if (!radio) return;
+    choice = radio.dataset.scheme;
+    render(true);
+  });
+  scope.on(system, "change", () => render(choice === "system"));
+  render(false);
+}

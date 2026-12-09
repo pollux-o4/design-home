@@ -1,4 +1,4 @@
-import { notify } from "./feedback.js";
+import { notify } from "./notify.js";
 export function dialog(root, scope) {
   const dialog = root.querySelector("dialog");
   const trigger = root.querySelector("[data-open-dialog]");
@@ -25,18 +25,9 @@ export function dialog(root, scope) {
     event.preventDefault();
     if (!form.reportValidity()) return;
     dialog.close(action);
-    const name = dialog.querySelector("input")?.value;
-    scope.own(
-      notify(
-        name
-          ? `${name} 프로젝트가 생성되었습니다.`
-          : action === "delete"
-            ? "항목이 삭제되었습니다."
-            : action === "save"
-              ? "설정이 저장되었습니다."
-              : "확인했습니다.",
-      ),
-    );
+    const result = event.submitter?.dataset.result;
+    const input = dialog.querySelector("input")?.value ?? "";
+    if (result) scope.own(notify(result.replace("{input}", input)));
   });
   scope.own(() => {
     if (dialog.open) dialog.close();

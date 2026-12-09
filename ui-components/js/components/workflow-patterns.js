@@ -1,6 +1,6 @@
 (function () {
   const { define, register } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const button = (action, label) =>
     `<button class="ui-btn" data-action="${action}">${label}</button>`;
   const shell = (content) => `<div class="workflow-panel">${content}</div>${status}`;

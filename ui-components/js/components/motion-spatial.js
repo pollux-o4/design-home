@@ -2,7 +2,7 @@
   const { define: d, register } = window.CanvasSamples;
   const controls = (previous = "이전", next = "다음") =>
     `<div class="sample-row spatial-controls"><button class="ui-btn" data-previous>${previous}</button><button class="ui-btn ui-btn-primary" data-next>${next}</button></div>`;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const reference = "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API";
   register("motion-spatial", "공간과 움직임", "스크롤과 방향, 깊이로 이어지는 경험.", [
     {

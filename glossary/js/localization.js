@@ -1,14 +1,18 @@
 import { createTextLocalizer } from "../../shared/js/text-localizer.js";
 import descriptions from "./entry-messages-en.js";
 import interfaceMessages from "./messages-en.js";
+import screenMessages from "./messages-en-screens.js";
 
 export function localizeGlossary(entries, root) {
-  const messages = { ...interfaceMessages };
+  const messages = { ...interfaceMessages, ...screenMessages };
   for (const entry of entries) {
     messages[entry.title] = entry.term;
     if (descriptions[entry.id]) messages[entry.desc] = descriptions[entry.id];
   }
-  const phrases = Object.keys(messages).sort((a, b) => b.length - a.length);
+  // One-letter keys (weekday headers) match whole strings only; inside text they would split words.
+  const phrases = Object.keys(messages)
+    .filter((phrase) => phrase.length > 1)
+    .sort((a, b) => b.length - a.length);
   const translate = (source) => {
     const trimmed = source.trim();
     if (messages[trimmed]) return source.replace(trimmed, messages[trimmed]);
@@ -28,11 +32,15 @@ export function localizeGlossary(entries, root) {
     if (selected) return `${translate(selected[1])} selected`;
     const date = /^선택 일시: (.*)$/.exec(trimmed);
     if (date) return `Selected date and time: ${date[1]}`;
-    let text = source;
+    // Dates first: single-letter weekday phrases would otherwise eat the 월 in "10월".
+    let text = source.replace(/(\d+)년 (\d+)월/g, "$2/$1");
     for (const phrase of phrases) text = text.replaceAll(phrase, messages[phrase]);
     return text
+      .replace(/([\d,]+)원/g, "₩$1")
+      .replace(/(\d+) \/ (\d+) 영역을 발견했습니다\./g, "Revealed $1 of $2 sections.")
       .replace(/(\d+)페이지/g, "Page $1")
       .replace(/(\d+\s*\/\s*\d+) 페이지/g, "Page $1")
+      .replace(/(\d+\s*\/\s*\d+)개/g, "$1 items")
       .replace(/(\d+)명/g, "$1 members")
       .replace(/(\d+)열/g, "$1 columns")
       .replace(/용어\s*(\d+)개/g, "$1 terms")

@@ -1,6 +1,6 @@
 (function () {
   const { define: d, register, icon } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   register(
     "accessibility-patterns",
     "접근 가능한 경험",
@@ -45,6 +45,28 @@
             desc: "글자를 200%까지 확대해도 내용과 조작이 잘리지 않습니다.",
             behavior: "accessibleTextScale",
             html: `<label class="ui-form-group">글자 크기 <output data-scale-output>100%</output><input type="range" min="100" max="200" step="25" value="100" data-text-scale aria-label="예제 글자 크기"></label><article class="a11y-reflow" data-reflow><p class="a11y-kicker">ROOM TO READ</p><h4>읽기 좋은 여백.</h4><p>확대된 글자가 다음 줄로 흐르고, 버튼도 내용에 맞춰 자랍니다.</p><button data-reflow-action>자세히 살펴보기</button></article>${status}`,
+          }),
+          d({
+            id: "a11y-color-scheme",
+            title: "다크 모드와 색 체계",
+            term: "Color Scheme / Dark Mode",
+            level: "advanced",
+            reference:
+              "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme",
+            desc: "시스템 설정을 기본으로 따르고, 색을 반전하지 않고 역할별 토큰을 교체합니다.",
+            behavior: "accessibleColorScheme",
+            html: `<div class="a11y-scheme-picker" role="radiogroup" aria-label="예제 색 체계">${[
+              ["system", "시스템"],
+              ["light", "라이트"],
+              ["dark", "다크"],
+            ]
+              .map(
+                ([value, label]) =>
+                  `<button class="ui-btn" role="radio" aria-checked="${value === "system"}" data-scheme="${value}">${label}</button>`,
+              )
+              .join(
+                "",
+              )}</div><article class="a11y-scheme-preview" data-scheme-preview data-resolved="light"><p class="a11y-kicker">TONIGHT</p><h4>밤에도 편안하게.</h4><p>어두운 화면은 그림자 대신 더 밝은 표면으로 높이를 표현합니다.</p><div class="a11y-scheme-raised"><span>표면 +1</span><strong>읽지 않은 알림 3</strong></div><button class="a11y-scheme-action">확인</button></article><p class="a11y-hint">적용: <output data-scheme-output>라이트 (시스템)</output></p>${status}`,
           }),
           d({
             id: "a11y-contrast",

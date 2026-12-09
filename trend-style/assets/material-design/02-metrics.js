@@ -1,0 +1,46 @@
+// Count-Up Animation Engine
+function animateValue(
+  id,
+  start,
+  end,
+  duration,
+  isCurrency = false,
+  isPercent = false,
+  isTime = false,
+) {
+  const obj = document.getElementById(id);
+  if (!obj) return;
+  const prefix = isCurrency ? "$" : "";
+  const suffix = isPercent ? "%" : isTime ? "m" : "";
+  const decimals = isPercent || isTime ? 2 : 0;
+  window.dhCountUp(obj, end, { prefix, suffix, decimals, duration });
+}
+
+function animateMetrics() {
+  animateValue("valRevenue", 0, 128450, 1000, true);
+  animateValue("valUsers", 0, 42890, 1000);
+  animateValue("valConv", 0, 3.84, 1000, false, true);
+  animateValue("valTime", 0, 4.32, 1000, false, false, true);
+}
+
+// Skeleton Loading & Data Tab Switching
+function triggerSkeletonAndRefresh() {
+  const targets = [
+    ...document.querySelectorAll(".widget-card"),
+    document.getElementById("mainChartCard"),
+    document.getElementById("barChartCard"),
+  ];
+
+  targets.forEach((el) => el.classList.add("skeleton"));
+
+  setTimeout(() => {
+    targets.forEach((el) => el.classList.remove("skeleton"));
+    animateMetrics();
+  }, 600);
+}
+
+function switchDataTab(btn, mode) {
+  window.dhDashboard.switchDataTab(btn, {
+    onComplete: triggerSkeletonAndRefresh,
+  });
+}

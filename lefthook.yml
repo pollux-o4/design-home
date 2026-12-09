@@ -9,6 +9,10 @@ pre-commit:
     biome-staged:
       run: mise exec -- node scripts/security/staged-biome.mjs
       priority: 2
+    glossary-contract:
+      glob: "{glossary,ui-components}/**/*.{js,html}"
+      run: mise exec -- node --test tests/glossary-contract.test.mjs
+      priority: 3
 
 pre-push:
   parallel: false

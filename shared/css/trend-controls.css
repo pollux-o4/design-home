@@ -1,0 +1,43 @@
+@import url("./page-transition.css");
+/* Tap-target floor shared by every trend page; page CSS keeps owning the look. */
+:root {
+  --dh-tap-min: 36px;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --dh-tap-min: 44px;
+  }
+}
+
+/* Zero-specificity floor on every control by role, so page CSS keeps owning the look
+   and min-height still wins over any fixed page height. Links in running text are exempt (WCAG 2.5.8). */
+:where(
+  button,
+  select,
+  [role="button"],
+  input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+  .theme-switcher button
+) {
+  min-height: var(--dh-tap-min);
+}
+
+:where(button, [role="button"]) {
+  min-width: var(--dh-tap-min);
+}
+
+/* Standalone links become boxes so the floor applies; page display rules still win. */
+:where(a[href]:not(p a, figcaption a, td a, h1 a, h2 a, h3 a)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--dh-tap-min);
+  min-height: var(--dh-tap-min);
+}
+
+/* A choice is tapped through its label, so the label carries the floor. */
+:where(label:has(> input[type="checkbox"], > input[type="radio"])) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dh-tap-min);
+}

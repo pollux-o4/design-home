@@ -10,6 +10,10 @@
   font-size: var(--font-size-base);
   line-height: 1.55;
 }
+.sample[data-size="wide"] {
+  max-width: 720px;
+  container-type: inline-size;
+}
 .sample :where(button, input, select, textarea) {
   font: inherit;
 }

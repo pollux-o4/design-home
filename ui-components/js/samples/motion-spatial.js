@@ -1,63 +1,60 @@
 import { announce } from "./lifecycle.js";
 import { createMotionController } from "./motion-controller.js";
+import { bindPointer } from "./pointer-track.js";
+import { observeScroll } from "./scroll-effects.js";
 
-function scrollRatio(element) {
-  const range = element.scrollHeight - element.clientHeight;
-  return range > 0 ? Math.max(0, Math.min(1, element.scrollTop / range)) : 0;
-}
 export function spatialScrollReveal(root, scope) {
   const scroller = root.querySelector(".spatial-scroll");
   const items = [...root.querySelectorAll("[data-reveal]")];
   const motion = createMotionController(root, scope);
   const revealed = new Set();
-  const update = () => {
-    const viewport = scroller.getBoundingClientRect();
-    items.forEach((item) => {
-      if (revealed.has(item) || item.getBoundingClientRect().top >= viewport.bottom - 20) return;
-      revealed.add(item);
-      item.classList.add("is-revealed");
-      motion.play(item, [
+  observeScroll(scope, scroller, {
+    threshold: 0.1,
+    reveal(target, isIntersecting) {
+      if (!isIntersecting || revealed.has(target)) return;
+      revealed.add(target);
+      target.classList.add("is-revealed");
+      motion.play(target, [
         { opacity: 0, transform: "translateY(24px)" },
         { opacity: 1, transform: "translateY(0)" },
       ]);
       announce(root, `${revealed.size} / ${items.length} 영역을 발견했습니다.`);
-    });
-  };
-  scope.on(scroller, "scroll", update);
-  update();
+    },
+  });
 }
 export function spatialScrollProgress(root, scope) {
   const scroller = root.querySelector(".spatial-scroll");
   const track = root.querySelector('[role="progressbar"]');
   const bar = root.querySelector("[data-progress]");
   const output = root.querySelector("[data-reading-output]");
-  const update = () => {
-    const value = Math.round(scrollRatio(scroller) * 100);
-    bar.style.width = `${value}%`;
-    track.setAttribute("aria-valuenow", value);
-    output.value = `${value}%`;
-  };
-  scope.on(scroller, "scroll", update);
-  const resize = new ResizeObserver(update);
-  resize.observe(scroller);
-  scroller.querySelectorAll("section").forEach((section) => resize.observe(section));
-  scope.own(() => resize.disconnect());
-  update();
+  observeScroll(scope, scroller, {
+    progress(ratio) {
+      const value = Math.round(ratio * 100);
+      bar.style.width = `${value}%`;
+      track.setAttribute("aria-valuenow", value);
+      output.value = `${value}%`;
+    },
+  });
 }
 export function spatialParallax(root, scope) {
   const scroller = root.querySelector(".parallax-scroll");
   const layers = [...root.querySelectorAll("[data-depth]")];
   const motion = createMotionController(root, scope);
-  const update = () =>
+  let lastRatio = 0;
+  const apply = () =>
     layers.forEach((layer) => {
       layer.style.transform = motion.reduced()
         ? ""
-        : `translateY(${-scrollRatio(scroller) * 100 * Number(layer.dataset.depth)}px)`;
+        : `translateY(${-lastRatio * 100 * Number(layer.dataset.depth)}px)`;
     });
-  scope.on(scroller, "scroll", update);
-  scope.on(matchMedia("(prefers-reduced-motion: reduce)"), "change", update);
+  observeScroll(scope, scroller, {
+    progress(ratio) {
+      lastRatio = ratio;
+      apply();
+    },
+  });
+  scope.on(matchMedia("(prefers-reduced-motion: reduce)"), "change", apply);
   scope.own(() => layers.forEach((layer) => (layer.style.transform = "")));
-  update();
 }
 export function spatialCardTilt(root, scope) {
   const stage = root.querySelector("[data-tilt-stage]");
@@ -67,17 +64,14 @@ export function spatialCardTilt(root, scope) {
   const tilt = (x, y) => {
     card.style.transform = motion.reduced() ? "" : `rotateX(${y}deg) rotateY(${x}deg)`;
   };
-  scope.on(stage, "pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    pointerDriven = true;
-    const bounds = stage.getBoundingClientRect();
-    tilt(
-      ((event.clientX - bounds.left) / bounds.width - 0.5) * 18,
-      ((event.clientY - bounds.top) / bounds.height - 0.5) * -18,
-    );
-  });
-  scope.on(stage, "pointerleave", () => {
-    if (pointerDriven) tilt(0, 0);
+  bindPointer(scope, stage, {
+    move(x, y, bounds) {
+      pointerDriven = true;
+      tilt((x / bounds.width - 0.5) * 18, (y / bounds.height - 0.5) * -18);
+    },
+    leave() {
+      if (pointerDriven) tilt(0, 0);
+    },
   });
   scope.on(matchMedia("(prefers-reduced-motion: reduce)"), "change", (event) => {
     if (event.matches) tilt(0, 0);

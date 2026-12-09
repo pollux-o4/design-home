@@ -1,4 +1,5 @@
 (function () {
+  const { status } = window.CanvasSamples;
   const { define: d, register } = window.CanvasSamples;
   const projects = [
     { name: "Studio", members: 8, progress: 72 },
@@ -26,6 +27,16 @@
           desc: "행과 열의 관계를 명확하게 읽고, 좁은 화면에서는 표 안에서 스크롤합니다.",
           reference: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
           html: table(),
+        }),
+        d({
+          id: "view-switcher",
+          title: "보기 전환",
+          term: "View Switcher",
+          level: "basic",
+          desc: "같은 항목을 목록·카드·타임라인·메이슨리 레이아웃으로 전환합니다.",
+          reference: "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+          behavior: "viewSwitcher",
+          html: `<div class="mode-switch" data-mode-switch role="group" aria-label="보기 방식"><button type="button" data-mode="list" aria-pressed="true">목록</button><button type="button" data-mode="cards" aria-pressed="false">카드</button><button type="button" data-mode="grid" aria-pressed="false">그리드</button><button type="button" data-mode="timeline" aria-pressed="false">타임라인</button><button type="button" data-mode="masonry" aria-pressed="false">메이슨리</button></div><ul class="dp-views" data-view-list data-view="list"><li class="dp-view-item" data-view-item><strong>디자인 토큰 정리</strong><time datetime="2026-10-01">10월 1일</time><p>색상과 간격 변수를 통합했습니다.</p></li><li class="dp-view-item" data-view-item><strong>접근성 대비 점검</strong><time datetime="2026-10-04">10월 4일</time><p>본문과 보조 텍스트의 명암비를 4.5:1 이상으로 맞추고 포커스 링을 보강했습니다.</p></li><li class="dp-view-item" data-view-item><strong>모바일 네비게이션</strong><time datetime="2026-10-08">10월 8일</time><p>320px 화면에서 가로 스크롤이 생기지 않도록 줄바꿈을 조정했습니다.</p></li><li class="dp-view-item" data-view-item><strong>폼 검증 피드백</strong><time datetime="2026-10-11">10월 11일</time><p>오류 메시지를 입력칸 아래에 즉시 안내합니다.</p></li><li class="dp-view-item" data-view-item><strong>모션 감속 대응</strong><time datetime="2026-10-15">10월 15일</time><p>시스템의 동작 줄이기 설정이 켜져 있으면 전환 애니메이션을 생략하고 즉시 상태를 반영합니다.</p></li><li class="dp-view-item" data-view-item><strong>성능 측정</strong><time datetime="2026-10-19">10월 19일</time><p>초기 렌더링 지연을 16ms 이하로 유지했습니다.</p></li></ul><p class="sample-status" data-status role="status" aria-live="polite">목록 보기</p>`,
         }),
         d({
           id: "data-sort-table",
@@ -76,7 +87,7 @@
           desc: "입력 검증 후 다음 단계로 이동하고, 검토 후 신청을 완료합니다.",
           reference: "https://www.w3.org/WAI/tutorials/forms/multi-page/",
           behavior: "dataFormStepper",
-          html: `<form class="sample-stack" novalidate><ol class="dp-steps" aria-label="신청 단계"><li aria-current="step">1. 연락처</li><li>2. 플랜</li><li>3. 검토</li></ol><section data-form-step="0" class="sample-stack"><h3 tabindex="-1">연락처 입력</h3><label class="ui-form-group">이름<input class="ui-input" name="name" required autocomplete="name" placeholder="이름 입력"></label><label class="ui-form-group">이메일<input class="ui-input" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label></section><section data-form-step="1" class="sample-stack" hidden><h3 tabindex="-1">플랜 선택</h3><label class="ui-form-group">사용할 플랜<select name="plan" class="ui-select"><option>Personal</option><option>Team</option></select></label><p class="sample-muted">Personal은 개인 작업, Team은 공동 작업에 적합합니다.</p></section><section data-form-step="2" class="sample-stack" hidden><h3 tabindex="-1">신청 내용 검토</h3><p class="sample-panel" data-review></p></section><div class="sample-row"><button type="button" class="ui-btn ui-btn-secondary" data-form-back hidden>이전</button><button class="ui-btn ui-btn-primary" data-form-next>다음</button><button type="button" class="ui-btn ui-btn-secondary" data-form-reset hidden>다시 신청</button></div><p class="sample-status" data-status role="status"></p></form>`,
+          html: `<form class="sample-stack" novalidate><ol class="dp-steps" aria-label="신청 단계"><li aria-current="step">1. 연락처</li><li>2. 플랜</li><li>3. 검토</li></ol><section data-form-step="0" class="sample-stack"><h3 tabindex="-1">연락처 입력</h3><label class="ui-form-group">이름<input class="ui-input" name="name" required autocomplete="name" placeholder="이름 입력"></label><label class="ui-form-group">이메일<input class="ui-input" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label></section><section data-form-step="1" class="sample-stack" hidden><h3 tabindex="-1">플랜 선택</h3><label class="ui-form-group">사용할 플랜<select name="plan" class="ui-select"><option>Personal</option><option>Team</option></select></label><p class="sample-muted">Personal은 개인 작업, Team은 공동 작업에 적합합니다.</p></section><section data-form-step="2" class="sample-stack" hidden><h3 tabindex="-1">신청 내용 검토</h3><p class="sample-panel" data-review></p></section><div class="sample-row"><button type="button" class="ui-btn ui-btn-secondary" data-form-back hidden>이전</button><button class="ui-btn ui-btn-primary" data-form-next>다음</button><button type="button" class="ui-btn ui-btn-secondary" data-form-reset hidden>다시 신청</button></div>${status}</form>`,
         }),
       ],
     },

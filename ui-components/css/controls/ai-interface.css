@@ -1,0 +1,371 @@
+.ai-chat {
+  display: grid;
+  gap: 10px;
+}
+
+.ai-user-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ai-bubble-user {
+  justify-self: end;
+  max-width: 85%;
+  padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--ui-action);
+  color: var(--ui-bg);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.ai-msg-bot {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: start;
+  gap: 10px;
+}
+
+.ai-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ui-action), #7c3aed);
+  color: #ffffff;
+}
+
+.ai-sparkle {
+  width: 15px;
+  height: 15px;
+}
+
+.ai-bubble-bot {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+  box-sizing: border-box;
+}
+
+.ai-answer {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ui-text);
+  word-break: break-word;
+}
+
+.ai-answer.is-fade {
+  animation: ai-fade 0.24s ease;
+}
+
+.ai-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--ui-action);
+  vertical-align: text-bottom;
+  animation: ai-blink 0.8s step-end infinite;
+}
+
+.ai-caret[hidden] {
+  display: none;
+}
+
+.ai-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--ui-secondary);
+}
+
+.ai-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ai-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ui-action);
+  animation: ai-bounce 0.9s ease-in-out infinite;
+}
+
+.ai-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ai-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.ai-composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+}
+
+.ai-composer-placeholder {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--ui-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-stop-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+  background: var(--ui-surface);
+  cursor: pointer;
+}
+
+.ai-stop-square {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--ui-text);
+}
+
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ui-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.ai-icon-btn:hover {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.ai-icon-btn[aria-pressed="true"] {
+  background: var(--ui-action);
+  color: var(--ui-bg);
+}
+
+.ai-copy-btn.is-copied {
+  width: auto;
+  padding: 0 10px;
+  color: #12b886;
+  background: var(--ui-surface);
+  border-color: #12b886;
+}
+
+.ai-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-icon-btn.is-spinning .ai-icon {
+  animation: ai-spin 0.45s ease;
+}
+
+.ai-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--ui-secondary);
+}
+
+.ai-page-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+.ai-reasons,
+.ai-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-reasons.is-slide-in {
+  animation: ai-slide-in 0.24s ease both;
+}
+
+.ai-chip-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.ai-chip-btn[aria-pressed="true"] {
+  background: var(--ui-action);
+  border-color: var(--ui-action);
+  color: var(--ui-bg);
+}
+
+.ai-cite-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--ui-action);
+  color: var(--ui-bg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  vertical-align: super;
+  cursor: pointer;
+}
+
+.ai-source-card {
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+  border-left: 3px solid var(--ui-action);
+  font-size: 0.75rem;
+}
+
+.ai-source-card.is-open {
+  animation: ai-slide-in 0.22s ease both;
+}
+
+.ai-source-domain {
+  color: var(--ui-action);
+  font-weight: 700;
+}
+
+.ai-edit-form {
+  display: grid;
+  gap: 8px;
+}
+
+.ai-edit-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-action);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.ai-edit-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+@keyframes ai-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes ai-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ai-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ai-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-caret,
+  .ai-dots span,
+  .ai-icon-btn.is-spinning .ai-icon,
+  .ai-reasons.is-slide-in,
+  .ai-source-card.is-open,
+  .ai-answer.is-fade {
+    animation: none;
+  }
+  .ai-icon-btn {
+    transition: none;
+  }
+}

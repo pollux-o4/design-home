@@ -1,4 +1,22 @@
 import { announce } from "./lifecycle.js";
+import { modeSwitch } from "./sample-kit.js";
+import { prefersReducedMotion } from "./tween.js";
+
+export function viewSwitcher(root, scope) {
+  const list = root.querySelector("[data-view-list]");
+  modeSwitch(root, scope, (mode, { label, initial }) => {
+    const apply = () => {
+      list.dataset.view = mode;
+    };
+    if (document.startViewTransition && !initial && !prefersReducedMotion()) {
+      // A newer switch skips this one; the skip rejects `ready`, which is expected, not an error.
+      document.startViewTransition(apply).ready.catch(() => {});
+    } else {
+      apply();
+    }
+    if (!initial) announce(root, `${label} 보기로 전환했습니다.`);
+  });
+}
 
 export function dataSortTable(root, scope) {
   const body = root.querySelector("tbody");

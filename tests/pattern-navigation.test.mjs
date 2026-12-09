@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
+import { sections, topics } from "../ui-components/js/pattern-taxonomy.js";
 test("Patterns starts at the top and exclusively opens categories and subtopics, shortcuts and history", async () => {
   const server = createStaticServer();
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -15,7 +16,11 @@ test("Patterns starts at the top and exclusively opens categories and subtopics,
     for (const width of [390, 1440]) {
       await p.setViewportSize({ width, height: 1000 });
       await p.goto(base);
-      assert.equal(await p.locator(".pattern-topic-card").count(), 6);
+      assert.equal(await p.locator(".pattern-topic-card").count(), topics.length);
+      assert.deepEqual(
+        await p.locator(".pattern-section-title").allTextContents(),
+        sections.map((section) => section.title),
+      );
       assert.equal(await p.locator(".layer-tree [aria-expanded=true]").count(), 0);
       assert.equal(await p.locator(".component-card:visible").count(), 0);
       assert.equal(await p.locator("[data-i18n=nav_components]").textContent(), "Patterns");

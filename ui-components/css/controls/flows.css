@@ -1,0 +1,400 @@
+/* Flows: phone frame beside a step map; panels, an OS-style permission dialog and login visuals. */
+.fl-modes {
+  align-self: center;
+  justify-content: center;
+}
+.fl-stage .mock-phone {
+  flex: 0 1 248px;
+  margin: 0;
+}
+.fl-stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+.fl-screen {
+  justify-content: flex-start;
+  gap: 0;
+  color: var(--ui-text);
+  font-size: 0.8125rem;
+  overflow: hidden;
+}
+
+/* Step map: drawn from the state table; the current step carries aria-current. */
+.fl-rail {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fl-step;
+  min-width: 150px;
+}
+.fl-rail li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  color: var(--ui-tertiary);
+  font-size: 0.8125rem;
+  counter-increment: fl-step;
+}
+.fl-rail li::before {
+  content: counter(fl-step);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--ui-border);
+  font-size: 0.6875rem;
+}
+.fl-rail li[aria-current="step"] {
+  background: var(--ui-info-soft);
+  color: var(--ui-text);
+  font-weight: 700;
+}
+.fl-rail li[aria-current="step"]::before {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+  color: #fff;
+}
+@container (max-width: 480px) {
+  .fl-rail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+  }
+  .fl-rail li {
+    padding: 2px;
+    font-size: 0;
+  }
+  .fl-rail li[aria-current="step"] {
+    padding-inline-end: 8px;
+    font-size: 0.75rem;
+  }
+}
+
+.fl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+.fl-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ui-info-soft);
+  color: var(--ui-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.fl-step {
+  color: var(--ui-secondary);
+  font-size: 0.75rem;
+}
+
+.fl-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding-top: 10px;
+}
+.fl-panel[hidden] {
+  display: none;
+}
+.fl-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.fl-copy {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--ui-secondary);
+}
+.fl-actions {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+}
+.fl-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fl-btn:hover:not(:disabled) {
+  background: var(--ui-subtle);
+}
+.fl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.fl-btn-primary,
+.fl-btn-primary:hover:not(:disabled) {
+  border-color: var(--ui-action);
+  background: var(--ui-action);
+  color: #fff;
+}
+:is(.fl-btn, .fl-pick, .fl-cell, .fl-input, .fl-check input):focus-visible {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+
+/* The system prompt is not app UI: it dims the app and uses the platform's centred alert. */
+.fl-system {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: color-mix(in srgb, #000 45%, transparent);
+}
+.fl-os-dialog {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ui-surface) 92%, var(--ui-text));
+  text-align: center;
+  box-shadow: 0 18px 40px #0000004d;
+}
+.fl-os-title {
+  margin: 0;
+  padding: 14px 14px 4px;
+  font-weight: 700;
+}
+.fl-os-copy {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: var(--ui-secondary);
+  font-size: 0.75rem;
+}
+.fl-os-actions {
+  display: grid;
+}
+.fl-os-actions .fl-btn {
+  border: 0;
+  border-top: 1px solid var(--ui-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ui-action);
+  font-weight: 500;
+}
+.fl-os-actions .fl-btn:first-child {
+  font-weight: 700;
+}
+.fl-howto {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--ui-secondary);
+}
+
+/* First run */
+.fl-splash {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.fl-splash .fl-btn {
+  width: auto;
+  padding-inline: 28px;
+}
+.fl-logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--ui-action);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.fl-art {
+  height: 96px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 45%, var(--ui-action) 0 14%, transparent 15%),
+    radial-gradient(circle at 62% 58%, var(--ui-success) 0 18%, transparent 19%),
+    var(--ui-info-soft);
+}
+.fl-art-2 {
+  background:
+    linear-gradient(var(--ui-action), var(--ui-action)) 30% 50% / 38% 18px no-repeat,
+    radial-gradient(circle at 70% 50%, var(--ui-warning) 0 12%, transparent 13%),
+    var(--ui-success-soft);
+}
+.fl-art-3 {
+  background:
+    repeating-linear-gradient(90deg, var(--ui-surface) 0 26%, transparent 26% 33%) 50% 50% / 80%
+    46px no-repeat,
+    var(--ui-warning-soft);
+}
+.fl-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.fl-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ui-border);
+}
+.fl-dots .is-on {
+  width: 18px;
+  background: var(--ui-action);
+}
+.fl-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fl-check-all {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--ui-soft);
+  font-weight: 700;
+}
+.fl-check-list {
+  display: grid;
+  gap: 8px;
+  padding-inline: 10px;
+  color: var(--ui-secondary);
+}
+.fl-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ui-secondary);
+}
+.fl-input {
+  padding: 9px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+.fl-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fl-pick {
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+.fl-pick[aria-pressed="true"] {
+  border-color: var(--ui-action);
+  background: var(--ui-info-soft);
+  font-weight: 700;
+}
+.fl-done {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ui-success);
+}
+.fl-done::after {
+  content: "";
+  width: 12px;
+  height: 22px;
+  margin-top: -4px;
+  border: solid #fff;
+  border-width: 0 4px 4px 0;
+  transform: rotate(45deg);
+}
+
+/* Login */
+.fl-social {
+  display: grid;
+  gap: 6px;
+}
+.fl-cells {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.fl-cell {
+  flex: 0 1 32px;
+  min-width: 0;
+  height: 42px;
+  border: 1.5px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+.fl-bio,
+.fl-qr {
+  align-self: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  border: 2px solid var(--ui-action);
+}
+.fl-bio-face {
+  background:
+    radial-gradient(circle at 35% 40%, var(--ui-action) 0 5%, transparent 6%),
+    radial-gradient(circle at 65% 40%, var(--ui-action) 0 5%, transparent 6%),
+    radial-gradient(
+      ellipse 22% 10% at 50% 66%,
+      transparent 60%,
+      var(--ui-action) 62% 80%,
+      transparent 82%
+    );
+}
+.fl-bio-touch {
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    ellipse at 50% 70%,
+    var(--ui-action) 0 2px,
+    transparent 2px 7px
+  );
+}
+.fl-bio-key {
+  background:
+    radial-gradient(circle at 36% 50%, transparent 0 10%, var(--ui-action) 11% 17%, transparent 18%),
+    linear-gradient(var(--ui-action), var(--ui-action)) 70% 50% / 36% 6px no-repeat;
+}
+.fl-qr {
+  border-radius: 6px;
+  border-color: var(--ui-text);
+  /* Three finder squares and a checker body: enough to read as a QR code. */
+  background:
+    linear-gradient(var(--ui-text), var(--ui-text)) left 8px top 8px / 20px 20px no-repeat,
+    linear-gradient(var(--ui-text), var(--ui-text)) right 8px top 8px / 20px 20px no-repeat,
+    linear-gradient(var(--ui-text), var(--ui-text)) left 8px bottom 8px / 20px 20px no-repeat,
+    repeating-conic-gradient(var(--ui-text) 0 25%, transparent 0 50%) center / 10px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-btn,
+  .fl-pick {
+    transition: none;
+  }
+}

@@ -1350,3 +1350,236 @@ h1 {
 .motion-more p {
   line-height: 1.7;
 }
+.sk-feed {
+  display: grid;
+  gap: 4px;
+  width: 70px;
+}
+.sk-feed i {
+  height: 7px;
+  border-radius: 3px;
+  background: #c5d2e8;
+}
+.sk-feed b {
+  justify-self: center;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #c5d2e8;
+  border-top-color: #6c82b0;
+  border-radius: 50%;
+  animation: sk-spin 1s linear infinite;
+}
+.sk-phone {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 46px;
+  height: 58px;
+  padding: 6px;
+  border: 1px solid #b5c5e3;
+  border-radius: 7px;
+  background: #eaf0fb;
+  box-sizing: border-box;
+}
+.sk-phone > i {
+  height: 5px;
+  border-radius: 2px;
+  background: #c5d2e8;
+}
+.sk-phone > b {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 4px;
+  border-top: 1px solid #b5c5e3;
+  background: white;
+}
+.sk-phone > b > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5d2e8;
+}
+.sk-phone > b > i:first-child {
+  background: #6c82b0;
+}
+.sk-sticky > b {
+  inset: 0 0 auto;
+  height: 10px;
+  border-top: 0;
+  border-bottom: 1px solid #b5c5e3;
+  background: #6c82b0;
+}
+.sk-sticky {
+  padding-top: 16px;
+}
+.sk-fab > b {
+  inset: auto 4px 4px auto;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #6c82b0;
+  color: white;
+  font-size: 10px;
+}
+.sk-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sk-back b {
+  color: #6c82b0;
+  font-size: 22px;
+  line-height: 1;
+}
+.sk-back i {
+  width: 50px;
+  height: 7px;
+  border-radius: 3px;
+  background: #c5d2e8;
+}
+@keyframes sk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-feed b {
+    animation: none;
+  }
+}
+
+/* Notification and feedback sketches compose the shared phone frame and tip. */
+.sk-snackbar > b,
+.sk-banner > b {
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px;
+  border: 0;
+  border-radius: 3px;
+  background: #3d4a63;
+  color: white;
+  font-size: 7px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sk-snackbar > b {
+  inset: auto 3px 3px;
+}
+.sk-banner > b {
+  inset: 3px 3px auto;
+  background: #f4e3b5;
+  color: #6b5110;
+}
+.sk-banner {
+  padding-top: 18px;
+}
+/* Labels on the bar keep the bar's own ink, not the generic secondary sketch text. */
+.sk-snackbar small,
+.sk-banner small {
+  color: inherit;
+}
+.sk-snackbar > b > i,
+.sk-banner > b > i {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.sk-sheet > b {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  padding: 7px 5px 5px;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 0 -2px 6px #819bc933;
+}
+.sk-sheet > b > i {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+}
+.sk-field {
+  display: grid;
+  gap: 4px;
+}
+.sk-field small {
+  color: var(--ui-danger);
+}
+.sk-field b {
+  width: 84px;
+  height: 16px;
+  border: 1.5px solid #d26b63;
+  border-radius: 4px;
+  background: white;
+}
+.sketch-coach {
+  position: relative;
+}
+.sk-coached {
+  margin-top: 25px;
+  box-shadow: 0 0 0 5px #819bc955;
+}
+.sk-badge {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #eaf0fb;
+  border: 1px solid #b5c5e3;
+}
+.sk-badge b {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: #d14b43;
+  color: white;
+  font-size: 9px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.sk-otp {
+  display: flex;
+  gap: 4px;
+}
+.sk-otp b,
+.sk-otp i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 24px;
+  border: 1.5px solid var(--ui-border);
+  border-radius: 5px;
+  font-size: 11px;
+}
+.sk-otp i {
+  border-color: var(--ui-action);
+}
+.sk-search {
+  display: grid;
+  gap: 4px;
+  width: 84px;
+}
+.sk-search b {
+  padding: 2px 6px;
+  color: var(--ui-text);
+  border: 1.5px solid var(--ui-action);
+  border-radius: 999px;
+  font-size: 10px;
+}
+.sk-search i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ui-border);
+}

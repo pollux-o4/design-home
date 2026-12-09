@@ -3,6 +3,7 @@ export default {
   title: "컴포넌트",
   term: "Components",
   desc: "입력하고 선택하고, 필요한 정보를 여는 화면의 기본 요소.",
+  descEn: "The building blocks for input, selection, and disclosure.",
   groups: [
     {
       id: "inputs",
@@ -14,6 +15,7 @@ export default {
         "stepper",
         "slider-range",
         "date-picker",
+        "date-pickers",
         "file-uploader",
         "password-field",
       ],
@@ -38,7 +40,15 @@ export default {
       id: "layers",
       title: "대화상자와 레이어",
       desc: "집중이 필요한 결정과 부가 정보.",
-      ids: ["modal", "confirm", "alert", "drawer", "popover", "interaction-command-palette"],
+      ids: [
+        "modal",
+        "confirm",
+        "alert",
+        "drawer",
+        "bottom-sheet",
+        "popover",
+        "interaction-command-palette",
+      ],
     },
     {
       id: "forms",
@@ -50,7 +60,19 @@ export default {
       id: "data",
       title: "표와 계층",
       desc: "행과 열로 비교하고, 정렬하거나 계층을 탐색합니다.",
-      ids: ["data-table", "data-sort-table", "data-tree"],
+      ids: ["data-table", "data-sort-table", "data-tree", "view-switcher"],
+    },
+    {
+      id: "flows",
+      title: "첫 실행과 로그인 흐름",
+      desc: "앱을 처음 열 때부터 권한 요청, 로그인까지 이어지는 여러 단계의 흐름.",
+      ids: ["first-run-flow", "permission-flow", "login-methods"],
+    },
+    {
+      id: "variants",
+      title: "같은 부품, 다른 모양",
+      desc: "검색·탭·카드처럼 자주 쓰는 부품의 변형을 한자리에서 비교.",
+      ids: ["search-patterns", "tab-variants", "card-variants"],
     },
   ],
 };

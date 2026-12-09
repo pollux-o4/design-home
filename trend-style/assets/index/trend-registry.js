@@ -1,0 +1,218 @@
+// SSoT for the trend style collection. The id names the page (<id>.html), its asset folder,
+// its preview image and its English copy key (trend_card_<id>); the number derives from order only.
+export const trendStyles = [
+  {
+    id: "skeuomorphism",
+    moods: ["soft"],
+    title: "Skeuomorphism",
+    description: "현실 세계 물체의 질감과 입체감을 디지털 UI에 극적으로 재현한 정교한 스타일.",
+  },
+  {
+    id: "flat-design",
+    moods: ["minimal"],
+    title: "Flat Design",
+    description: "장식적 요소를 제거하고 명확한 미니멀리즘과 선명한 컬러에 집중한 디자인.",
+  },
+  {
+    id: "material-design",
+    moods: ["minimal"],
+    title: "Material Design",
+    description: "Google의 종이와 잉크 메타포 기반 그림자와 아늑한 애니메이션의 표준 가이드.",
+  },
+  {
+    id: "glassmorphism",
+    moods: ["immersive", "soft"],
+    title: "Glassmorphism",
+    description: "반투명 블러 효과(Backdrop Blur)와 투명한 유리의 감각적인 레이어링 UI.",
+  },
+  {
+    id: "neumorphism",
+    moods: ["soft"],
+    title: "Neumorphism",
+    description: "부드러운 음영 조절로 배경에서 버튼이 돌출되거나 음각으로 파인 매끄러운 3D 효과.",
+  },
+  {
+    id: "neobrutalism",
+    moods: ["vivid"],
+    title: "Neo-Brutalism",
+    description: "두꺼운 검은 테두리, 강렬한 대비, 그림자 offset을 활용한 개성 넘치는 스타일.",
+  },
+  {
+    id: "claymorphism",
+    moods: ["soft"],
+    title: "Claymorphism",
+    description: "말랑말랑한 점토(Clay) 느낌의 내/외부 둥근 그림자와 귀여운 3D 둥근 모서리 UI.",
+  },
+  {
+    id: "aurora-ui",
+    moods: ["immersive", "soft"],
+    title: "Aurora UI",
+    description: "몽환적이고 부드러운 오로라빛 메시 그래디언트 배경과 서정적 비주얼.",
+  },
+  {
+    id: "brutalism",
+    moods: ["vivid"],
+    title: "Brutalism",
+    description:
+      "정형화된 가이드라인을 거부하고 날것 그대로의 생생한 조형감을 표현한 디자이너의 예술적 UI.",
+  },
+  {
+    id: "kinetic-typography",
+    moods: ["vivid"],
+    title: "Kinetic Typography",
+    description: "움직이는 텍스트, 다이내믹 루핑 마키와 폰트 가변 애니메이션의 화려한 조화.",
+  },
+  {
+    id: "retro-ui",
+    moods: ["vivid"],
+    title: "Retro UI",
+    description: "80~90년대 픽셀 아트, 윈도우 95 감성과 레트로 게임 콘솔 인터페이스.",
+  },
+  {
+    id: "isometric-ui",
+    moods: ["immersive"],
+    title: "Isometric UI",
+    description: "3D 투시도 각도로 평면 UI에 입체 공간감을 불어넣는 등각 투영 비주얼.",
+  },
+  {
+    id: "biomorphic-organic",
+    moods: ["soft"],
+    title: "Biomorphic Organic",
+    description: "자연의 유기적인 곡선, 미생물/물방울 형태(Blob)와 유연한 흐름의 디자인.",
+  },
+  {
+    id: "minimalism",
+    moods: ["minimal"],
+    title: "Minimalism",
+    description: "여백과 절제된 타이포그래피, 단 하나의 초점으로 본질만 남긴 고요한 화면.",
+  },
+  {
+    id: "maximalism",
+    moods: ["vivid"],
+    title: "Maximalism",
+    description: "겹쳐진 콜라주와 거대한 글자, 손그림 낙서로 밀도를 끝까지 끌어올린 화면.",
+  },
+  {
+    id: "swiss-design",
+    moods: ["minimal"],
+    title: "Swiss Design",
+    description:
+      "모듈 그리드와 그로테스크 서체, 왼쪽 정렬로 정보를 객관적으로 배열하는 국제주의 양식.",
+  },
+  {
+    id: "surrealism",
+    moods: ["immersive"],
+    title: "Surrealism",
+    description: "공중에 떠오른 오브제와 몽환적인 풍경으로 현실의 규칙을 비튼 화면.",
+  },
+  {
+    id: "neoclassical",
+    moods: ["soft"],
+    title: "Neo-classical",
+    description: "판화 같은 고전 일러스트와 세리프 서체를 현대적 편집 디자인으로 다시 엮은 스타일.",
+  },
+  {
+    id: "scrapbook",
+    moods: ["soft"],
+    title: "Scrapbook",
+    description: "우표 테두리 사진과 테이프, 손글씨 메모를 붙여 만든 여행 일기 같은 화면.",
+  },
+  {
+    id: "bento-grid",
+    moods: ["minimal"],
+    title: "Bento Grid",
+    description:
+      "도시락 칸처럼 나뉜 모듈형 카드 그리드에 브랜드 지표와 위젯을 깔끔하게 담는 레이아웃.",
+  },
+  {
+    id: "conceptual-sketch",
+    moods: ["soft"],
+    title: "Conceptual Sketch",
+    description: "손으로 그린 듯한 잉크 선화와 여백의 궤선으로 감성적인 포스터를 구성하는 스타일.",
+  },
+  {
+    id: "luxury-typography",
+    moods: ["minimal", "immersive"],
+    title: "Luxury Typography",
+    description: "고대비 세리프와 극적인 자간, 어두운 풍경 배경으로 품격을 강조하는 타이포그래피.",
+  },
+  {
+    id: "editorial-design",
+    moods: ["vivid", "minimal"],
+    title: "Editorial Design",
+    description:
+      "거대한 압축 제호와 대담한 단색·일러스트 대비로 잡지 지면처럼 구성하는 편집 디자인.",
+  },
+  {
+    id: "y2k-aesthetic",
+    moods: ["vivid"],
+    title: "Y2K Aesthetic",
+    description: "크롬 광택과 별빛 스파클, 파스텔 하늘 그래디언트가 어우러진 2000년대 감성.",
+  },
+  {
+    id: "ethereal",
+    moods: ["immersive", "soft"],
+    title: "Ethereal",
+    description: "부드럽게 번지는 빛과 반투명 안개 레이어로 몽환적인 분위기를 만드는 스타일.",
+  },
+  {
+    id: "bohemian",
+    moods: ["soft"],
+    title: "Bohemian",
+    description: "따뜻한 보태니컬 블록 프린트와 흙빛·꽃빛 팔레트로 자유로운 마켓 감성을 담은 화면.",
+  },
+  {
+    id: "cyberpunk",
+    moods: ["vivid", "immersive"],
+    title: "Cyberpunk",
+    description: "빗속 네온 디스토피아 골목과 수직 간판, 젖은 노면 반사가 어우러진 포스터.",
+  },
+  {
+    id: "anthropomorphic",
+    moods: ["vivid", "soft"],
+    title: "Anthropomorphic",
+    description: "굵은 윤곽선과 플랫한 도형으로 친근한 캐릭터성을 부여한 마스코트 디자인.",
+  },
+  {
+    id: "victorian",
+    moods: ["soft"],
+    title: "Victorian",
+    description: "정교한 판화 프레임과 활판 인쇄 세리프로 고전적 품격을 담은 조판.",
+  },
+  {
+    id: "cybercore",
+    moods: ["minimal", "vivid"],
+    title: "Cybercore",
+    description: "액체 크롬 블러와 RGB 글리치 디지털 아이덴티티, 매트릭스 블록이 어우러진 화면.",
+  },
+  {
+    id: "synthwave",
+    moods: ["vivid", "immersive"],
+    title: "Synthwave",
+    description: "80년대 네온 석양과 원근 그리드, 크롬 타이포그래피로 구성한 레트로 호라이즌.",
+  },
+  {
+    id: "graffiti",
+    moods: ["vivid"],
+    title: "Graffiti",
+    description: "볼드한 버블 태그 레터링과 스트리트 비트 플레이어 UI를 결합한 화면.",
+  },
+  {
+    id: "gothic",
+    moods: ["immersive"],
+    title: "Gothic",
+    description: "어두운 배경 위 첨두 아치와 붉은 필리그리 프레임으로 구성한 고딕 조판.",
+  },
+  {
+    id: "mixed-media",
+    moods: ["soft"],
+    title: "Mixed Media",
+    description: "종이 컷아웃과 스케치 선, 붓 터치를 겹쳐 촉각적인 콜라주를 만든 디자인.",
+  },
+  {
+    id: "wabi-sabi",
+    moods: ["minimal", "soft"],
+    title: "Wabi-Sabi",
+    description: "차분한 회색조와 금빛 이음새, 비대칭 여백으로 불완전함의 미학을 담은 화면.",
+  },
+].map((style, index) => ({ ...style, number: index + 1 }));

@@ -1,0 +1,117 @@
+:root {
+  --paper: #dcd3c9;
+  --accent: #cc5a24;
+  --sea: #0f3d4c;
+  --ink: #221d1a;
+}
+
+body[data-theme="cobalt"] {
+  --paper: #e8ecf2;
+  --accent: #1d4ed8;
+  --sea: #0f172a;
+  --ink: #0f172a;
+}
+
+body[data-theme="ink"] {
+  --paper: #171717;
+  --accent: #f59e0b;
+  --sea: #262626;
+  --ink: #f5f5f5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.mag-page {
+  width: min(100% - 2rem, 1280px);
+  background: var(--paper);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.masthead {
+  font-family: "Arial Narrow", "Impact", sans-serif;
+  font-size: clamp(2rem, 11.5vw, 6rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  text-align: center;
+}
+
+.lead {
+  max-width: 520px;
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: text-align 0.2s ease;
+}
+
+.mag-page.left-caption .lead {
+  text-align: left;
+  margin-left: 0;
+}
+
+.ocean-panel {
+  background: radial-gradient(circle at 50% 45%, #1d5e70 0%, var(--sea) 72%);
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.vessel {
+  width: 170px;
+  height: auto;
+  margin-top: -48px;
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.35));
+}
+
+.mag-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.issue-btn {
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.version-switcher {
+  --vs-surface: rgba(17, 17, 17, 0.8);
+  --vs-ink: #fff;
+  --vs-accent: var(--accent);
+  --vs-on-accent: #fff;
+}

@@ -1,0 +1,89 @@
+/* Offline-safe font stacks, extracted inline styles, focus, contrast, motion. */
+:root,
+body[data-theme] {
+  --font-body: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-mono: "Space Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+body[data-theme="v6"] {
+  --text-muted: #a3a3a3;
+}
+body[data-theme="v4"] {
+  --text-muted: #555555;
+}
+body[data-theme="v3"] {
+  --text-muted: #19c25a;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+.dropdown-item--danger {
+  color: var(--accent-primary);
+}
+.node-meta {
+  font: 400 10px / 1.5 var(--font-mono);
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 10px;
+}
+.card-trend.trend-down {
+  color: var(--text-main);
+}
+.btn-brutal.btn-mini {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+.modal-title {
+  font-size: 18px;
+}
+.funnel-bar-inner.w-100 {
+  width: 100%;
+}
+.funnel-bar-inner.w-70 {
+  width: 70%;
+}
+.funnel-bar-inner.w-45 {
+  width: 45%;
+}
+.funnel-bar-inner.w-28 {
+  width: 28%;
+}
+.toast-mark {
+  color: var(--accent-primary);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10000;
+  background: var(--text-main);
+  color: var(--bg-main);
+  padding: 10px 14px;
+  font: 700 13px var(--font-mono);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+:where(a, button, input, select, textarea, [onclick], [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--bg-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-content {
+    animation: none !important;
+    transform: none !important;
+  }
+}

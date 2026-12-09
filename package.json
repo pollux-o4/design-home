@@ -11,8 +11,9 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "hub": "pnpm --filter @design-home/compare hub",
-    "test": "pnpm build && pnpm --filter @design-home/compare test",
+    "hub": "node catalog/server.js",
+    "test": "pnpm build && node scripts/quality/test.mjs",
+    "build:library": "node catalog/scripts/export-library.mjs && node catalog/scripts/export-previews.mjs",
     "test:unit": "node scripts/quality/test-unit.mjs",
     "test:build": "pnpm build && node --test tests/build*.test.mjs",
     "lint": "biome lint .",
@@ -23,7 +24,8 @@
     "secrets": "node scripts/security/secrets.mjs full",
     "secrets:staged": "node scripts/security/secrets.mjs staged",
     "secrets:push": "node scripts/security/secrets.mjs push",
-    "check:cycles": "knip --cycles"
+    "check:cycles": "knip --cycles",
+    "review:shots": "node scripts/review/trend-shots.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",

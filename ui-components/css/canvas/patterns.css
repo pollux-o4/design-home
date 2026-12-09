@@ -134,7 +134,18 @@
   font-size: 12px;
   margin-bottom: 28px;
 }
-.pattern-topic-card h2 {
+.pattern-section-title {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  color: var(--ui-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.pattern-section-title:first-child {
+  margin-top: 0;
+}
+.pattern-topic-card :is(h2, h3) {
   font-size: 23px;
   letter-spacing: -0.7px;
 }

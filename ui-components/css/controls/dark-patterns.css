@@ -1,0 +1,112 @@
+.dark-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--ui-bg);
+}
+.dark-toggle label {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ui-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dark-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.dark-toggle label:has(:checked) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.dark-toggle label:has(:focus-visible) {
+  outline: 2px solid var(--ui-action);
+}
+.dark-panel {
+  margin-top: 12px;
+}
+.dark-panel [data-variant] {
+  display: grid;
+  gap: 12px;
+}
+.dark-panel [hidden] {
+  display: none;
+}
+.dark-center {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.dark-timer {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.dark-timer.is-calm {
+  font-size: 22px;
+}
+.dark-alert {
+  color: var(--ui-danger);
+  font-weight: 700;
+}
+.dark-fine {
+  color: var(--ui-secondary);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.dark-link {
+  border: 0;
+  background: none;
+  color: var(--ui-secondary);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.dark-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.dark-line.is-sneaky {
+  color: var(--ui-secondary);
+  font-size: 11px;
+}
+.dark-line.is-total {
+  padding-top: 10px;
+  border-top: 1px solid var(--ui-line);
+  font-weight: 700;
+}
+.dark-progress {
+  width: 100%;
+}
+.dark-why {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  color: var(--ui-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.dark-why strong {
+  color: var(--ui-text);
+}
+.dark-panel [data-variant]:not([hidden]) {
+  animation: dark-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dark-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dark-panel [data-variant] {
+    animation: none;
+  }
+}

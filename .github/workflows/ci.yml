@@ -1,8 +1,9 @@
 name: CI
 
+# dev 푸시가 통합 커밋을 검사한다. dev→main 릴리스 PR은 같은 트리라 다시 검사하지 않는다(ADR-0007).
 on:
   push:
-    branches: [main]
+    branches: [dev]
   pull_request:
   workflow_dispatch:
 
@@ -14,54 +15,78 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
+  check:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'dev') }}
     runs-on: ubuntu-24.04
-    container:
-      options: --user pwuser
-      # Match Playwright 1.64.0; the digest pins preinstalled engines and OS dependencies.
-      image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
-    timeout-minutes: 30
+    timeout-minutes: 15
+    outputs:
+      browser: ${{ steps.changes.outputs.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
-        with:
-          version: 2026.10.3
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
+      - name: Detect runtime changes
+        id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/quality/runtime-changes.mjs "$BASE" >> "$GITHUB_OUTPUT"
       - name: Audit dependencies
         run: pnpm audit --audit-level=high
-      - name: Validate browser runtime
-        run: |
-          node --input-type=module <<'JS'
-          import { chromium, firefox, webkit } from "playwright";
-          for (const engine of [chromium, firefox, webkit]) {
-            const browser = await engine.launch();
-            await browser.close();
-          }
-          JS
       - name: Scan full Git history
         run: pnpm secrets
       - name: Lint, format, dependency, and unit checks
         run: pnpm check
       - name: Build
         run: pnpm build
-      - name: Test source, built browser output, and independent package
-        run: pnpm --filter @design-home/compare test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  browser:
+    needs: check
+    if: ${{ needs.check.outputs.browser == 'true' }}
+    runs-on: ubuntu-24.04
+    container:
+      options: --user pwuser
+      image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - name: Browser tests ${{ matrix.shard }}/3
+        env:
+          TEST_SHARD: ${{ matrix.shard }}/3
+        run: node scripts/quality/test.mjs
       - name: Preserve browser failure evidence
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: browser-failure-${{ github.run_attempt }}
+          name: browser-failure-${{ matrix.shard }}-${{ github.run_attempt }}
           path: |
             .legacy-review/navigation/
-            design-compare/.legacy-review/navigation/
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 3
-      - name: Prepare package output
-        run: mkdir -p /tmp/design-home-package
-      - name: Pack npm package
-        run: pnpm --filter @design-home/compare pack --pack-destination /tmp/design-home-package
+
+  # Single required check: passes when every job passed or was skipped on purpose.
+  ci-ok:
+    needs: [check, browser]
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.head_ref == 'dev') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1

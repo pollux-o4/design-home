@@ -1,4 +1,4 @@
-/** Shared site navigation: study resources disclose; Design System Library stays one click away. */
+/** Shared site navigation: Design Study is the single entry; application guides belong to it. */
 (function () {
   if (document.getElementById("dh-global-nav")) return;
 
@@ -31,28 +31,33 @@
       label: "용어집",
       icon: "library",
     },
+    {
+      path: "higgsfield-insights/",
+      key: "nav_higgsfield_insights",
+      label: "Higgsfield Insights",
+      icon: "layers",
+    },
   ];
   const activeStudy = studies.find((item) =>
     currentPath.startsWith(new URL(item.path, root).pathname),
   );
-  const inLibrary = currentPath.startsWith(new URL("design-library/", root).pathname);
+  const inGuide = currentPath.startsWith(new URL("design-library/", root).pathname);
   const icon = (name) =>
     `<svg aria-hidden="true" viewBox="0 0 24 24"><use href="${href("shared/assets/interface-icons.svg")}#${name}"/></svg>`;
   const navHTML = `
     <nav id="dh-global-nav" aria-label="Global Navigation">
-      <a href="${href("index.html")}" class="dh-brand" ${!activeStudy && !inLibrary ? 'aria-current="page"' : ""}>
+      <a href="${href("index.html")}" class="dh-brand" ${!activeStudy && !inGuide ? 'aria-current="page"' : ""}>
         <span class="dh-brand-badge" aria-hidden="true">DH</span><span>Design Home</span>
       </a>
       <ul class="dh-nav-links">
         <li class="dh-study">
-          <button type="button" class="dh-nav-link dh-study-toggle ${activeStudy ? "active" : ""}" id="dh-study-toggle" aria-expanded="false" aria-controls="dh-study-panel">
+          <button type="button" class="dh-nav-link dh-study-toggle ${activeStudy || inGuide ? "active" : ""}" id="dh-study-toggle" aria-expanded="false" aria-controls="dh-study-panel">
             <span>Design Study</span><span class="dh-disclosure-caret" aria-hidden="true"></span>
           </button>
           <ul id="dh-study-panel" class="dh-study-panel" aria-labelledby="dh-study-toggle" hidden>
             ${studies.map((item) => `<li><a href="${href(`${item.path}index.html`)}" class="dh-study-link ${activeStudy === item ? "active" : ""}" ${activeStudy === item ? 'aria-current="page"' : ""}>${icon(item.icon)}<span data-i18n="${item.key}">${item.label}</span></a></li>`).join("")}
           </ul>
         </li>
-        <li><a href="${href("design-library/")}" class="dh-nav-link ${inLibrary ? "active" : ""}" ${inLibrary ? 'aria-current="page"' : ""}><span>Design System Library</span></a></li>
       </ul>
       <div class="dh-nav-right">
         <div class="dh-theme-switcher">

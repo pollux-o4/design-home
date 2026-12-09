@@ -3,6 +3,7 @@ export default {
   title: "모션·애니메이션",
   term: "Motion & Animation",
   desc: "리듬과 탄성부터 공간의 연결, 스크롤과 감각적인 표현까지. 기본 원리를 익히고 고급 변형으로 확장합니다.",
+  descEn: "Explore timing, transitions, and expressive motion.",
   groups: [
     {
       id: "adaptive",
@@ -20,13 +21,26 @@ export default {
       id: "transitions",
       title: "화면과 레이아웃 전환",
       desc: "겹침과 방향, 카드와 상세 사이의 연속성.",
-      ids: ["motion-crossfade", "motion-page-slide", "motion-flip", "motion-shared-element"],
+      ids: [
+        "motion-crossfade",
+        "motion-page-slide",
+        "motion-flip",
+        "motion-shared-element",
+        "screen-transitions",
+      ],
     },
     {
       id: "spatial",
       title: "스크롤과 깊이",
       desc: "등장·진행·패럴랙스로 스크롤에 응답합니다.",
-      ids: ["motion-scroll-reveal", "motion-scroll-progress", "motion-parallax"],
+      ids: [
+        "motion-scroll-reveal",
+        "motion-scroll-progress",
+        "motion-parallax",
+        "motion-scroll-snap",
+        "motion-sticky-shrink",
+        "motion-scale-in",
+      ],
     },
     {
       id: "responses",
@@ -38,6 +52,8 @@ export default {
         "toggle-switch",
         "motion-card-tilt",
         "motion-swipe-stack",
+        "icon-morphs",
+        "motion-icon-toggles",
       ],
     },
     {
@@ -48,9 +64,11 @@ export default {
         "motion-svg-draw",
         "motion-counter",
         "motion-text-reveal",
+        "motion-typewriter",
         "motion-gradient",
         "motion-orbit",
         "motion-success-burst",
+        "motion-success-check",
       ],
     },
     {

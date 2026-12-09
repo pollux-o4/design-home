@@ -1,42 +1,18 @@
 (function () {
   function initDraggableSwitcher() {
-    const selectors = [
-      ".version-switcher",
-      ".version-switcher-bar",
-      ".version-switcher-box",
-      ".theme-switcher-deck",
-      ".top-switcher-bar",
-      "#switcher",
-      "#versionSwitcher",
-      ".theme-switcher",
-      ".switcher-bar",
-      ".version-deck",
-      '[class*="switcher"]',
-    ];
+    // Only the floating theme switcher may move; in-flow switchers stay put.
+    const control = document.querySelector("[data-theme-switcher]");
     let el = null;
-    for (const sel of selectors) {
-      const found = document.querySelector(sel);
-      if (found) {
-        const pos = getComputedStyle(found).position;
-        if (pos === "fixed" || pos === "absolute") {
-          el = found;
-          break;
-        }
+    for (let node = control; node && node !== document.body; node = node.parentElement) {
+      if (getComputedStyle(node).position === "fixed") {
+        el = node;
+        break;
       }
-    }
-    if (!el) {
-      const allFixed = Array.from(document.querySelectorAll("*")).filter((e) => {
-        const pos = getComputedStyle(e).position;
-        const z = parseInt(getComputedStyle(e).zIndex || 0);
-        return (pos === "fixed" || pos === "absolute") && z >= 90;
-      });
-      if (allFixed.length > 0) el = allFixed[0];
     }
     if (!el) return;
 
     // Visual Drag Indicator
     el.style.cursor = "grab";
-    el.style.zIndex = "99999";
     if (!el.querySelector(".drag-handle-hint")) {
       const hint = document.createElement("span");
       hint.className = "drag-handle-hint";

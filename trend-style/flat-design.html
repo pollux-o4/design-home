@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+    <title>Flat Analytics - SaaS Performance Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/css/trend-controls.css">
+    <link rel="stylesheet" href="assets/flat-design/styles.css">
+</head>
+<body data-theme="v1">
+
+    <!-- ==========================================================================
+         TOP-RIGHT FIXED VERSION SWITCHER (6 Flat Aesthetic Variations)
+         ========================================================================== -->
+    <div data-theme-switcher class="version-switcher" title="Switch Flat Design Theme Variant">
+        <label>Theme</label>
+        <button class="version-btn active" data-theme-value="v1" title="V1: Classic Swiss Flat">1</button>
+        <button class="version-btn" data-theme-value="v2" title="V2: Soft Pastel Flat">2</button>
+        <button class="version-btn" data-theme-value="v3" title="V3: Midnight Dark Flat">3</button>
+        <button class="version-btn" data-theme-value="v4" title="V4: High-Contrast Corporate Flat">4</button>
+        <button class="version-btn" data-theme-value="v5" title="V5: Geometric Memphis Block">5</button>
+        <button class="version-btn" data-theme-value="v6" title="V6: Nordic Minimal Mono">6</button>
+    </div>
+
+    <!-- ==========================================================================
+         MAIN APPLICATION LAYOUT
+         ========================================================================== -->
+    <div class="app-layout">
+        
+        <!-- SIDEBAR COMPONENT -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo-icon">F</div>
+                <div class="sidebar-logo-text">FLATLY</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Core Menu</div>
+
+                <!-- Accordion 1: Analytics -->
+                <div class="accordion-item open">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                            <span>Analytics</span>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                        <a href="#" class="subnav-link active">Performance Overview <span class="badge-flat">LIVE</span></a>
+                        <a href="#" class="subnav-link">Revenue Stream</a>
+                        <a href="#" class="subnav-link">Real-time Activity</a>
+                        <a href="#" class="subnav-link">Funnel Insights</a>
+                    </div>
+                </div>
+
+                <!-- Accordion 2: Reports -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            <span>Reports</span>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                        <a href="#" class="subnav-link">Executive Monthly</a>
+                        <a href="#" class="subnav-link">User Retention</a>
+                        <a href="#" class="subnav-link">Export CSV/PDF</a>
+                    </div>
+                </div>
+
+                <!-- Accordion 3: Team -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span>Team & Access</span>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                        <a href="#" class="subnav-link">Members List</a>
+                        <a href="#" class="subnav-link">Role Permissions</a>
+                        <a href="#" class="subnav-link">Audit Trail</a>
+                    </div>
+                </div>
+
+                <!-- Accordion 4: Settings -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <span>Settings</span>
+                        </div>
+                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                    <div class="accordion-body">
+                        <a href="#" class="subnav-link">General Settings</a>
+                        <a href="#" class="subnav-link">API Keys & Webhooks</a>
+                        <a href="#" class="subnav-link">Billing & Subscriptions</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="quota-card">
+                    <div class="quota-header">
+                        <span>Data Storage</span>
+                        <span>78.4 GB / 100 GB</span>
+                    </div>
+                    <div class="quota-bar">
+                        <div class="quota-fill"></div>
+                    </div>
+                </div>
+
+                <div class="toggle-wrapper">
+                    <span>Live Auto-Sync</span>
+                    <label class="switch">
+                        <input type="checkbox" checked onchange="toggleLiveSync(this)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <div class="main-wrapper">
+            
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" class="search-input" placeholder="Search analytics, queries, users...">
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <!-- Date Selector Dropdown -->
+                    <div class="dropdown" id="dateDropdown">
+                        <button class="dropdown-btn" onclick="toggleDropdown('dateDropdown')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span id="selectedDateLabel">This Month</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item" onclick="selectDateRange('Today')">Today</div>
+                            <div class="dropdown-item" onclick="selectDateRange('This Week')">This Week</div>
+                            <div class="dropdown-item" onclick="selectDateRange('This Month')">This Month</div>
+                            <div class="dropdown-item" onclick="selectDateRange('This Quarter')">This Quarter</div>
+                            <div class="dropdown-item" onclick="selectDateRange('Year to Date')">Year to Date</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Button -->
+                    <button class="btn-primary" onclick="openModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>+ New Project</span>
+                    </button>
+
+                    <!-- Profile Switcher Dropdown -->
+                    <div class="dropdown" id="profileDropdown">
+                        <button class="profile-btn" onclick="toggleDropdown('profileDropdown')">
+                            <div class="avatar">AM</div>
+                            <div class="profile-info">
+                                <div class="profile-name">Alex Morgan</div>
+                                <div class="profile-role">Pro Administrator</div>
+                            </div>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item"><strong>Alex Morgan (Pro)</strong></div>
+                            <div class="dropdown-item">Account Settings</div>
+                            <div class="dropdown-item">Team Workspace</div>
+                            <div class="dropdown-item">Billing Preferences</div>
+                            <div class="dropdown-item" style="color: var(--color-danger);">Sign Out</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN DASHBOARD CONTENT CONTAINER -->
+            <main class="dashboard-container" id="dashboardContent">
+                
+                <!-- Page Banner Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Executive Performance Overview</h1>
+                        <p class="page-subtitle">Real-time metric telemetry & campaign ROI analytics.</p>
+                    </div>
+
+                    <!-- Data Mode Tabs -->
+                    <div class="data-tabs">
+                        <button class="tab-btn active" onclick="switchDataTab('Overview', this)">Overview</button>
+                        <button class="tab-btn" onclick="switchDataTab('Daily', this)">Daily</button>
+                        <button class="tab-btn" onclick="switchDataTab('Weekly', this)">Weekly</button>
+                        <button class="tab-btn" onclick="switchDataTab('Monthly', this)">Monthly</button>
+                        <button class="tab-btn" onclick="switchDataTab('Real-Time', this)">Real-Time</button>
+                    </div>
+                </div>
+
+                <!-- DRAGGABLE KPI METRIC WIDGET GRID -->
+                <div class="widget-grid">
+                    
+                    <!-- KPI Card 1: Total Revenue -->
+                    <div class="col-3">
+                        <div class="flat-card draggable-card" draggable="true" ondragstart="handleDragStart(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" ondragend="handleDragEnd(event)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total Revenue</span>
+                                <div class="kpi-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-row">
+                                <div class="kpi-num" id="kpi-revenue" data-val="128450" data-prefix="$">$128,450</div>
+                                <span class="kpi-badge badge-up">↑ 14.2%</span>
+                            </div>
+                            <div class="kpi-subtext">vs. previous period</div>
+                            <div class="sparkline-container">
+                                <svg width="100%" height="36" viewBox="0 0 120 36">
+                                    <path d="M0,30 L20,24 L40,28 L60,14 L80,18 L100,6 L120,10" fill="none" stroke="var(--color-primary)" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI Card 2: Active Subscribers -->
+                    <div class="col-3">
+                        <div class="flat-card draggable-card" draggable="true" ondragstart="handleDragStart(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" ondragend="handleDragEnd(event)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Active Subscribers</span>
+                                <div class="kpi-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-row">
+                                <div class="kpi-num" id="kpi-users" data-val="24892">24,892</div>
+                                <span class="kpi-badge badge-up">↑ 8.7%</span>
+                            </div>
+                            <div class="kpi-subtext">+1,420 net expansion</div>
+                            <div class="sparkline-container">
+                                <svg width="100%" height="36" viewBox="0 0 120 36">
+                                    <path d="M0,28 L20,26 L40,18 L60,22 L80,12 L100,14 L120,4" fill="none" stroke="var(--color-success)" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI Card 3: Avg Order Value -->
+                    <div class="col-3">
+                        <div class="flat-card draggable-card" draggable="true" ondragstart="handleDragStart(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" ondragend="handleDragEnd(event)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Avg Order Value</span>
+                                <div class="kpi-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-row">
+                                <div class="kpi-num" id="kpi-aov" data-val="482.1" data-prefix="$">$482.10</div>
+                                <span class="kpi-badge badge-up">↑ 3.5%</span>
+                            </div>
+                            <div class="kpi-subtext">Optimized pricing tiers</div>
+                            <div class="sparkline-container">
+                                <svg width="100%" height="36" viewBox="0 0 120 36">
+                                    <path d="M0,20 L20,15 L40,22 L60,18 L80,25 L100,12 L120,8" fill="none" stroke="var(--color-info)" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI Card 4: Conversion Rate -->
+                    <div class="col-3">
+                        <div class="flat-card draggable-card" draggable="true" ondragstart="handleDragStart(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" ondragend="handleDragEnd(event)">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Conversion Rate</span>
+                                <div class="kpi-icon-box">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-value-row">
+                                <div class="kpi-num" id="kpi-conv" data-val="4.38" data-suffix="%">4.38%</div>
+                                <span class="kpi-badge badge-down">↓ 0.4%</span>
+                            </div>
+                            <div class="kpi-subtext">Checkout funnel friction</div>
+                            <div class="sparkline-container">
+                                <svg width="100%" height="36" viewBox="0 0 120 36">
+                                    <path d="M0,10 L20,14 L40,12 L60,20 L80,18 L100,28 L120,24" fill="none" stroke="var(--color-warning)" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE SVG CHARTS SECTION -->
+                <div class="widget-grid">
+                    
+                    <!-- Main Line Chart Widget -->
+                    <div class="col-8">
+                        <div class="flat-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                                    <span>Revenue vs. Target Performance</span>
+                                </div>
+                                <div class="card-tools">
+                                    <button class="tool-btn" title="Refresh Chart Data" onclick="refreshChartData()">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="chart-svg-container" id="lineChartContainer">
+                                <div class="chart-tooltip" id="chartTooltip">Jan: $45,000</div>
+                                <svg class="interactive-chart" id="mainSvgChart" viewBox="0 0 600 240" onmousemove="handleChartMouseMove(event)" onmouseleave="handleChartMouseLeave()">
+                                    <!-- Grid Lines -->
+                                    <line class="chart-grid-line" x1="40" y1="40" x2="580" y2="40"/>
+                                    <line class="chart-grid-line" x1="40" y1="90" x2="580" y2="90"/>
+                                    <line class="chart-grid-line" x1="40" y1="140" x2="580" y2="140"/>
+                                    <line class="chart-grid-line" x1="40" y1="190" x2="580" y2="190"/>
+
+                                    <!-- Guide Line -->
+                                    <line class="chart-guide-line" id="chartGuide" x1="0" y1="20" x2="0" y2="200"/>
+
+                                    <!-- Primary Path -->
+                                    <path class="chart-path-main" id="chartPath1" d="M 40 160 L 130 110 L 220 130 L 310 70 L 400 90 L 490 45 L 580 60"/>
+                                    
+                                    <!-- Secondary Target Path -->
+                                    <path class="chart-path-sec" id="chartPath2" d="M 40 170 L 130 140 L 220 120 L 310 100 L 400 80 L 490 70 L 580 50"/>
+
+                                    <!-- Interactive Data Nodes -->
+                                    <g id="chartNodes">
+                                        <circle class="chart-node" cx="40" cy="160" data-month="Jan" data-val="$42,000"/>
+                                        <circle class="chart-node" cx="130" cy="110" data-month="Feb" data-val="$68,400"/>
+                                        <circle class="chart-node" cx="220" cy="130" data-month="Mar" data-val="$59,100"/>
+                                        <circle class="chart-node" cx="310" cy="70" data-month="Apr" data-val="$94,200"/>
+                                        <circle class="chart-node" cx="400" cy="90" data-month="May" data-val="$82,000"/>
+                                        <circle class="chart-node" cx="490" cy="45" data-month="Jun" data-val="$118,500"/>
+                                        <circle class="chart-node" cx="580" cy="60" data-month="Jul" data-val="$109,800"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Donut / Channel Progress Widget -->
+                    <div class="col-4">
+                        <div class="flat-card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+                                    <span>Acquisition Channels</span>
+                                </div>
+                            </div>
+
+                            <div class="channel-list">
+                                <div class="channel-item">
+                                    <div class="channel-info">
+                                        <span>Direct Search</span>
+                                        <span>42%</span>
+                                    </div>
+                                    <div class="channel-bar-bg">
+                                        <div class="channel-bar-fill" style="width: 42%; background-color: var(--color-primary);"></div>
+                                    </div>
+                                </div>
+
+                                <div class="channel-item">
+                                    <div class="channel-info">
+                                        <span>Organic Referral</span>
+                                        <span>28%</span>
+                                    </div>
+                                    <div class="channel-bar-bg">
+                                        <div class="channel-bar-fill" style="width: 28%; background-color: var(--color-success);"></div>
+                                    </div>
+                                </div>
+
+                                <div class="channel-item">
+                                    <div class="channel-info">
+                                        <span>Paid Campaigns</span>
+                                        <span>18%</span>
+                                    </div>
+                                    <div class="channel-bar-bg">
+                                        <div class="channel-bar-fill" style="width: 18%; background-color: var(--color-warning);"></div>
+                                    </div>
+                                </div>
+
+                                <div class="channel-item">
+                                    <div class="channel-info">
+                                        <span>Social Media</span>
+                                        <span>12%</span>
+                                    </div>
+                                    <div class="channel-bar-bg">
+                                        <div class="channel-bar-fill" style="width: 12%; background-color: var(--color-info);"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECONDARY SECTION: DATA TABLE & ACTIVITY FEED -->
+                <div class="widget-grid">
+                    
+                    <!-- Table Widget -->
+                    <div class="col-8">
+                        <div class="flat-card">
+                            <div class="card-header">
+                                <div class="card-title">Top Active Projects & Campaigns</div>
+                                <span class="badge-flat">Updated 5m ago</span>
+                            </div>
+
+                            <div class="flat-table-wrapper">
+                                <table class="flat-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Project Name</th>
+                                            <th>Lead Owner</th>
+                                            <th>Budget</th>
+                                            <th>Conversions</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Quantum AI SaaS Launch</strong></td>
+                                            <td>Sarah Connor</td>
+                                            <td>$34,000</td>
+                                            <td>4,210</td>
+                                            <td><span class="status-pill active"><span class="status-dot"></span>Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Mobile App V2 Redesign</strong></td>
+                                            <td>Michael Scott</td>
+                                            <td>$18,500</td>
+                                            <td>1,840</td>
+                                            <td><span class="status-pill active"><span class="status-dot"></span>Active</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Enterprise Plan Onboarding</strong></td>
+                                            <td>Jim Halpert</td>
+                                            <td>$42,000</td>
+                                            <td>950</td>
+                                            <td><span class="status-pill pending"><span class="status-dot"></span>Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>SEO Growth Sprint Q3</strong></td>
+                                            <td>Pam Beesly</td>
+                                            <td>$12,000</td>
+                                            <td>3,100</td>
+                                            <td><span class="status-pill paused"><span class="status-dot"></span>Paused</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Feed Widget -->
+                    <div class="col-4">
+                        <div class="flat-card">
+                            <div class="card-header">
+                                <div class="card-title">Recent System Activity</div>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.85rem;">
+                                <div style="display: flex; gap: 10px; align-items: flex-start;">
+                                    <div class="avatar" style="width: 28px; height: 28px; font-size: 0.75rem;">SC</div>
+                                    <div>
+                                        <div><strong>Sarah C.</strong> created new report <em>Q3 Forecast</em></div>
+                                        <div style="font-size: 0.7rem; color: var(--text-muted);">10 minutes ago</div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; gap: 10px; align-items: flex-start;">
+                                    <div class="avatar" style="width: 28px; height: 28px; font-size: 0.75rem; background-color: var(--color-success);">JH</div>
+                                    <div>
+                                        <div><strong>Jim H.</strong> upgraded plan to <em>Enterprise Tier</em></div>
+                                        <div style="font-size: 0.7rem; color: var(--text-muted);">45 minutes ago</div>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; gap: 10px; align-items: flex-start;">
+                                    <div class="avatar" style="width: 28px; height: 28px; font-size: 0.75rem; background-color: var(--color-warning);">MS</div>
+                                    <div>
+                                        <div><strong>System Alert:</strong> API Rate limit reached on endpoint</div>
+                                        <div style="font-size: 0.7rem; color: var(--text-muted);">2 hours ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL / SLIDE-OVER POPUP ("+ New Project")
+         ========================================================================== -->
+    <div class="modal-backdrop" id="projectModal">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Analytics Project</h3>
+                <button class="tool-btn" onclick="closeModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <form onsubmit="handleCreateProject(event)">
+                <div class="form-group">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-input" placeholder="e.g. Q4 Mobile Conversion Funnel" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Revenue Metric</label>
+                    <input type="text" class="form-input" placeholder="$50,000" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Lead Manager</label>
+                    <select class="form-select">
+                        <option>Alex Morgan (Pro)</option>
+                        <option>Sarah Connor</option>
+                        <option>Jim Halpert</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         VANILLA JAVASCRIPT LOGIC
+         ========================================================================== -->
+    <script src="../shared/js/dashboard-kit.js"></script>
+<!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="../shared/js/count-up.js"></script>
+<script src="assets/flat-design/01-controls.js"></script>
+<script src="assets/flat-design/02-metrics.js"></script>
+<script src="assets/flat-design/03-workspace.js"></script>
+<script src="assets/flat-design/04-modal.js"></script>
+
+<!-- Draggable Theme Switcher Script -->
+<script src="../shared/js/draggable-switcher.js"></script>
+
+</body>
+</html>

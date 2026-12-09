@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+  <title>Cybercore — Liquid Chrome &amp; Digital Identity</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/cybercore/cybercore.css">
+</head>
+<body data-theme="silver">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Cybercore finish">
+    <span class="vs-label">Alloy</span>
+    <button class="version-btn" data-theme-value="silver">Silver</button>
+    <button class="version-btn" data-theme-value="cobalt">Cobalt</button>
+    <button class="version-btn" data-theme-value="obsidian">Obsidian</button>
+  </div>
+
+  <header class="cc-nav">
+    <a class="cc-brand" href="#poster">alloy // <span>32</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Matrix</a></li>
+        <li><a href="#telemetry">Telemetry</a></li>
+        <li><a href="#mint">Mint</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cc-poster" id="poster" aria-labelledby="cc-title">
+      <div class="cc-aura" aria-hidden="true"></div>
+      <div class="cc-grid-bg" aria-hidden="true"></div>
+      <div class="cc-pixelsort cc-pixelsort-top" aria-hidden="true"></div>
+      <div class="cc-pixelsort cc-pixelsort-bottom" aria-hidden="true"></div>
+
+      <div class="cc-micro-cols">
+        <div>
+          <p class="cc-micro-hd">ALLOY // SPEC-04</p>
+          <p class="cc-micro-copy">LIQUID METAL SURFACE &middot; SPECULAR 0.94 &middot; REFRACTION 1.33</p>
+        </div>
+        <div class="cc-identity-box">
+          <div class="cc-ring-wrap" aria-hidden="true">
+            <svg class="cc-scan-ring" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="32" cy="32" r="17" fill="none" stroke="var(--chrome-hi)" stroke-width="1.5" stroke-dasharray="18 8" />
+            </svg>
+          </div>
+          <div>
+            <p class="cc-micro-hd" id="cc-node">LOADING IDENTITY // 64%</p>
+            <div class="cc-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Identity load progress">
+              <span class="cc-progress-fill"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="cc-blob" viewBox="0 0 800 480" role="img" aria-label="Liquid chrome metallic blob">
+        <defs>
+          <linearGradient id="cc-chrome-1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--chrome-hi)" />
+            <stop offset="32%" stop-color="var(--chrome-mid)" />
+            <stop offset="52%" stop-color="var(--chrome-dark)" />
+            <stop offset="76%" stop-color="var(--chrome-hi)" />
+            <stop offset="100%" stop-color="var(--chrome-mid)" />
+          </linearGradient>
+          <linearGradient id="cc-chrome-2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+            <stop offset="45%" stop-color="var(--accent)" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="var(--chrome-dark)" stop-opacity="0.85" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#cc-chrome-1)" d="M120 220 C85 110 210 38 330 78 C430 112 520 34 645 96 C755 150 742 308 625 362 C525 408 430 356 340 398 C225 452 155 330 120 220 Z" />
+        <path fill="url(#cc-chrome-2)" opacity="0.65" d="M195 190 C175 130 265 92 340 126 C410 158 495 104 575 152 C645 194 622 290 545 318 C470 345 395 292 315 322 C240 350 212 245 195 190 Z" />
+        <ellipse cx="265" cy="145" rx="68" ry="18" transform="rotate(-18 265 145)" fill="#ffffff" opacity="0.65" />
+        <ellipse cx="560" cy="270" rx="46" ry="14" transform="rotate(24 560 270)" fill="#ffffff" opacity="0.45" />
+      </svg>
+
+      <h1 class="cc-headline" id="cc-title" data-text="cybercore">
+        <span class="cc-rgb-r" aria-hidden="true">cybercore</span>
+        <span class="cc-rgb-b" aria-hidden="true">cybercore</span>
+        <span class="cc-rgb-main">cybercore</span>
+      </h1>
+
+      <aside class="cc-confession" aria-label="Identity terminal log">
+        <p class="cc-micro-hd">[IDENTITY_BUFFER // TRACE]</p>
+        <p class="cc-term-line">&gt; signal_check: self_state_mismatch</p>
+        <p class="cc-term-line">&gt; memory_thread: drifting_in_mesh</p>
+        <p class="cc-term-line">&gt; recovery: chrome_shell_active</p>
+      </aside>
+
+      <div class="cc-bottom-bar">
+        <svg class="cc-qr" viewBox="0 0 84 84" role="img" aria-label="Matrix QR code">
+          <rect width="84" height="84" fill="var(--surface)" />
+          <g fill="var(--ink)">
+            <path d="M6 6 H30 V30 H6 Z M12 12 V24 H24 V12 Z M16 16 H20 V20 H16 Z" />
+            <path d="M54 6 H78 V30 H54 Z M60 12 V24 H72 V12 Z M64 16 H68 V20 H64 Z" />
+            <path d="M6 54 H30 V78 H6 Z M12 60 V72 H24 V60 Z M16 64 H20 V68 H16 Z" />
+            <rect x="36" y="8" width="6" height="6" /><rect x="44" y="16" width="6" height="12" />
+            <rect x="36" y="36" width="12" height="12" /><rect x="54" y="38" width="8" height="6" />
+            <rect x="68" y="42" width="10" height="10" /><rect x="38" y="58" width="14" height="6" />
+            <rect x="58" y="58" width="8" height="18" /><rect x="70" y="64" width="8" height="14" />
+          </g>
+        </svg>
+        <p class="cc-band">LIQUID CHROME MATRIX &middot; LOADING IDENTITY &middot; 2000/2026</p>
+        <button class="cc-btn" id="cc-cycle-btn" type="button">Scan Identity</button>
+      </div>
+    </section>
+
+    <section class="cc-ui" id="telemetry" aria-label="Alloy telemetry and mint">
+      <article class="cc-card">
+        <p class="cc-micro-hd">SURFACE // 01</p>
+        <h2>Specular Chrome</h2>
+        <p>Stretched lowercase display type with RGB-split glitch, liquid chrome geometry, and identity-buffer telemetry.</p>
+        <p class="cc-status" id="cc-status" role="status" aria-live="polite">MESH: READY</p>
+      </article>
+
+      <form class="cc-form" id="mint" aria-labelledby="cc-form-h">
+        <h2 id="cc-form-h">Register Alloy Token</h2>
+        <label for="cc-id">Matrix Handle</label>
+        <input id="cc-id" name="id" placeholder="alloy-32-x" required>
+        <label for="cc-finish">Finish</label>
+        <select id="cc-finish" name="finish">
+          <option>Mercury Silver</option>
+          <option>Cobalt Anodized</option>
+        </select>
+        <button class="cc-btn" type="submit">Compile Token</button>
+        <p class="cc-status" id="cc-form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="cc-foot">
+    <p>ALLOY // 32 &middot; CYBERCORE MATRIX POSTER</p>
+  </footer>
+
+<script src="../shared/js/theme-switcher.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/cybercore/cybercore.js"></script>
+</body>
+</html>

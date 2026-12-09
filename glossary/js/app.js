@@ -1,6 +1,4 @@
-import { motionDemos } from "./motion-demos.js";
-import { uxDemos } from "./ux-demos.js";
-import { createGlossary, categories } from "./catalog.js";
+import { createGlossary, createGlossarySource, categories } from "./catalog.js";
 import { readRoute, routeHref } from "./route.js";
 import { visual } from "./visual.js";
 import { mount } from "../../ui-components/js/samples/runtime.js";
@@ -8,12 +6,7 @@ import { localizeGlossary } from "./localization.js";
 import { renderGlossaryList } from "./list-view.js";
 
 const patterns = window.CanvasCatalog.create(window.ComponentModules);
-const catalog = {
-  find: (id) =>
-    motionDemos.find((item) => item.id === id) ||
-    uxDemos.find((item) => item.id === id) ||
-    patterns.find(id),
-};
+const catalog = createGlossarySource(patterns);
 const entries = createGlossary(catalog);
 const localization = localizeGlossary(entries, document.querySelector("#main-content"));
 const search = document.querySelector("#term-search");

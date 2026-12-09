@@ -1,3 +1,4 @@
+import { prefersReducedMotion, tween } from "./tween.js";
 import { createMotionController } from "./motion-controller.js";
 import { announce } from "./lifecycle.js";
 
@@ -13,32 +14,27 @@ export function svgDraw(root, scope) {
 }
 
 export function metricCounter(root, scope) {
-  const motion = createMotionController(root, scope);
   const metric = root.querySelector("[data-metric]");
   const summary = root.querySelector("[data-metric-summary]");
   const targets = [8420, 12000, 16480];
   let index = 0;
-  let frame = 0;
   let value = targets[0];
-  const cancel = () => cancelAnimationFrame(frame);
-  scope.own(cancel);
+  let cancel = () => {};
   scope.on(root.querySelector("[data-motion-play]"), "click", () => {
     cancel();
-    const from = value;
     const target = targets[(index = (index + 1) % targets.length)];
-    const start = performance.now();
     summary.textContent = `이번 달 ${target.toLocaleString("ko-KR")} 걸음`;
-    const tick = (now) => {
-      const progress =
-        motion.reduced() || document.hidden || root.closest("[hidden], [inert]")
-          ? 1
-          : Math.min(1, (now - start) / 1000);
-      value = Math.round(from + (target - from) * (1 - Math.pow(1 - progress, 3)));
-      metric.textContent = value.toLocaleString("ko-KR");
-      if (progress < 1) frame = requestAnimationFrame(tick);
-      else announce(root, `${target.toLocaleString("ko-KR")} 걸음으로 갱신되었습니다.`);
-    };
-    tick(start);
+    cancel = tween(scope, {
+      from: value,
+      to: target,
+      ms: 1000,
+      root,
+      step: (v) => {
+        value = Math.round(v);
+        metric.textContent = value.toLocaleString("ko-KR");
+      },
+      done: () => announce(root, `${target.toLocaleString("ko-KR")} 걸음으로 갱신되었습니다.`),
+    });
   });
 }
 
@@ -173,5 +169,78 @@ export function successBurst(root, scope) {
       );
     });
     announce(root, "작업이 완료되었습니다.");
+  });
+}
+
+export function typewriter(root, scope) {
+  const textEl = root.querySelector("[data-type-text]");
+  const full = textEl.getAttribute("data-full") || "";
+  let runId = 0;
+
+  scope.on(root.querySelector("[data-type-play]"), "click", () => {
+    runId += 1;
+    const currentRun = runId;
+    if (prefersReducedMotion()) {
+      textEl.textContent = full;
+      announce(root, "문장 표시가 완료되었습니다.");
+      return;
+    }
+    textEl.textContent = "";
+    let index = 0;
+    const step = () => {
+      if (currentRun !== runId) return;
+      if (index >= full.length) {
+        announce(root, "문장 입력이 완료되었습니다.");
+        return;
+      }
+      const ch = full[index++];
+      textEl.textContent += ch;
+      const delay = /[.,!?]/.test(ch) ? 140 : ch === " " ? 55 : 40;
+      scope.later(step, delay);
+    };
+    scope.later(step, 40);
+  });
+
+  scope.on(root.querySelector("[data-type-skip]"), "click", () => {
+    runId += 1;
+    textEl.textContent = full;
+    announce(root, "전체 문장을 표시했습니다.");
+  });
+}
+
+export function successCheck(root, scope) {
+  const button = root.querySelector("[data-check-button]");
+  const path = root.querySelector("[data-check-path]");
+  let busy = false;
+
+  scope.on(button, "click", () => {
+    if (busy) return;
+    busy = true;
+    const reduced = prefersReducedMotion();
+    button.setAttribute("aria-busy", "true");
+    button.dataset.state = "loading";
+    announce(root, "저장 중입니다.");
+
+    scope.later(
+      () => {
+        button.removeAttribute("aria-busy");
+        button.dataset.state = "done";
+        if (!reduced) {
+          path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+            duration: 360,
+            easing: "ease-out",
+            fill: "forwards",
+          });
+        }
+        announce(root, "저장이 완료되었습니다.");
+
+        scope.later(() => {
+          delete button.dataset.state;
+          busy = false;
+          announce(root, "저장하기 준비됨");
+        }, 1600);
+      },
+      reduced ? 120 : 700,
+    );
   });
 }
