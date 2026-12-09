@@ -15,6 +15,7 @@ export default {
         "stepper",
         "slider-range",
         "date-picker",
+        "date-pickers",
         "file-uploader",
         "password-field",
       ],
@@ -60,6 +61,18 @@ export default {
       title: "표와 계층",
       desc: "행과 열로 비교하고, 정렬하거나 계층을 탐색합니다.",
       ids: ["data-table", "data-sort-table", "data-tree", "view-switcher"],
+    },
+    {
+      id: "flows",
+      title: "첫 실행과 로그인 흐름",
+      desc: "앱을 처음 열 때부터 권한 요청, 로그인까지 이어지는 여러 단계의 흐름.",
+      ids: ["first-run-flow", "permission-flow", "login-methods"],
+    },
+    {
+      id: "variants",
+      title: "같은 부품, 다른 모양",
+      desc: "검색·탭·카드처럼 자주 쓰는 부품의 변형을 한자리에서 비교.",
+      ids: ["search-patterns", "tab-variants", "card-variants"],
     },
   ],
 };

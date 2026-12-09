@@ -1,8 +1,16 @@
 // Single source for component categories: validation, search words and list grouping derive from it.
 // Declaration order is the display order.
 const definitions = [
-  { id: "inputs-and-controls", label: "입력과 조작", aliases: ["입력", "조작", "폼", "input"] },
-  { id: "popups-and-layers", label: "팝업과 레이어", aliases: ["팝업", "레이어", "popup"] },
+  {
+    id: "inputs-and-controls",
+    label: "입력과 조작",
+    aliases: ["입력", "조작", "폼", "input"],
+  },
+  {
+    id: "popups-and-layers",
+    label: "팝업과 레이어",
+    aliases: ["팝업", "레이어", "popup"],
+  },
   {
     id: "notifications-and-feedback",
     label: "알림과 피드백",
@@ -65,6 +73,21 @@ const definitions = [
     aliases: ["목업", "히어로", "위젯", "화면 상태", "mockup", "hero", "widget"],
   },
   {
+    id: "flows",
+    label: "흐름과 인증",
+    aliases: [
+      "온보딩",
+      "첫 실행",
+      "권한",
+      "로그인",
+      "인증",
+      "onboarding",
+      "permission",
+      "login",
+      "sign in",
+    ],
+  },
+  {
     id: "typography",
     label: "타이포그래피",
     aliases: ["타이포", "서체", "글꼴", "행간", "자간", "typography", "type", "font"],
@@ -75,7 +98,11 @@ const CATEGORIES = Object.freeze(
   Object.fromEntries(
     definitions.map((category, order) => [
       category.id,
-      Object.freeze({ ...category, order, aliases: Object.freeze(category.aliases) }),
+      Object.freeze({
+        ...category,
+        order,
+        aliases: Object.freeze(category.aliases),
+      }),
     ]),
   ),
 );

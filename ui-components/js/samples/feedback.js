@@ -103,6 +103,42 @@ export function progress(root, scope) {
     announce(root, "업로드 중…");
     update(0);
   });
+
+  const checkSummary = root.querySelector("[data-checklist-summary]");
+  const checkItems = [...root.querySelectorAll("[data-check-item]")];
+  scope.on(root, "click", (event) => {
+    const item = event.target.closest("[data-check-item]");
+    if (!item) return;
+    item.setAttribute("aria-pressed", String(item.getAttribute("aria-pressed") !== "true"));
+    const done = checkItems.filter((b) => b.getAttribute("aria-pressed") === "true").length;
+    const text = `${done}/${checkItems.length} 완료`;
+    if (checkSummary) checkSummary.textContent = text;
+    announce(root, text);
+  });
+
+  const timerBtn = root.querySelector("[data-timer-start]");
+  const timerLabel = root.querySelector("[data-time-left]");
+  const timerBar = root.querySelector("[data-timer-bar]");
+  let timerId;
+  if (timerBtn && timerLabel && timerBar) {
+    scope.on(timerBtn, "click", () => {
+      clearInterval(timerId);
+      let left = 5;
+      timerLabel.textContent = `${left}초 남음`;
+      timerBar.value = left;
+      timerBtn.disabled = true;
+      timerId = scope.every(() => {
+        left = Math.max(0, left - 1);
+        timerLabel.textContent = `${left}초 남음`;
+        timerBar.value = left;
+        if (left === 0) {
+          clearInterval(timerId);
+          timerBtn.disabled = false;
+          announce(root, "타이머가 완료되었습니다.");
+        }
+      }, 150);
+    });
+  }
 }
 export function buttonStates(root, scope) {
   const target = root.querySelector("[data-state-target]");

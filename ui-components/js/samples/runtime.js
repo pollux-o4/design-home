@@ -20,6 +20,9 @@ import * as commerce from "./commerce.js";
 import * as aiInterface from "./ai-interface.js";
 import * as dataViz from "./data-viz.js";
 import * as typography from "./typography.js";
+import * as datePickers from "./date-pickers.js";
+import * as flows from "./flows.js";
+import * as galleries from "./galleries.js";
 import * as mockScreens from "./mock-screens.js";
 import * as pointerEffects from "./pointer-effects.js";
 import * as transitions from "./transitions.js";
@@ -52,6 +55,9 @@ const strategies = {
   ...transitions,
   ...pointerEffects,
   ...mockScreens,
+  ...datePickers,
+  ...flows,
+  ...galleries,
   ...cognitiveBiases,
   ...gestures,
   ...screenNavigation,

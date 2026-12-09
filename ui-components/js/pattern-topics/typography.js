@@ -24,5 +24,11 @@ export default {
       desc: "글꼴 조합, 한글 어절 줄바꿈, 제목 균형 배치를 확인합니다.",
       ids: ["type-pairing", "type-korean", "type-wrap"],
     },
+    {
+      id: "display-styles",
+      title: "표현 글자 스타일",
+      desc: "굵고 둥근 글자부터 픽셀 글자까지, 제목에 성격을 입히는 스타일.",
+      ids: ["type-styles"],
+    },
   ],
 };

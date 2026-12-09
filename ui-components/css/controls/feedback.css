@@ -393,3 +393,44 @@
   background: var(--ui-soft);
   color: var(--ui-secondary);
 }
+
+.ui-progress-checklist[hidden],
+.ui-progress-timer[hidden] {
+  display: none;
+}
+
+.ui-progress-checklist,
+.ui-progress-timer {
+  display: grid;
+  gap: 8px;
+}
+
+.ui-checklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.ui-check-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ui-check-item[aria-pressed="true"] {
+  background: var(--ui-success-soft);
+  border-color: var(--ui-success);
+}
+
+.ui-check-item:focus-visible {
+  outline: 2px solid var(--ui-blue);
+  outline-offset: 2px;
+}

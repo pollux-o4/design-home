@@ -25,6 +25,9 @@
 @import url("./controls/transitions.css");
 @import url("./controls/pointer-effects.css");
 @import url("./controls/mock-screens.css");
+@import url("./controls/date-pickers.css");
+@import url("./controls/flows.css");
+@import url("./controls/galleries.css");
 @import url("./controls/cognitive-biases.css");
 @import url("./controls/gestures.css");
 @import url("./controls/screen-navigation.css");
