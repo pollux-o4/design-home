@@ -51,6 +51,8 @@
 }
 
 .dp-cal-title {
+  word-break: keep-all;
+  text-align: center;
   font-size: 0.9375rem;
   color: var(--ui-text);
 }
@@ -73,6 +75,8 @@
 }
 
 .dp-nav {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 5px 10px;
   font-size: 0.8125rem;
 }

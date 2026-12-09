@@ -1,5 +1,7 @@
 /* Galleries: 9-variant layouts for search, tabs, cards, and type styles. */
 .gl-wrap {
+  /* Korean words and prices such as 189,000원 break between words, never inside one. */
+  word-break: keep-all;
   display: grid;
   gap: 12px;
   width: 100%;
@@ -84,9 +86,10 @@
 }
 .gl-item {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 2px 8px;
   padding: 8px 10px;
   border-radius: 8px;
   background: var(--ui-soft);
@@ -99,6 +102,7 @@
   border-radius: 3px;
 }
 .gl-meta {
+  margin-left: auto;
   font-size: 0.75rem;
   color: var(--ui-secondary);
   white-space: nowrap;
@@ -143,6 +147,12 @@
   display: flex;
   gap: 4px;
   min-width: 0;
+  /* Any style may outgrow a narrow card; the list scrolls instead of the page. */
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.gl-tablist .gl-tab {
+  flex: 0 0 auto;
 }
 .gl-tab {
   display: inline-flex;
@@ -186,14 +196,11 @@
   box-shadow: 0 1px 2px var(--ui-subtle);
 }
 .gl-tablist--scroll {
-  overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
   padding-bottom: 4px;
 }
 .gl-tablist--scroll .gl-tab {
   scroll-snap-align: start;
-  flex: 0 0 auto;
   background: var(--ui-soft);
 }
 .gl-tablist--scroll .gl-tab[aria-selected="true"] {
