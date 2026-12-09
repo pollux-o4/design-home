@@ -81,4 +81,9 @@ export default {
   "glossary-motion-success-burst": "Celebrate completion with a short burst of particles.",
   "glossary-morph-action": "Transform a button through progress and completion states.",
   "glossary-morph-island": "Expand a small status indicator into an interactive control.",
+  "glossary-motion-typewriter": "Reveal characters one by one as if typed in real time.",
+  "glossary-motion-scroll-snap": "Align scrolling to the nearest item when motion settles.",
+  "glossary-motion-sticky-shrink": "Compact a pinned top header as the page scrolls.",
+  "glossary-motion-success-check": "Draw a crisp checkmark when an action completes.",
+  "glossary-bottom-sheet": "Slide a supporting panel up smoothly from the bottom edge.",
 };

@@ -41,7 +41,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     await page.locator("#category-ui").waitFor();
     assert.equal(await page.locator("#dh-global-nav [aria-current=page]").innerText(), "용어집");
     assert.equal(await page.locator(".category-toggle[aria-expanded=true]").count(), 0);
-    assert.equal(await page.locator("#term-count").innerText(), "82");
+    assert.equal(await page.locator("#term-count").innerText(), "87");
     await page.screenshot({ path: ".legacy-review/glossary-overview.png" });
     await page.locator("#category-ui").focus();
     await page.keyboard.press("Enter");
@@ -204,13 +204,13 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     assert.equal(await page.locator("[data-expand=control]").getAttribute("aria-expanded"), "true");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(base + "glossary/index.html#/motion");
-    assert.equal(await page.locator("#panel-motion .term-row").count(), 44);
+    assert.equal(await page.locator("#panel-motion .term-row").count(), 49);
     const sketches = await page
       .locator("#panel-motion .term-sketch svg")
       .evaluateAll((nodes) => nodes.map((node) => node.innerHTML.trim()));
-    assert.equal(sketches.length, 44);
+    assert.equal(sketches.length, 49);
     assert.ok(sketches.every(Boolean), "Each motion term needs a diagram");
-    assert.equal(new Set(sketches).size, 44, "Different motions need distinguishable diagrams");
+    assert.equal(new Set(sketches).size, 49, "Different motions need distinguishable diagrams");
     assert.equal(await page.locator(".expanded-row:visible").count(), 0);
     await page.screenshot({
       path: ".legacy-review/glossary-motion-list.png",
@@ -219,7 +219,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     const motionTerms = await page
       .locator("[data-expand]")
       .evaluateAll((nodes) => nodes.map((node) => node.dataset.expand));
-    assert.equal(motionTerms.length, 44);
+    assert.equal(motionTerms.length, 49);
     for (const id of motionTerms) {
       await page.locator(`[data-expand="${id}"]`).click();
       assert.equal(await page.locator(".expanded-row:visible .sample").count(), 1, id);
