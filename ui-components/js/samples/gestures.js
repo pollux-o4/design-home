@@ -1,5 +1,7 @@
 import { announce } from "./lifecycle.js";
-import { track } from "./pointer-track.js";
+import { createMotionController } from "./motion-controller.js";
+import { flip } from "./motion-presets.js";
+import { edgeSwipe, track } from "./pointer-track.js";
 import { bySampleId, replay as restart } from "./sample-kit.js";
 const strategies = {
   "gesture-tap"(root, scope) {
@@ -132,14 +134,13 @@ const strategies = {
       reset.hidden = false;
       announce(root, "가장자리 스와이프로 이전 화면에 돌아왔어요.");
     };
-    track(scope, front, {
-      // Only a press near the left edge counts, like the system back gesture.
-      start: (e) => e.clientX - front.getBoundingClientRect().left < 28,
-      move: (dx) => set(Math.max(0, dx)),
-      end: (dx) => {
+    edgeSwipe(scope, front, {
+      move: set,
+      back: () => {
         set(0);
-        if (dx > front.clientWidth * 0.35) back();
+        back();
       },
+      cancel: () => set(0),
     });
     scope.on(front, "keydown", (e) => e.key === "ArrowLeft" && back());
     scope.on(reset, "click", () => {
@@ -152,19 +153,13 @@ const strategies = {
     const list = root.querySelector("[data-drag]");
     const announceOrder = () =>
       announce(root, [...list.children].map((li, n) => `${n + 1}. ${li.textContent}`).join(" "));
-    // FLIP: measure, reorder, then animate siblings from their old position.
-    const flip = (mutate) => {
-      const before = new Map([...list.children].map((li) => [li, li.getBoundingClientRect().top]));
-      mutate();
-      for (const li of list.children) {
-        const dy = before.get(li) - li.getBoundingClientRect().top;
-        if (!dy || li.classList.contains("is-dragging")) continue;
-        li.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], {
-          duration: 220,
-          easing: "cubic-bezier(.22,1,.36,1)",
-        });
-      }
-    };
+    const motion = createMotionController(root, scope);
+    // Siblings slide from their old box; the dragged row follows the pointer instead.
+    const reorder = (mutate) =>
+      flip(motion, list.children, mutate, {
+        duration: 220,
+        skip: (li) => li.classList.contains("is-dragging"),
+      });
     for (const li of list.children) {
       let startTop = 0;
       track(scope, li, {
@@ -181,7 +176,7 @@ const strategies = {
           });
           if (target) {
             const after = target.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_PRECEDING;
-            flip(() => target[after ? "after" : "before"](li));
+            reorder(() => target[after ? "after" : "before"](li));
             li.style.setProperty("--y", `${startTop + dy - li.getBoundingClientRect().top}px`);
           }
         },
@@ -200,7 +195,7 @@ const strategies = {
               : null;
         if (!sibling) return;
         e.preventDefault();
-        flip(() => sibling[e.key === "ArrowUp" ? "before" : "after"](li));
+        reorder(() => sibling[e.key === "ArrowUp" ? "before" : "after"](li));
         li.focus();
         announceOrder();
       });

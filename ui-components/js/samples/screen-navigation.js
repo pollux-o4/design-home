@@ -1,5 +1,5 @@
 import { announce } from "./lifecycle.js";
-import { track } from "./pointer-track.js";
+import { edgeSwipe } from "./pointer-track.js";
 // Scroll direction shared by the header and the floating button: one rAF read per frame.
 function onScrollDirection(scope, scroller, handler) {
   let last = scroller.scrollTop,
@@ -89,10 +89,9 @@ export function navBack(root, scope) {
     back("뒤로 버튼으로 목록에 돌아왔어요."),
   );
   scope.on(root, "keydown", (e) => e.key === "Escape" && back("Esc로 목록에 돌아왔어요."));
-  track(scope, detail, {
-    start: (e) => e.clientX - detail.getBoundingClientRect().left < 28,
-    move: (dx) => set(Math.max(0, dx)),
-    end: (dx) =>
-      dx > detail.clientWidth * 0.35 ? back("가장자리 스와이프로 목록에 돌아왔어요.") : set(0),
+  edgeSwipe(scope, detail, {
+    move: set,
+    back: () => back("가장자리 스와이프로 목록에 돌아왔어요."),
+    cancel: () => set(0),
   });
 }

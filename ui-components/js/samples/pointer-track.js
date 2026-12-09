@@ -22,3 +22,11 @@ export function track(scope, el, { start, move, end }) {
   scope.on(el, "pointerup", finish);
   scope.on(el, "pointercancel", finish);
 }
+// System back gesture: a press within `edge` px of the left side that travels past `ratio` of the width goes back.
+export function edgeSwipe(scope, el, { move, back, cancel, edge = 28, ratio = 0.35 }) {
+  track(scope, el, {
+    start: (event) => event.clientX - el.getBoundingClientRect().left < edge,
+    move: (dx) => move(Math.max(0, dx)),
+    end: (dx) => (dx > el.clientWidth * ratio ? back() : cancel()),
+  });
+}
