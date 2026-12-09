@@ -22,3 +22,17 @@ test("ui tokens used in CSS are declared", () => {
   );
   assert.deepEqual([...new Set(missing)], []);
 });
+// --ui-hover is a hover text color that turns light in dark mode; as a fill it glares. Inverted fills use --ui-text on purpose.
+const foregroundOnly = ["--ui-hover"];
+test("hover text color is never used as a fill", () => {
+  const css = [...files("ui-components/css"), ...files("shared")].map((f) => [
+    f,
+    readFileSync(f, "utf8"),
+  ]);
+  const misuse = css.flatMap(([f, s]) =>
+    [...s.matchAll(/background(?:-color)?\s*:\s*var\((--ui-[\w-]+)\)\s*;/g)]
+      .filter((m) => foregroundOnly.includes(m[1]))
+      .map((m) => `${f}: background ${m[1]}`),
+  );
+  assert.deepEqual(misuse, []);
+});

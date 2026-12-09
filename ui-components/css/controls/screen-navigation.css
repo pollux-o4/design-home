@@ -49,7 +49,7 @@
   transition: background 0.2s;
 }
 .sn-link:hover {
-  background: var(--ui-hover);
+  background: var(--ui-subtle);
 }
 /* Sticky header */
 .sn-header {
