@@ -44,6 +44,11 @@ const definitions = [
     label: "데이터 시각화",
     aliases: ["차트", "그래프", "시각화", "대시보드", "chart", "graph", "data visualization"],
   },
+  {
+    id: "typography",
+    label: "타이포그래피",
+    aliases: ["타이포", "서체", "글꼴", "행간", "자간", "typography", "type", "font"],
+  },
 ];
 
 const CATEGORIES = Object.freeze(
