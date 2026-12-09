@@ -16,11 +16,16 @@ const TAB_MESSAGES = [
 
 function setupTabs(root, scope) {
   let activeIndex = 0;
+  // Every style renders up front, so the lists are read once; a selection touches only cached nodes.
+  const lists = [...root.querySelectorAll('[role="tablist"]')].map((list) => ({
+    list,
+    tabs: [...list.querySelectorAll('[role="tab"]')],
+    panel: list.parentElement?.querySelector("[data-gl-tabpanel]"),
+  }));
 
   function syncTabs(index, focusList = null) {
     activeIndex = index;
-    for (const list of root.querySelectorAll('[role="tablist"]')) {
-      const tabs = [...list.querySelectorAll('[role="tab"]')];
+    for (const { list, tabs, panel } of lists) {
       const clamped = Math.min(index, tabs.length - 1);
       tabs.forEach((tab, i) => {
         const on = i === clamped;
@@ -28,7 +33,6 @@ function setupTabs(root, scope) {
         tab.tabIndex = on ? 0 : -1;
         if (on && focusList === list) tab.focus();
       });
-      const panel = list.parentElement?.querySelector("[data-gl-tabpanel]");
       if (panel) panel.textContent = TAB_MESSAGES[clamped] ?? TAB_MESSAGES[0];
     }
   }
@@ -38,18 +42,17 @@ function setupTabs(root, scope) {
     if (!initial) announce(root, `${label} 탭 스타일`);
   });
 
-  scope.on(root, "click", (e) => {
-    const tab = e.target.closest('[role="tab"]');
-    if (!tab) return;
-    const idx = Number(tab.dataset.glTab);
-    syncTabs(idx);
-    announce(root, `${tab.textContent.trim()} 탭 선택`);
+  delegate(root, scope, {
+    '[role="tab"]': (tab) => {
+      syncTabs(Number(tab.dataset.glTab));
+      announce(root, `${tab.textContent.trim()} 탭 선택`);
+    },
   });
 
   scope.on(root, "keydown", (e) => {
     const list = e.target.closest('[role="tablist"]');
     if (!list) return;
-    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const { tabs } = lists.find((entry) => entry.list === list);
     const cur = tabs.indexOf(document.activeElement);
     if (cur === -1) return;
     const nextMap = {
@@ -176,12 +179,13 @@ function setupCards(root, scope) {
 
 function setupTypeStyles(root, scope) {
   const input = root.querySelector("#gl-type-input");
+  const samples = [...root.querySelectorAll("[data-gl-type-text]")];
   modeSwitch(root, scope, (_mode, { label, initial }) => {
     if (!initial) announce(root, `${label} 글자 스타일`);
   });
   scope.on(input, "input", () => {
     const text = input.value || "디자인 홈";
-    for (const el of root.querySelectorAll("[data-gl-type-text]")) {
+    for (const el of samples) {
       el.textContent = text;
     }
     announce(root, `견본 문구: ${text}`);
