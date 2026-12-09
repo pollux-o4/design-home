@@ -41,10 +41,17 @@ test("Pages under a prefix: Study card → guide → preview deep link → every
     assert.equal(downloaded.id, "material-design");
     assert.ok(downloaded.sourceFiles.every((file) => !Object.hasOwn(file, "absolutePath")));
     await page.getByRole("button", { name: "미리보기", exact: true }).click();
+    // The sample binds its controls on load; a click before that is lost, not delayed.
+    await page.waitForFunction(() => {
+      const frame = document.querySelector("#preview");
+      return (
+        frame.contentDocument?.readyState === "complete" &&
+        frame.contentWindow.location.href === frame.src
+      );
+    });
     await page.frameLocator("#preview").locator(".theme-btn").nth(1).click();
-    assert.match(
-      await page.frameLocator("#preview").locator("body").getAttribute("data-theme"),
-      /v2/,
+    await page.waitForFunction(() =>
+      /v2/.test(document.querySelector("#preview").contentDocument.body.dataset.theme ?? ""),
     );
     await page.reload();
     await page.locator("#title").filter({ hasText: "머티리얼 디자인" }).waitFor();
