@@ -118,6 +118,7 @@
         components: [
           define({
             id: "outside-app",
+            reference: "https://developer.apple.com/design/human-interface-guidelines/widgets",
             wide: true,
             title: "앱 밖에 뜨는 화면 9가지",
             term: "Outside-App Surfaces",
@@ -140,6 +141,7 @@
         components: [
           define({
             id: "web-hero",
+            reference: "https://www.w3.org/WAI/tutorials/page-structure/",
             wide: true,
             title: "웹 첫 화면 구성 9가지",
             term: "Web Hero Layouts",
@@ -162,6 +164,7 @@
         components: [
           define({
             id: "screen-states",
+            reference: "https://developer.apple.com/design/human-interface-guidelines/loading",
             title: "화면 상태 9가지",
             term: "Screen States",
             level: "basic",

@@ -135,6 +135,7 @@
       components: [
         define({
           id: "date-pickers",
+          reference: "https://developer.apple.com/design/human-interface-guidelines/pickers",
           title: "날짜 선택 9가지",
           term: "Date Pickers",
           level: "basic",
