@@ -29,7 +29,7 @@
 | m07  | `m07-content-variant-galleries.md` | 탭·카드·날짜·검색·진행 변형 갤러리(모드 스위치 재사용) | 약 30              | 완료 |
 | m08  | `m08-taxonomy-grouping.md`         | Patterns 주제 14→상위 분류 4~5개                       | —                  | 완료 |
 | m09  | `m09-glossary-library-sync.md`     | 용어집·라이브러리를 정의 데이터에서 파생               | —                  | 완료 |
-| m10  | `m10-verification.md`              | 계약 테스트·개수 파생·시각 검사                        | —                  | 진행 |
+| m10  | `m10-verification.md`              | 계약 테스트·개수 파생·시각 검사                        | —                  | 완료 |
 | m11~ | 실태조사·파레토                    | hydrogen 실태조사 결과와 수정 전략                     | —                  | 완료 |
 
 ## 완료 조건
