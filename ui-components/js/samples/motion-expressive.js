@@ -1,6 +1,7 @@
 import { prefersReducedMotion, tween } from "./tween.js";
 import { createMotionController } from "./motion-controller.js";
 import { announce } from "./lifecycle.js";
+import { observeScroll } from "./scroll-effects.js";
 
 export function svgDraw(root, scope) {
   const motion = createMotionController(root, scope);
@@ -262,11 +263,27 @@ export function stickyShrink(root, scope) {
   const header = root.querySelector("[data-shrink-header]");
   let shrunk = false;
 
-  scope.on(scroller, "scroll", () => {
-    const next = scroller.scrollTop > 24;
-    if (next === shrunk) return;
-    shrunk = next;
-    header.classList.toggle("is-shrunk", shrunk);
+  observeScroll(scope, scroller, {
+    progress(_ratio, scrollTop) {
+      const next = scrollTop > 24;
+      if (next === shrunk) return;
+      shrunk = next;
+      header.classList.toggle("is-shrunk", shrunk);
+    },
+  });
+}
+
+export function scaleIn(root, scope) {
+  const scroller = root.querySelector("[data-scale-scroller]");
+  const cards = [...scroller.querySelectorAll("[data-reveal]")];
+  if (prefersReducedMotion()) {
+    cards.forEach((card) => card.classList.add("is-in"));
+    return;
+  }
+  observeScroll(scope, scroller, {
+    reveal(target, isIntersecting) {
+      if (isIntersecting) target.classList.add("is-in");
+    },
   });
 }
 

@@ -97,6 +97,17 @@
             status: true,
           }),
           define({
+            id: "motion-scale-in",
+            level: "basic",
+            title: "스케일 인",
+            term: "Scale In on Scroll",
+            desc: "스크롤 영역에 들어오는 카드가 축소 상태에서 원래 크기로 부드럽게 나타납니다.",
+            behavior: "scaleIn",
+            reference: "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+            html: `<div class="motion-stage expressive-stage expressive-scale"><div class="scale-scroller" data-scale-scroller tabindex="0" aria-label="스케일 인 카드 목록"><article class="scale-card" data-reveal><strong>01</strong><span>첫 번째 카드</span></article><article class="scale-card" data-reveal><strong>02</strong><span>두 번째 카드</span></article><article class="scale-card" data-reveal><strong>03</strong><span>세 번째 카드</span></article><article class="scale-card" data-reveal><strong>04</strong><span>네 번째 카드</span></article><article class="scale-card" data-reveal><strong>05</strong><span>다섯 번째 카드</span></article></div></div>`,
+            status: true,
+          }),
+          define({
             id: "motion-sticky-shrink",
             level: "basic",
             title: "스크롤 축소 헤더",
