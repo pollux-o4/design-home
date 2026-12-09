@@ -1573,6 +1573,7 @@ h1 {
 }
 .sk-search b {
   padding: 2px 6px;
+  color: var(--ui-text);
   border: 1.5px solid var(--ui-action);
   border-radius: 999px;
   font-size: 10px;

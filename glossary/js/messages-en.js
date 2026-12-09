@@ -405,6 +405,8 @@ export default {
   "날짜 입력 방식": "Date input type",
   날짜: "Date",
   시간: "Time",
+  체크리스트: "Checklist",
+  "남은 시간": "Time left",
   기간: "Range",
   "빠른 선택": "Quick pick",
   "배포 날짜": "Release date",
