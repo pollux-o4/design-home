@@ -30,3 +30,48 @@ export function edgeSwipe(scope, el, { move, back, cancel, edge = 28, ratio = 0.
     end: (dx) => (dx > el.clientWidth * ratio ? back() : cancel()),
   });
 }
+// Hover Observer: pointermove is coalesced to one frame and reported relative to a rect cached on enter.
+export function bindPointer(scope, el, { enter, move, leave } = {}) {
+  let rect = null;
+  let raf = 0;
+  let lastEvent = null;
+
+  const invalidate = () => {
+    rect = null;
+  };
+  const cancel = () => {
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    lastEvent = null;
+  };
+
+  scope.on(el, "pointerenter", () => {
+    rect = el.getBoundingClientRect();
+    enter?.(rect);
+  });
+
+  scope.on(el, "pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    lastEvent = event;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (!lastEvent) return;
+      if (!rect) rect = el.getBoundingClientRect();
+      const x = lastEvent.clientX - rect.left;
+      const y = lastEvent.clientY - rect.top;
+      move?.(x, y, rect);
+    });
+  });
+
+  scope.on(el, "pointerleave", () => {
+    cancel();
+    leave?.();
+  });
+
+  scope.on(window, "resize", invalidate);
+  scope.on(window, "scroll", invalidate);
+  scope.own(cancel);
+}

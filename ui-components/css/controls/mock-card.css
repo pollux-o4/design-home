@@ -59,3 +59,56 @@
 .mock-screen[hidden] {
   display: none;
 }
+
+.mock-phone[data-device="browser"] {
+  width: min(100%, 400px);
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  border-width: 2px;
+}
+.mock-phone[data-device="browser"]::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 26px;
+  border-radius: 0;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-border);
+  transform: none;
+}
+.mock-phone[data-device="browser"]::after {
+  content: "● ● ●";
+  position: absolute;
+  z-index: 4;
+  top: 5px;
+  left: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ui-secondary);
+}
+.mock-phone[data-device="browser"] .mock-screen {
+  padding: 32px 12px 12px;
+}
+
+.mock-phone[data-device="watch"] {
+  width: 150px;
+  aspect-ratio: 1 / 1.12;
+  border-radius: 34px;
+  border-width: 6px;
+}
+.mock-phone[data-device="watch"]::before {
+  display: none;
+}
+.mock-phone[data-device="watch"] .mock-screen {
+  padding: 12px;
+}
+
+.mock-phone[data-device="lock"] {
+  background: linear-gradient(160deg, var(--ui-text) 0%, var(--ui-action) 100%);
+  color: var(--ui-bg);
+}
+.mock-phone[data-device="lock"] .mock-screen {
+  background: transparent;
+  color: var(--ui-bg);
+}

@@ -10,6 +10,7 @@ export default {
       title: "진행과 복구",
       desc: "기다림·빈 상태·오류와 재시도.",
       ids: [
+        "screen-states",
         "skeleton-ui",
         "spinner",
         "progress-bar",

@@ -17,11 +17,14 @@
     behavior,
     level = "basic",
     status: withStatus = false,
+    wide = false,
     glossary,
     library,
   }) {
     const body = html.trim() + (withStatus ? status : "");
-    const markup = `<div class="sample" data-sample-id="${id}">${body}</div>`;
+    // Galleries compare many variants side by side; `wide` lifts the default sample width.
+    const size = wide ? ' data-size="wide"' : "";
+    const markup = `<div class="sample" data-sample-id="${id}"${size}>${body}</div>`;
     return {
       id,
       title,

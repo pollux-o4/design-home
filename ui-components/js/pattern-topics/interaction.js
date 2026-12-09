@@ -35,5 +35,11 @@ export default {
       desc: "짧은 메뉴에서 검색 가능한 명령 팔레트까지.",
       ids: ["popover", "interaction-command-palette"],
     },
+    {
+      id: "pointer",
+      title: "커서와 호버",
+      desc: "마우스를 올리거나 움직일 때 답하는 웹의 효과들.",
+      ids: ["cursor-effects", "hover-effects"],
+    },
   ],
 };

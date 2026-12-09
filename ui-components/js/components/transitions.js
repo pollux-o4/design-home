@@ -140,6 +140,7 @@
         components: [
           define({
             id: "screen-transitions",
+            wide: true,
             title: "화면 전환 9가지",
             term: "Screen Transitions",
             reference: transitionRef,
@@ -171,6 +172,7 @@
         components: [
           define({
             id: "icon-morphs",
+            wide: true,
             title: "아이콘 변신 9가지",
             term: "Icon Morphs",
             reference: waRef,

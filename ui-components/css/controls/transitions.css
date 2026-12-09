@@ -1,7 +1,4 @@
 /* Screen transitions: modes on one side, the phone on the other; stacks under 560px. */
-.sample:has(> .tr-layout) {
-  container-type: inline-size;
-}
 .tr-layout {
   display: grid;
   grid-template-columns: minmax(0, 200px) minmax(0, 1fr);

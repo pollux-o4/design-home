@@ -1,5 +1,6 @@
 import { announce } from "./lifecycle.js";
 import { createMotionController } from "./motion-controller.js";
+import { bindPointer } from "./pointer-track.js";
 import { observeScroll } from "./scroll-effects.js";
 
 export function spatialScrollReveal(root, scope) {
@@ -63,17 +64,14 @@ export function spatialCardTilt(root, scope) {
   const tilt = (x, y) => {
     card.style.transform = motion.reduced() ? "" : `rotateX(${y}deg) rotateY(${x}deg)`;
   };
-  scope.on(stage, "pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    pointerDriven = true;
-    const bounds = stage.getBoundingClientRect();
-    tilt(
-      ((event.clientX - bounds.left) / bounds.width - 0.5) * 18,
-      ((event.clientY - bounds.top) / bounds.height - 0.5) * -18,
-    );
-  });
-  scope.on(stage, "pointerleave", () => {
-    if (pointerDriven) tilt(0, 0);
+  bindPointer(scope, stage, {
+    move(x, y, bounds) {
+      pointerDriven = true;
+      tilt((x / bounds.width - 0.5) * 18, (y / bounds.height - 0.5) * -18);
+    },
+    leave() {
+      if (pointerDriven) tilt(0, 0);
+    },
   });
   scope.on(matchMedia("(prefers-reduced-motion: reduce)"), "change", (event) => {
     if (event.matches) tilt(0, 0);

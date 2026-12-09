@@ -49,5 +49,11 @@ export default {
         "nav-fab",
       ],
     },
+    {
+      id: "surfaces",
+      title: "첫 화면과 앱 밖 화면",
+      desc: "웹 첫 화면의 구성과 위젯·알림처럼 앱을 열지 않아도 보이는 화면.",
+      ids: ["web-hero", "outside-app"],
+    },
   ],
 };

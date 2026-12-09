@@ -19,6 +19,8 @@ import * as commerce from "./commerce.js";
 import * as aiInterface from "./ai-interface.js";
 import * as dataViz from "./data-viz.js";
 import * as typography from "./typography.js";
+import * as mockScreens from "./mock-screens.js";
+import * as pointerEffects from "./pointer-effects.js";
 import * as transitions from "./transitions.js";
 import * as cognitiveBiases from "./cognitive-biases.js";
 import * as gestures from "./gestures.js";
@@ -46,6 +48,8 @@ const strategies = {
   ...dataViz,
   ...typography,
   ...transitions,
+  ...pointerEffects,
+  ...mockScreens,
   ...cognitiveBiases,
   ...gestures,
   ...screenNavigation,
@@ -54,6 +58,7 @@ const strategies = {
 const active = new Map();
 export function mount(root, behavior) {
   const scope = createScope(root);
+  if (behavior && !strategies[behavior]) throw new Error(`Unknown sample behavior: ${behavior}`);
   const commands = behavior ? strategies[behavior](root, scope) : {};
   active.set(root.dataset.sampleId, { root, commands });
   scope.own(() => {
