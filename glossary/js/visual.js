@@ -30,6 +30,8 @@ const sketches = {
   sticky: '<span class="sk-phone sk-sticky"><b></b><i></i><i></i></span>',
   fab: '<span class="sk-phone sk-fab"><i></i><i></i><b>＋</b></span>',
   back: '<span class="sk-back"><b>‹</b><i></i></span>',
+  otp: '<span class="sk-otp"><b>4</b><b>2</b><b>7</b><i></i></span>',
+  search: '<span class="sk-search"><b>제주</b><i></i><i></i></span>',
   grid: '<span class="sk-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>',
   slider: '<span class="sk-slider"><i></i></span>',
   undo: '<span class="sk-undo">↶</span><i class="sk-line"></i><span class="sk-check">✓</span>',

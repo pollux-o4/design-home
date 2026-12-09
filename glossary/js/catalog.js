@@ -34,6 +34,12 @@ const ui = [
   ["data-sort-table", "table", "행과 열로 비교하고 기준에 따라 정렬합니다."],
   ["layout-grid", "grid", "화면을 열과 간격으로 나눠 배치합니다."],
   ["form-stepper", "steps", "긴 입력을 단계별로 나눠 진행합니다."],
+  ["permission-flow", "sheet", "기능을 쓰는 순간 이유를 먼저 설명하고 권한을 요청합니다."],
+  ["first-run-flow", "steps", "처음 실행할 때 소개·동의·설정을 짧은 단계로 안내합니다."],
+  ["login-methods", "otp", "인증번호·패스키·생체 인증 등 사용자를 확인하는 방식입니다."],
+  ["date-pickers", "grid", "달력·날짜 띠·휠로 날짜나 기간을 고릅니다."],
+  ["search-patterns", "search", "입력에 따라 결과를 바로 걸러 보여줍니다."],
+  ["screen-states", "empty", "불러오는 중·비어 있음·오류처럼 화면이 놓일 수 있는 상태입니다."],
 ];
 const uxPreviews = {
   visibility: "progress",

@@ -1548,3 +1548,37 @@ h1 {
   line-height: 16px;
   text-align: center;
 }
+
+.sk-otp {
+  display: flex;
+  gap: 4px;
+}
+.sk-otp b,
+.sk-otp i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 24px;
+  border: 1.5px solid var(--ui-border);
+  border-radius: 5px;
+  font-size: 11px;
+}
+.sk-otp i {
+  border-color: var(--ui-action);
+}
+.sk-search {
+  display: grid;
+  gap: 4px;
+  width: 84px;
+}
+.sk-search b {
+  padding: 2px 6px;
+  border: 1.5px solid var(--ui-action);
+  border-radius: 999px;
+  font-size: 10px;
+}
+.sk-search i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ui-border);
+}
