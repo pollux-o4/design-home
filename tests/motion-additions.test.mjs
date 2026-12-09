@@ -1,29 +1,8 @@
 // Contract for text, scroll and completion motions: each reacts to input, moves, and settles in reduced motion.
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-let browser, server, origin;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  origin = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((r) => server.close(r));
-});
-async function open(id, run, reducedMotion = "no-preference") {
-  const page = await browser.newPage({ reducedMotion });
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  try {
-    await page.goto(`${origin}/ui-components/index.html?view=specimen&component=${id}`);
-    await run(page, page.locator(`[data-sample-id="${id}"]`).first());
-  } finally {
-    await page.close();
-  }
-}
+import { useSampleHarness } from "./support/sample-harness.mjs";
+const { open } = useSampleHarness();
 
 test("typewriter types text progressively and skip shows it whole", () =>
   open("motion-typewriter", async (p, card) => {

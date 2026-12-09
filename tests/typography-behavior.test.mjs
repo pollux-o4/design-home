@@ -1,29 +1,8 @@
 // Contract for the Patterns "typography" topic: each control visibly changes the type it governs and explains the result.
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((r) => server.close(r));
-});
-async function open(id, run) {
-  const page = await browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  try {
-    await page.goto(`${base}?view=specimen&component=${id}`);
-    await run(page, page.locator(`[data-sample-id="${id}"]`).first());
-  } finally {
-    await page.close();
-  }
-}
+import { useSampleHarness } from "./support/sample-harness.mjs";
+const { open } = useSampleHarness();
 const style = (locator, prop) => locator.evaluate((e, p) => getComputedStyle(e)[p], prop);
 const status = (card) => card.locator("[data-status]").textContent();
 async function setRange(card, value) {

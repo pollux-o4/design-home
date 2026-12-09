@@ -1,29 +1,8 @@
 // Contract for the Patterns "ai-interface" topic: answer controls stream, stop, revise and stay accountable: every sample reacts to input, announces it and moves.
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((r) => server.close(r));
-});
-async function open(id, run) {
-  const page = await browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  try {
-    await page.goto(`${base}?view=specimen&component=${id}`);
-    await run(page);
-  } finally {
-    await page.close();
-  }
-}
+import { useSampleHarness } from "./support/sample-harness.mjs";
+const { open } = useSampleHarness();
 const len = (p, sel) => p.locator(sel).evaluate((e) => e.textContent.length);
 
 test("streaming reveals the answer progressively with a caret", () =>
@@ -107,16 +86,14 @@ test("edit prompt rewrites the question and resends it", () =>
     );
   }));
 
-test("reduced motion shows the full answer at once", async () => {
-  const page = await browser.newPage();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  try {
-    await page.goto(`${base}?view=specimen&component=ai-streaming`);
-    await page.getByRole("button", { name: "답변 받기" }).click();
-    const a = await page.locator("[data-ai-answer]").evaluate((e) => e.textContent.length);
-    await page.waitForTimeout(300);
-    assert.equal(await page.locator("[data-ai-answer]").evaluate((e) => e.textContent.length), a);
-  } finally {
-    await page.close();
-  }
-});
+test("reduced motion shows the full answer at once", () =>
+  open(
+    "ai-streaming",
+    async (page) => {
+      await page.getByRole("button", { name: "답변 받기" }).click();
+      const a = await page.locator("[data-ai-answer]").evaluate((e) => e.textContent.length);
+      await page.waitForTimeout(300);
+      assert.equal(await page.locator("[data-ai-answer]").evaluate((e) => e.textContent.length), a);
+    },
+    "reduce",
+  ));

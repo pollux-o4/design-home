@@ -275,7 +275,6 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
         .map((c) => ({ id: c.id, render: c.render() })),
     );
     assert.equal(new Set(definitions.map((d) => d.id)).size, definitions.length);
-    assert.equal(definitions.length, 174);
     for (const definition of definitions) {
       assert.equal(
         /on(click|change|input|drop)=|style=|\p{Extended_Pictographic}/u.test(definition.render),

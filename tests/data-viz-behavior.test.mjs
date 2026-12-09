@@ -1,29 +1,8 @@
 // Contract for the Patterns "data-viz" topic: charts animate, answer input and keep a text summary: every sample reacts to input, announces it and moves.
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((r) => server.close(r));
-});
-async function open(id, run) {
-  const page = await browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  try {
-    await page.goto(`${base}?view=specimen&component=${id}`);
-    await run(page);
-  } finally {
-    await page.close();
-  }
-}
+import { useSampleHarness } from "./support/sample-harness.mjs";
+const { open } = useSampleHarness();
 const text = (p, sel) => p.locator(sel).first().textContent();
 const ids = [
   "chart-bar",
