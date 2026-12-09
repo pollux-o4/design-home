@@ -6,6 +6,8 @@ const sketches = {
   modal: '<span class="sk-window"><i></i><b></b></span>',
   drawer: '<span class="sk-drawer"></span>',
   toast: '<span class="sk-toast">✓ <i></i></span>',
+  snackbar:
+    '<span class="sk-phone sk-snackbar"><i></i><i></i><b><i></i><small>되돌리기</small></b></span>',
   switch: '<span class="sk-switch"><i></i></span>',
   check: '<span class="sk-check">✓</span><i class="sk-line"></i><span class="sk-check off"></span>',
   radio: '<span class="sk-radio"></span><i class="sk-line"></i><span class="sk-radio off"></span>',
@@ -33,12 +35,16 @@ const sketches = {
   groups:
     '<span class="sk-group"><i></i><i></i></span><span class="sk-group"><i></i><i></i></span>',
 };
+export const hasSketch = (type) =>
+  type?.startsWith("motion-")
+    ? Object.hasOwn(motionSketches, type.slice(7))
+    : Object.hasOwn(sketches, type);
 export function visual(type) {
   const node = document.createElement("span");
   node.className = `term-sketch sketch-${type}`;
   node.setAttribute("aria-hidden", "true");
   node.innerHTML = type.startsWith("motion-")
-    ? `<svg viewBox="0 0 118 44" width="118" height="44" fill="currentColor">${motionSketches[type.slice(7)] ?? ""}</svg>`
-    : sketches[type] || sketches.grid;
+    ? `<svg viewBox="0 0 118 44" width="118" height="44" fill="currentColor">${motionSketches[type.slice(7)]}</svg>`
+    : sketches[type];
   return node;
 }

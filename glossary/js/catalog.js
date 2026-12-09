@@ -1,4 +1,6 @@
 import { createPatternMotionEntries, motionDemos } from "./motion-demos.js";
+import { uxDemos } from "./ux-demos.js";
+import { hasSketch } from "./visual.js";
 import principles from "../../ui-components/js/pattern-principles.js";
 
 // UI definitions and UX principles stay owned by Patterns; only glossary curation lives here.
@@ -43,6 +45,12 @@ const uxPreviews = {
   jakob: "tabs",
   proximity: "groups",
 };
+// Composite source: glossary-owned demos shadow Patterns ids; one Map makes each lookup O(1).
+export function createGlossarySource(patterns) {
+  const own = new Map([...uxDemos, ...motionDemos].map((item) => [item.id, item]));
+  return { find: (id) => own.get(id) ?? patterns.find(id) };
+}
+
 export function createGlossary(catalog) {
   const entries = ui.map(([id, visual, desc]) => {
     const definition = catalog.find(id);
@@ -71,10 +79,12 @@ export function createGlossary(catalog) {
     samples: ["accordion", "layout-master-detail"],
     reference: "https://www.nngroup.com/articles/progressive-disclosure/",
   });
-  for (const entry of entries)
+  for (const entry of entries) {
+    if (!hasSketch(entry.visual)) throw new Error(`Missing glossary sketch: ${entry.visual}`);
     for (const id of entry.samples) {
       if (!catalog.find(id)) throw new Error(`Missing glossary example: ${id}`);
     }
+  }
   return [...entries, ...motionDemos, ...createPatternMotionEntries(catalog)];
 }
 export const categories = [
