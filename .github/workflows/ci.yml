@@ -1,8 +1,9 @@
 name: CI
 
+# dev 푸시가 통합 커밋을 검사한다. dev→main 릴리스 PR은 같은 트리라 다시 검사하지 않는다(ADR-0007).
 on:
   push:
-    branches: [main]
+    branches: [dev]
   pull_request:
   workflow_dispatch:
 
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   verify:
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'dev') }}
     runs-on: ubuntu-24.04
     container:
       options: --user pwuser
