@@ -262,3 +262,134 @@
 .sample-coach-stage:has(.sample-coach:not([hidden])) {
   padding-bottom: 136px;
 }
+
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--ui-soft);
+  max-width: 100%;
+}
+.mode-switch button {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mode-switch button[aria-pressed="true"] {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.ui-progress-ring-wrap {
+  display: grid;
+  place-items: center;
+  padding: 8px 0;
+}
+.ui-progress-ring {
+  transform: rotate(-90deg);
+}
+.ui-progress-ring-track {
+  stroke: var(--ui-soft);
+}
+.ui-progress-ring-fill {
+  stroke: var(--ui-action);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.16s linear;
+}
+.ui-progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ui-progress-steps li {
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: var(--ui-soft);
+  color: var(--ui-secondary);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+.ui-progress-steps li[data-state="active"] {
+  background: var(--ui-info-soft);
+  color: var(--ui-action);
+  font-weight: 600;
+}
+.ui-progress-steps li[data-state="done"] {
+  background: var(--ui-success-soft);
+  color: var(--ui-success);
+  font-weight: 600;
+}
+.ui-progress-indeterminate {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-soft);
+  overflow: hidden;
+}
+.ui-progress-indeterminate-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 999px;
+  background: var(--ui-action);
+  animation: ui-progress-slide 1.2s ease-in-out infinite;
+}
+@keyframes ui-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+.ui-state-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ui-state-btn[data-state="success"] {
+  background: var(--ui-success);
+}
+.ui-state-btn[data-state="error"] {
+  background: var(--ui-danger);
+}
+.ui-state-btn[data-state="selected"] {
+  outline: 2px solid var(--ui-action);
+  outline-offset: 2px;
+}
+.ui-state-icon {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-progress-ring-fill {
+    transition: none;
+  }
+  .ui-progress-indeterminate-bar {
+    animation: none;
+    width: 100%;
+    opacity: 0.65;
+  }
+}
+.sample .ui-empty-state > .ui-icon {
+  width: 40px;
+  height: 40px;
+  padding: 12px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--ui-soft);
+  color: var(--ui-secondary);
+}

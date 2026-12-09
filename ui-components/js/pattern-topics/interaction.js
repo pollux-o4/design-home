@@ -11,6 +11,7 @@ export default {
       desc: "호버·포커스·눌림·비활성화.",
       ids: [
         "hover-focus-active",
+        "button-states",
         "disabled-state",
         "micro-interaction",
         "interaction-inline-edit",

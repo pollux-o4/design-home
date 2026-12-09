@@ -52,9 +52,9 @@
               "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/datetime-local",
             title: "날짜와 시간",
             term: "Date / Time Picker",
-            desc: "운영체제의 익숙한 날짜 선택기를 사용합니다.",
+            desc: "날짜·시간·기간·빠른 선택 모드로 목적에 맞게 입력합니다.",
             behavior: "datetime",
-            html: `<label class="ui-form-group">배포 예약 일시<input type="datetime-local" class="ui-input" value="2026-10-12T12:00"></label><p class="sample-status" data-status role="status">일시를 선택하세요.</p>`,
+            html: `<div class="mode-switch" data-mode-switch role="group" aria-label="날짜 입력 방식"><button type="button" data-mode="date" aria-pressed="true">날짜</button><button type="button" data-mode="time" aria-pressed="false">시간</button><button type="button" data-mode="range" aria-pressed="false">기간</button><button type="button" data-mode="quick" aria-pressed="false">빠른 선택</button></div><div data-mode-panel="date"><label class="ui-form-group">배포 날짜<input type="date" class="ui-input" data-date-input value="2026-10-12"></label></div><div data-mode-panel="time" hidden><label class="ui-form-group">배포 시간<input type="time" class="ui-input" data-time-input value="12:00"></label></div><div class="sample-stack" data-mode-panel="range" hidden><label class="ui-form-group">시작일<input type="date" class="ui-input" data-range-start value="2026-10-12"></label><label class="ui-form-group">종료일<input type="date" class="ui-input" data-range-end min="2026-10-12" value="2026-10-15"></label></div><div class="sample-row" data-mode-panel="quick" hidden><button type="button" class="ui-btn ui-btn-secondary" data-quick="today">오늘</button><button type="button" class="ui-btn ui-btn-secondary" data-quick="tomorrow">내일</button><button type="button" class="ui-btn ui-btn-secondary" data-quick="next-monday">다음 주 월요일</button></div><p class="sample-status" data-status role="status" aria-live="polite">일시를 선택하세요.</p>`,
           }),
           d({
             id: "file-uploader",

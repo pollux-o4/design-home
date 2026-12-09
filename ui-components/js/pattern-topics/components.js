@@ -59,7 +59,7 @@ export default {
       id: "data",
       title: "표와 계층",
       desc: "행과 열로 비교하고, 정렬하거나 계층을 탐색합니다.",
-      ids: ["data-table", "data-sort-table", "data-tree"],
+      ids: ["data-table", "data-sort-table", "data-tree", "view-switcher"],
     },
   ],
 };

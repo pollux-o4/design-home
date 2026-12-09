@@ -14,6 +14,16 @@
           html: `<div class="sample-stack"><button class="ui-btn ui-btn-primary">눌러보세요</button><label class="ui-form-group">포커스 테스트<input class="ui-input" placeholder="Tab 키로 이동해보세요."></label></div>`,
         }),
         d({
+          id: "button-states",
+          reference:
+            "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy",
+          title: "버튼 상태",
+          term: "Button States",
+          desc: "기본·로딩·성공·오류·선택·비활성화 상태를 한 버튼에서 전환합니다.",
+          behavior: "buttonStates",
+          html: `<div class="mode-switch" data-mode-switch role="group" aria-label="버튼 상태"><button type="button" data-mode="default" aria-pressed="true">기본</button><button type="button" data-mode="loading" aria-pressed="false">로딩</button><button type="button" data-mode="success" aria-pressed="false">성공</button><button type="button" data-mode="error" aria-pressed="false">오류</button><button type="button" data-mode="selected" aria-pressed="false">선택됨</button><button type="button" data-mode="disabled" aria-pressed="false">비활성화</button></div><div class="sample-stack"><button type="button" class="ui-btn ui-btn-primary ui-state-btn" data-state-target><span class="ui-spinner" data-state-spinner hidden aria-hidden="true"></span><span class="ui-state-icon" data-state-icon="success" hidden>${i("check")}</span><span class="ui-state-icon" data-state-icon="error" hidden>${i("close")}</span><span data-state-label>저장하기</span></button><p class="sample-muted" data-mode-panel="default">사용자가 누를 수 있는 기본 상태입니다.</p><p class="sample-muted" data-mode-panel="loading">요청을 처리하는 중이며 aria-busy="true"가 설정됩니다.</p><p class="sample-muted" data-mode-panel="success">작업이 성공적으로 완료되었습니다.</p><p class="sample-muted" data-mode-panel="error">요청 처리 중 오류가 발생했습니다.</p><p class="sample-muted" data-mode-panel="selected">토글이 선택된 상태로 aria-pressed="true"가 설정됩니다.</p><p class="sample-muted" data-mode-panel="disabled">조건이 충족되지 않아 disabled가 설정됩니다.</p></div><p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+        }),
+        d({
           id: "disabled-state",
           reference:
             "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/disabled",

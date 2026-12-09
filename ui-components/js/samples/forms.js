@@ -1,4 +1,5 @@
 import { announce } from "./lifecycle.js";
+import { modeSwitch } from "./sample-kit.js";
 export function stepper(root, scope) {
   const output = root.querySelector("output");
   const minus = root.querySelector('[data-step="-1"]');
@@ -18,14 +19,61 @@ export function range(root, scope) {
     root.querySelector("output").value = `${input.value}%`;
   });
 }
+function formatLocalDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function datetime(root, scope) {
-  const input = root.querySelector("input");
-  scope.on(input, "change", () =>
-    announce(
-      root,
-      input.value ? `선택 일시: ${input.value.replace("T", " ")}` : "일시를 선택하세요.",
-    ),
+  const dateInput = root.querySelector("[data-date-input]");
+  const timeInput = root.querySelector("[data-time-input]");
+  const rangeStart = root.querySelector("[data-range-start]");
+  const rangeEnd = root.querySelector("[data-range-end]");
+
+  modeSwitch(root, scope, (_mode, { label, initial }) => {
+    if (!initial) announce(root, `${label} 모드로 전환했습니다.`);
+  });
+
+  scope.on(dateInput, "change", () =>
+    announce(root, dateInput.value ? `선택 날짜: ${dateInput.value}` : "날짜를 선택하세요."),
   );
+  scope.on(timeInput, "change", () =>
+    announce(root, timeInput.value ? `선택 시간: ${timeInput.value}` : "시간을 선택하세요."),
+  );
+
+  function syncRange() {
+    if (rangeStart.value) {
+      rangeEnd.min = rangeStart.value;
+      if (rangeEnd.value && rangeEnd.value < rangeStart.value) {
+        rangeEnd.value = rangeStart.value;
+      }
+    } else {
+      rangeEnd.removeAttribute("min");
+    }
+    const startText = rangeStart.value || "미정";
+    const endText = rangeEnd.value || "미정";
+    announce(root, `선택 기간: ${startText} ~ ${endText}`);
+  }
+  scope.on(rangeStart, "change", syncRange);
+  scope.on(rangeEnd, "change", syncRange);
+
+  scope.on(root, "click", (event) => {
+    const btn = event.target.closest("[data-quick]");
+    if (!btn) return;
+    const target = new Date();
+    const kind = btn.dataset.quick;
+    if (kind === "tomorrow") {
+      target.setDate(target.getDate() + 1);
+    } else if (kind === "next-monday") {
+      const day = target.getDay();
+      const daysUntilMonday = (8 - day) % 7 || 7;
+      target.setDate(target.getDate() + daysUntilMonday);
+    }
+    const formatted = formatLocalDate(target);
+    announce(root, `${btn.textContent.trim()}: ${formatted}`);
+  });
 }
 export function upload(root, scope) {
   const input = root.querySelector("input");

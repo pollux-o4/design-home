@@ -1,4 +1,21 @@
 import { announce } from "./lifecycle.js";
+import { modeSwitch } from "./sample-kit.js";
+import { prefersReducedMotion } from "./tween.js";
+
+export function viewSwitcher(root, scope) {
+  const list = root.querySelector("[data-view-list]");
+  modeSwitch(root, scope, (mode, { label, initial }) => {
+    const apply = () => {
+      list.dataset.view = mode;
+    };
+    if (document.startViewTransition && !initial && !prefersReducedMotion()) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+    if (!initial) announce(root, `${label} 보기로 전환했습니다.`);
+  });
+}
 
 export function dataSortTable(root, scope) {
   const body = root.querySelector("tbody");

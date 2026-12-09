@@ -31,3 +31,37 @@ export function countTo(scope, root, el, to, { format = won, ms = 360, done } = 
     },
   });
 }
+
+/* Mode switch: a segmented group of [data-mode] buttons inside [data-mode-switch] picks one
+   mode. Markup declares which parts belong to which mode with [data-mode-panel="a b"], so a
+   new mode needs no script. Arrow keys move between modes; `apply(mode, { label, initial })` handles the rest. */
+export function modeSwitch(root, scope, apply) {
+  const group = root.querySelector("[data-mode-switch]");
+  const buttons = [...group.querySelectorAll("[data-mode]")];
+  const panels = [...root.querySelectorAll("[data-mode-panel]")];
+  function select(button, focus = false, initial = false) {
+    const mode = button.dataset.mode;
+    for (const b of buttons) {
+      const on = b === button;
+      b.setAttribute("aria-pressed", String(on));
+      b.tabIndex = on ? 0 : -1;
+    }
+    for (const p of panels) p.hidden = !p.dataset.modePanel.split(" ").includes(mode);
+    root.dataset.mode = mode;
+    if (focus) button.focus();
+    apply?.(mode, { label: button.textContent.trim(), initial });
+  }
+  scope.on(group, "click", (event) => {
+    const button = event.target.closest("[data-mode]");
+    if (button) select(button);
+  });
+  scope.on(group, "keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const i = buttons.indexOf(document.activeElement);
+    select(buttons[(i + step + buttons.length) % buttons.length], true);
+  });
+  select(buttons.find((b) => b.getAttribute("aria-pressed") === "true") ?? buttons[0], false, true);
+  return { select: (mode) => select(buttons.find((b) => b.dataset.mode === mode)) };
+}
