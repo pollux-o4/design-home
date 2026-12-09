@@ -1,4 +1,4 @@
-import { tween } from "./tween.js";
+import { prefersReducedMotion, tween } from "./tween.js";
 import { createMotionController } from "./motion-controller.js";
 import { announce } from "./lifecycle.js";
 
@@ -169,5 +169,140 @@ export function successBurst(root, scope) {
       );
     });
     announce(root, "작업이 완료되었습니다.");
+  });
+}
+
+export function typewriter(root, scope) {
+  const textEl = root.querySelector("[data-type-text]");
+  const full = textEl.getAttribute("data-full") || "";
+  let runId = 0;
+
+  scope.on(root.querySelector("[data-type-play]"), "click", () => {
+    runId += 1;
+    const currentRun = runId;
+    if (prefersReducedMotion()) {
+      textEl.textContent = full;
+      announce(root, "문장 표시가 완료되었습니다.");
+      return;
+    }
+    textEl.textContent = "";
+    let index = 0;
+    const step = () => {
+      if (currentRun !== runId) return;
+      if (index >= full.length) {
+        announce(root, "문장 입력이 완료되었습니다.");
+        return;
+      }
+      const ch = full[index++];
+      textEl.textContent += ch;
+      const delay = /[.,!?]/.test(ch) ? 140 : ch === " " ? 55 : 40;
+      scope.later(step, delay);
+    };
+    scope.later(step, 40);
+  });
+
+  scope.on(root.querySelector("[data-type-skip]"), "click", () => {
+    runId += 1;
+    textEl.textContent = full;
+    announce(root, "전체 문장을 표시했습니다.");
+  });
+}
+
+export function scrollSnap(root, scope) {
+  const track = root.querySelector("[data-snap-track]");
+  const cards = [...track.querySelectorAll("[data-snap-card]")];
+  const dots = [...root.querySelectorAll("[data-snap-dot]")];
+  let activeIndex = 0;
+
+  const setActive = (index, shouldAnnounce = true) => {
+    activeIndex = index;
+    dots.forEach((dot, i) => {
+      if (i === index) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+    if (shouldAnnounce) {
+      announce(root, `${index + 1} / ${cards.length} 카드`);
+    }
+  };
+
+  dots.forEach((dot, index) => {
+    scope.on(dot, "click", () => {
+      const card = cards[index];
+      const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+      track.scrollTo({
+        left,
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    });
+  });
+
+  scope.on(track, "scroll", () => {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    cards.forEach((card, index) => {
+      const cardCenter = card.offsetLeft + card.clientWidth / 2;
+      const dist = Math.abs(center - cardCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = index;
+      }
+    });
+    if (closest !== activeIndex) {
+      setActive(closest, true);
+    }
+  });
+}
+
+export function stickyShrink(root, scope) {
+  const scroller = root.querySelector("[data-shrink-scroller]");
+  const header = root.querySelector("[data-shrink-header]");
+  let shrunk = false;
+
+  scope.on(scroller, "scroll", () => {
+    const next = scroller.scrollTop > 24;
+    if (next === shrunk) return;
+    shrunk = next;
+    header.classList.toggle("is-shrunk", shrunk);
+  });
+}
+
+export function successCheck(root, scope) {
+  const button = root.querySelector("[data-check-button]");
+  const path = root.querySelector("[data-check-path]");
+  let busy = false;
+
+  scope.on(button, "click", () => {
+    if (busy) return;
+    busy = true;
+    const reduced = prefersReducedMotion();
+    button.setAttribute("aria-busy", "true");
+    button.dataset.state = "loading";
+    announce(root, "저장 중입니다.");
+
+    scope.later(
+      () => {
+        button.removeAttribute("aria-busy");
+        button.dataset.state = "done";
+        if (!reduced) {
+          path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
+            duration: 360,
+            easing: "ease-out",
+            fill: "forwards",
+          });
+        }
+        announce(root, "저장이 완료되었습니다.");
+
+        scope.later(() => {
+          delete button.dataset.state;
+          busy = false;
+          announce(root, "저장하기 준비됨");
+        }, 1600);
+      },
+      reduced ? 120 : 700,
+    );
   });
 }

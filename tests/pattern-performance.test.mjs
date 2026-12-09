@@ -13,12 +13,12 @@ test("collapsed categories create no samples and opening a topic creates both di
     await page.locator("[data-target=motion] .category-button").click();
     assert.equal(await page.locator(".sample").count(), 0);
     await page.locator("#summary-content-motion-expressive").click();
-    assert.equal(await page.locator(".sample").count(), 6);
+    assert.equal(await page.locator(".sample").count(), 8);
     await page.locator("[data-sample-id=motion-counter] [data-motion-play]").click();
     await page.waitForFunction(
       () => document.querySelector("[data-metric]").textContent === "12,000",
     );
-    assert.equal(await page.locator(".sample").count(), 6);
+    assert.equal(await page.locator(".sample").count(), 8);
     assert.equal(await page.locator("[data-metric]").textContent(), "12,000");
   } finally {
     await browser.close();

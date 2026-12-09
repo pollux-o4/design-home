@@ -27,7 +27,13 @@ export default {
       id: "spatial",
       title: "스크롤과 깊이",
       desc: "등장·진행·패럴랙스로 스크롤에 응답합니다.",
-      ids: ["motion-scroll-reveal", "motion-scroll-progress", "motion-parallax"],
+      ids: [
+        "motion-scroll-reveal",
+        "motion-scroll-progress",
+        "motion-parallax",
+        "motion-scroll-snap",
+        "motion-sticky-shrink",
+      ],
     },
     {
       id: "responses",
@@ -49,9 +55,11 @@ export default {
         "motion-svg-draw",
         "motion-counter",
         "motion-text-reveal",
+        "motion-typewriter",
         "motion-gradient",
         "motion-orbit",
         "motion-success-burst",
+        "motion-success-check",
       ],
     },
     {
