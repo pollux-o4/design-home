@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
 import { readRoute, routeHref } from "../glossary/js/route.js";
 import { mkdir } from "node:fs/promises";
+import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
 
 const fixture = [{ id: "modal", category: "ui" }];
 test("glossary routes preserve search and reject mismatched or missing terms", () => {
@@ -19,6 +20,7 @@ test("glossary routes preserve search and reject mismatched or missing terms", (
 });
 
 test("glossary navigation, live examples, search, keyboard, history and responsive layouts", async () => {
+  const entries = await loadGlossaryEntries();
   const server = createStaticServer({ prefix: "/design-home/" });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const base = `http://127.0.0.1:${server.address().port}/design-home/`;
@@ -41,13 +43,16 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     await page.locator("#category-ui").waitFor();
     assert.equal(await page.locator("#dh-global-nav [aria-current=page]").innerText(), "용어집");
     assert.equal(await page.locator(".category-toggle[aria-expanded=true]").count(), 0);
-    assert.equal(await page.locator("#term-count").innerText(), "87");
+    assert.equal(await page.locator("#term-count").innerText(), String(entries.length));
     await page.screenshot({ path: ".legacy-review/glossary-overview.png" });
     await page.locator("#category-ui").focus();
     await page.keyboard.press("Enter");
     await page.waitForURL("**#/ui");
     await page.locator(".term-row").first().waitFor();
-    assert.equal(await page.locator(".term-row").count(), 23);
+    assert.equal(
+      await page.locator(".term-row").count(),
+      entries.filter((entry) => entry.category === "ui").length,
+    );
     await page.locator("[data-expand=toggle-switch]").click();
     assert.equal(await page.getByRole("switch").isChecked(), true);
     await page.getByRole("switch").click();

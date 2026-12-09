@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
+import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
 
 test("glossary language controls translate lists, detail and examples and persist after reload", async () => {
   const server = createStaticServer();
@@ -80,7 +81,7 @@ test("all glossary categories and opened examples have English text and accessib
         count++;
       }
     }
-    assert.equal(count, 87);
+    assert.equal(count, (await loadGlossaryEntries()).length);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));
