@@ -31,6 +31,7 @@
 | m09  | `m09-glossary-library-sync.md`     | 용어집·라이브러리를 정의 데이터에서 파생               | —                  | 완료 |
 | m10  | `m10-verification.md`              | 계약 테스트·개수 파생·시각 검사                        | —                  | 완료 |
 | m11~ | 실태조사·파레토                    | hydrogen 실태조사 결과와 수정 전략                     | —                  | 완료 |
+| m14  | `m14-architecture-review.md`       | SOLID·GoF·SSoT·복잡도 판정과 근거 검사                 | —                  | 완료 |
 
 ## 완료 조건
 
