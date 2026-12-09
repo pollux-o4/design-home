@@ -119,6 +119,7 @@ export function motionSharedElement(root, scope) {
   const art = root.querySelector("[data-shared-art]");
   const detail = root.querySelector("[data-detail]");
   const open = root.querySelector("[data-open]");
+  const collapsedLabel = open.textContent;
   const close = root.querySelector("[data-close]");
   let expanded = false;
   let revision = 0;
@@ -135,7 +136,7 @@ export function motionSharedElement(root, scope) {
     stage.classList.toggle("is-expanded", next);
     detail.hidden = !next;
     open.setAttribute("aria-expanded", String(next));
-    open.textContent = next ? "카드로 돌아가기" : "자세히 보기";
+    open.textContent = next ? open.dataset.labelExpanded : collapsedLabel;
     const after = art.getBoundingClientRect();
     const transform = `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width}, ${before.height / after.height})`;
     await Promise.all([

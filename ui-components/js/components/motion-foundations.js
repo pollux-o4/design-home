@@ -76,7 +76,7 @@
             reference,
             desc: "같은 시각 요소가 확장되어 콘텐츠의 위치와 관계를 유지합니다.",
             behavior: "motionSharedElement",
-            html: `<div class="motion-stage mf-stage mf-shared"><div class="mf-shared-art" data-shared-art><span>FIELD NOTES</span><strong>빛이 머무는 곳.</strong></div><div class="mf-shared-copy" data-detail hidden><p>차분한 색과 여백으로 장면을 더 가까이 살펴보세요.</p><button class="ui-btn" data-close>상세 닫기</button></div><button class="ui-btn ui-btn-primary" data-open aria-expanded="false">자세히 보기</button></div>${status}`,
+            html: `<div class="motion-stage mf-stage mf-shared"><div class="mf-shared-art" data-shared-art><span>FIELD NOTES</span><strong>빛이 머무는 곳.</strong></div><div class="mf-shared-copy" data-detail hidden><p>차분한 색과 여백으로 장면을 더 가까이 살펴보세요.</p><button class="ui-btn" data-close>상세 닫기</button></div><button class="ui-btn ui-btn-primary" data-open aria-expanded="false" data-label-expanded="카드로 돌아가기">자세히 보기</button></div>${status}`,
           }),
         ],
       },
