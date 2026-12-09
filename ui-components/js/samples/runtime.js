@@ -7,6 +7,7 @@ import * as motion from "./motion.js";
 import * as foundations from "./motion-foundations.js";
 import * as spatial from "./motion-spatial.js";
 import * as expressive from "./motion-expressive.js";
+import * as motionScroll from "./motion-scroll.js";
 import * as layoutPatterns from "./layout-patterns.js";
 import * as dataPatterns from "./data-patterns.js";
 import * as workflowPatterns from "./workflow-patterns.js";
@@ -35,6 +36,7 @@ const strategies = {
   ...stateMorphing,
   ...spatial,
   ...expressive,
+  ...motionScroll,
   ...layoutPatterns,
   ...dataPatterns,
   ...workflowPatterns,

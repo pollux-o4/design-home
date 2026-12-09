@@ -11,6 +11,7 @@ export const unitTestFiles = [
   "tests/tooling-security.test.mjs",
   "tests/tooling-quality.test.mjs",
   "tests/library-patterns-contract.test.mjs",
+  "tests/module-size.test.mjs",
   "catalog/tests/library.test.js",
   "catalog/tests/export-library.test.js",
   "catalog/tests/module-boundaries.test.js",
