@@ -20,6 +20,8 @@ const staticSiteAssets = {
 
 export default defineConfig({
   root: projectRoot,
+  // Relative URLs keep the build working under the Pages project path (/design-home/).
+  base: "./",
   publicDir: false,
   server: {
     host: "127.0.0.1",
