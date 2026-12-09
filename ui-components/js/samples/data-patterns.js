@@ -9,7 +9,8 @@ export function viewSwitcher(root, scope) {
       list.dataset.view = mode;
     };
     if (document.startViewTransition && !initial && !prefersReducedMotion()) {
-      document.startViewTransition(apply);
+      // A newer switch skips this one; the skip rejects `ready`, which is expected, not an error.
+      document.startViewTransition(apply).ready.catch(() => {});
     } else {
       apply();
     }

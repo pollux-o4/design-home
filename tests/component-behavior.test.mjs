@@ -307,6 +307,21 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
         );
         assert.deepEqual(checks.inputs, [], definition.id);
       }
+      // Hidden modes have their own layouts, so the narrowest width visits every mode too.
+      await p.setViewportSize({ width: 320, height: 900 });
+      await p.goto(`${base}?view=specimen&component=${definition.id}`);
+      const overflowing = await p.evaluate(async () => {
+        const root = document.querySelector(".sample");
+        const modes = [...root.querySelectorAll("[data-mode-switch] [data-mode]")];
+        const bad = [];
+        for (const button of modes) {
+          button.click();
+          await new Promise(requestAnimationFrame);
+          if (root.scrollWidth > root.clientWidth + 1) bad.push(button.dataset.mode);
+        }
+        return bad;
+      });
+      assert.deepEqual(overflowing, [], `${definition.id} modes overflow at 320`);
     }
     assert.deepEqual(errors, []);
   } finally {
