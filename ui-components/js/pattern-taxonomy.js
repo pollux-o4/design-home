@@ -10,6 +10,7 @@ import ratings from "./pattern-topics/ratings.js";
 import commerce from "./pattern-topics/commerce.js";
 import aiInterface from "./pattern-topics/ai-interface.js";
 import dataViz from "./pattern-topics/data-viz.js";
+import typography from "./pattern-topics/typography.js";
 import cognitiveBiases from "./pattern-topics/cognitive-biases.js";
 import gestures from "./pattern-topics/gestures.js";
 
@@ -28,6 +29,7 @@ export const topics = [
   commerce,
   aiInterface,
   dataViz,
+  typography,
 ];
 
 export function createPatternModel(catalog) {
