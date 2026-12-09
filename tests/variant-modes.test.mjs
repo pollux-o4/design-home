@@ -9,7 +9,8 @@ test("view-switcher: grid mode is visible and updates data-view", async () => {
     const gridBtn = root.locator('[data-mode="grid"]');
     assert.equal(await gridBtn.isVisible(), true);
     await gridBtn.click();
-    assert.equal(await root.locator("[data-view-list]").getAttribute("data-view"), "grid");
+    // The switch applies inside a view transition, so wait for the committed state.
+    await root.locator('[data-view-list][data-view="grid"]').waitFor();
   });
 });
 

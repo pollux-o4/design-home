@@ -290,7 +290,12 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
           return {
             overflow: root.scrollWidth > root.clientWidth + 1,
             inputs: [...root.querySelectorAll("input,select,textarea")]
-              .filter((e) => !e.closest("label") && !e.getAttribute("aria-label"))
+              .filter(
+                (e) =>
+                  !e.labels?.length &&
+                  !e.getAttribute("aria-label") &&
+                  !e.getAttribute("aria-labelledby"),
+              )
               .map((e) => e.outerHTML),
             body: document.body.scrollWidth > innerWidth,
           };
