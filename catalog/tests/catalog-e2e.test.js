@@ -27,7 +27,8 @@ test("local guide runs on the live API: guide first, interactive preview, source
     assert.match(page.url(), /view=preview/);
     const frame = page.frameLocator("#preview");
     await frame.locator(".theme-btn").nth(1).click();
-    assert.match(await frame.locator("body").getAttribute("data-theme"), /v2/);
+    // The theme applies after the click handler runs; wait for the committed attribute.
+    await frame.locator('body[data-theme*="v2"]').waitFor();
     await page.getByRole("button", { name: "모바일", exact: true }).click();
     await page.waitForFunction(() => document.querySelector("#preview").clientWidth === 390);
     const context = await (await page.request.get(`${base}/api/context?id=material-design`)).json();
