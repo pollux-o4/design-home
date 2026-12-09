@@ -9,7 +9,7 @@ import {
   sameDay,
 } from "./calendar.js";
 import { announce } from "./lifecycle.js";
-import { bySampleId, modeSwitch } from "./sample-kit.js";
+import { bySampleId, modeSwitch, toggleAria } from "./sample-kit.js";
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const KEY_STEP = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
@@ -150,8 +150,7 @@ function initDatePickers(root, scope) {
     }
 
     if (btn.dataset.weekday) {
-      const next = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", String(next));
+      toggleAria(btn);
       const active = [...root.querySelectorAll('[data-weekday][aria-pressed="true"]')].map(
         (b) => b.dataset.weekday,
       );

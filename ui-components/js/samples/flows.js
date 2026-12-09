@@ -2,7 +2,7 @@
 import { cellInput } from "./cell-input.js";
 import { createFlow } from "./flow.js";
 import { announce } from "./lifecycle.js";
-import { bySampleId, modeSwitch } from "./sample-kit.js";
+import { bySampleId, modeSwitch, toggleAria } from "./sample-kit.js";
 
 // One permission machine; only the words change per permission (Strategy by data).
 const permissionCopy = {
@@ -106,8 +106,7 @@ function firstRunFlow(root, scope) {
   for (const item of items) scope.on(item, "change", sync);
   scope.on(root, "click", (event) => {
     const pick = event.target.closest(".fl-pick");
-    if (!pick) return;
-    pick.setAttribute("aria-pressed", String(pick.getAttribute("aria-pressed") !== "true"));
+    if (pick) toggleAria(pick);
   });
   sync();
   createFlow(root, scope, {

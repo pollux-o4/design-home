@@ -1,7 +1,7 @@
 /* Galleries behaviors: search-patterns, tab-variants, card-variants, type-styles. */
 import { setupSearch } from "./galleries-search.js";
 import { announce } from "./lifecycle.js";
-import { bySampleId, modeSwitch, won } from "./sample-kit.js";
+import { bySampleId, modeSwitch, toggleAria, won } from "./sample-kit.js";
 
 const TAB_MESSAGES = [
   "전체 숙소 12곳을 보고 있어요.",
@@ -156,8 +156,7 @@ function setupCards(root, scope) {
   scope.on(root, "click", (e) => {
     const exp = e.target.closest("[data-gl-expand]");
     if (exp) {
-      const next = exp.getAttribute("aria-expanded") !== "true";
-      exp.setAttribute("aria-expanded", String(next));
+      const next = toggleAria(exp, "aria-expanded");
       const body = exp.parentElement?.querySelector("[data-gl-expand-body]");
       if (body) body.hidden = !next;
       announce(root, next ? "카드 상세 펼침" : "카드 상세 접힘");
@@ -165,8 +164,7 @@ function setupCards(root, scope) {
     }
     const flip = e.target.closest("[data-gl-flip]");
     if (flip) {
-      const next = flip.getAttribute("aria-pressed") !== "true";
-      flip.setAttribute("aria-pressed", String(next));
+      const next = toggleAria(flip);
       const card = flip.closest(".gl-card");
       const front = card?.querySelector("[data-gl-front]");
       const back = card?.querySelector("[data-gl-back]");

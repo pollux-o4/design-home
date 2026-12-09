@@ -27,7 +27,7 @@ const POPULAR = [
 
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function highlight(text, query) {
+function highlight(text, query) {
   const safeText = escapeHtml(text);
   const q = query.trim();
   if (!q) return safeText;

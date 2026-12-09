@@ -65,3 +65,10 @@ export function modeSwitch(root, scope, apply) {
   select(buttons.find((b) => b.getAttribute("aria-pressed") === "true") ?? buttons[0], false, true);
   return { select: (mode) => select(buttons.find((b) => b.dataset.mode === mode)) };
 }
+
+/* Flip a boolean aria-* state (pressed, expanded) and return the new value. */
+export function toggleAria(el, attr = "aria-pressed") {
+  const next = el.getAttribute(attr) !== "true";
+  el.setAttribute(attr, String(next));
+  return next;
+}
