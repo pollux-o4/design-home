@@ -8,6 +8,11 @@ const sketches = {
   toast: '<span class="sk-toast">✓ <i></i></span>',
   snackbar:
     '<span class="sk-phone sk-snackbar"><i></i><i></i><b><i></i><small>되돌리기</small></b></span>',
+  banner: '<span class="sk-phone sk-banner"><b><i></i><small>×</small></b><i></i><i></i></span>',
+  sheet: '<span class="sk-phone sk-sheet"><i></i><b><i></i><i></i><i></i></b></span>',
+  fielderror: '<span class="sk-field"><b></b><small>! 형식 확인</small></span>',
+  coach: '<i class="sk-dot sk-coached"></i><span class="sk-tip">1 / 3</span>',
+  badge: '<span class="sk-badge"><b>3</b></span>',
   switch: '<span class="sk-switch"><i></i></span>',
   check: '<span class="sk-check">✓</span><i class="sk-line"></i><span class="sk-check off"></span>',
   radio: '<span class="sk-radio"></span><i class="sk-line"></i><span class="sk-radio off"></span>',
