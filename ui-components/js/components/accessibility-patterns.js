@@ -1,6 +1,6 @@
 (function () {
   const { define: d, register, icon } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   register(
     "accessibility-patterns",
     "접근 가능한 경험",

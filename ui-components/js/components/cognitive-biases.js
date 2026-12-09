@@ -1,7 +1,7 @@
 /* Cognitive biases: each sample lets the learner trigger the bias and watch how the screen leans on it. */
 (function () {
   const { define, register } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const sample = ({ html, ...rest }) =>
     define({
       behavior: "cognitiveBias",

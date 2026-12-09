@@ -1,4 +1,5 @@
 (function () {
+  const { status } = window.CanvasSamples;
   const { define: d, icon: i, register } = window.CanvasSamples;
   const close = `<button type="submit" value="cancel" formnovalidate class="ui-btn ui-btn-secondary">취소</button>`;
   register(
@@ -63,7 +64,7 @@
             term: "Snackbar / Undo",
             desc: "삭제된 항목을 실제로 복원합니다.",
             behavior: "snackbar",
-            html: `<div class="sample-panel" data-undo-item>Design System 프로젝트</div><button class="ui-btn ui-btn-secondary" data-delete>${i("trash")}프로젝트 삭제</button><p class="sample-status" data-status role="status"></p>`,
+            html: `<div class="sample-panel" data-undo-item>Design System 프로젝트</div><button class="ui-btn ui-btn-secondary" data-delete>${i("trash")}프로젝트 삭제</button>${status}`,
           }),
           d({
             id: "drawer",

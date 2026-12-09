@@ -11,9 +11,8 @@ export function darkPattern(root, scope) {
   if (!timer) return;
   // The fake countdown restarts at zero, which is exactly the deception it demonstrates.
   let left = 2;
-  const id = setInterval(() => {
+  scope.every(() => {
     left = left === 0 ? 2 : left - 1;
     timer.textContent = `00:00:0${left}`;
   }, 1000);
-  scope.own(() => clearInterval(id));
 }

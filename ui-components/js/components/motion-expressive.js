@@ -1,6 +1,6 @@
 (function () {
   const { define, register } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const action = (label = "다시 재생") =>
     `<button class="ui-btn" data-motion-play>${label}</button>`;
   register(
@@ -82,7 +82,8 @@
             desc: "한 글자씩 리듬감 있게 입력되며 시선을 이끕니다.",
             behavior: "typewriter",
             reference: "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
-            html: `<div class="motion-stage expressive-stage expressive-typewriter"><p class="typewriter-line"><span data-type-text data-full="작은 움직임이 인터페이스의 맥락과 리듬을 또렷하게 전달합니다."></span><span class="typewriter-caret" aria-hidden="true"></span></p></div><div class="sample-row"><button type="button" class="ui-btn ui-btn-primary" data-type-play>재생</button><button type="button" class="ui-btn ui-btn-secondary" data-type-skip>전체 보기</button></div><p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+            html: `<div class="motion-stage expressive-stage expressive-typewriter"><p class="typewriter-line"><span data-type-text data-full="작은 움직임이 인터페이스의 맥락과 리듬을 또렷하게 전달합니다."></span><span class="typewriter-caret" aria-hidden="true"></span></p></div><div class="sample-row"><button type="button" class="ui-btn ui-btn-primary" data-type-play>재생</button><button type="button" class="ui-btn ui-btn-secondary" data-type-skip>전체 보기</button></div>`,
+            status: true,
           }),
           define({
             id: "motion-scroll-snap",
@@ -92,7 +93,8 @@
             desc: "가로 스크롤이 카드 중앙에 정확히 맞춰지며 현재 위치를 알립니다.",
             behavior: "scrollSnap",
             reference: "https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type",
-            html: `<div class="motion-stage expressive-stage expressive-snap"><div class="snap-track" data-snap-track tabindex="0" aria-label="스냅 카드 목록"><article class="snap-card" data-snap-card><strong>01</strong><span>리듬과 간격</span></article><article class="snap-card" data-snap-card><strong>02</strong><span>시선의 흐름</span></article><article class="snap-card" data-snap-card><strong>03</strong><span>상태의 연속성</span></article><article class="snap-card" data-snap-card><strong>04</strong><span>명확한 피드백</span></article></div><div class="snap-dots" role="group" aria-label="카드 위치 선택"><button class="snap-dot" data-snap-dot aria-label="1번째 카드" aria-current="true"></button><button class="snap-dot" data-snap-dot aria-label="2번째 카드"></button><button class="snap-dot" data-snap-dot aria-label="3번째 카드"></button><button class="snap-dot" data-snap-dot aria-label="4번째 카드"></button></div></div><p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+            html: `<div class="motion-stage expressive-stage expressive-snap"><div class="snap-track" data-snap-track tabindex="0" aria-label="스냅 카드 목록"><article class="snap-card" data-snap-card><strong>01</strong><span>리듬과 간격</span></article><article class="snap-card" data-snap-card><strong>02</strong><span>시선의 흐름</span></article><article class="snap-card" data-snap-card><strong>03</strong><span>상태의 연속성</span></article><article class="snap-card" data-snap-card><strong>04</strong><span>명확한 피드백</span></article></div><div class="snap-dots" role="group" aria-label="카드 위치 선택"><button class="snap-dot" data-snap-dot aria-label="1번째 카드" aria-current="true"></button><button class="snap-dot" data-snap-dot aria-label="2번째 카드"></button><button class="snap-dot" data-snap-dot aria-label="3번째 카드"></button><button class="snap-dot" data-snap-dot aria-label="4번째 카드"></button></div></div>`,
+            status: true,
           }),
           define({
             id: "motion-sticky-shrink",
@@ -102,7 +104,8 @@
             desc: "스크롤에 따라 상단 헤더가 컴팩트하게 줄어들어 콘텐츠 공간을 확보합니다.",
             behavior: "stickyShrink",
             reference: "https://developer.mozilla.org/en-US/docs/Web/CSS/position#sticky",
-            html: `<div class="motion-stage expressive-stage expressive-shrink"><div class="shrink-scroller" data-shrink-scroller tabindex="0" aria-label="스크롤 헤더 예제"><header class="shrink-header" data-shrink-header><strong class="shrink-title">디자인 시스템 가이드</strong><span class="shrink-subtitle">스크롤하면 헤더가 컴팩트하게 줄어듭니다</span></header><ul class="shrink-list"><li>타이포그래피 위계와 간격</li><li>색상 대비와 접근성 기준</li><li>버튼 상태와 포커스 링</li><li>모션 지속 시간과 감속 곡선</li><li>카드 레이아웃과 반응형 그리드</li><li>폼 입력 검증과 오류 안내</li><li>로딩 스켈레톤과 진행 표시</li><li>다크 모드 토큰 매핑</li></ul></div></div><p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+            html: `<div class="motion-stage expressive-stage expressive-shrink"><div class="shrink-scroller" data-shrink-scroller tabindex="0" aria-label="스크롤 헤더 예제"><header class="shrink-header" data-shrink-header><strong class="shrink-title">디자인 시스템 가이드</strong><span class="shrink-subtitle">스크롤하면 헤더가 컴팩트하게 줄어듭니다</span></header><ul class="shrink-list"><li>타이포그래피 위계와 간격</li><li>색상 대비와 접근성 기준</li><li>버튼 상태와 포커스 링</li><li>모션 지속 시간과 감속 곡선</li><li>카드 레이아웃과 반응형 그리드</li><li>폼 입력 검증과 오류 안내</li><li>로딩 스켈레톤과 진행 표시</li><li>다크 모드 토큰 매핑</li></ul></div></div>`,
+            status: true,
           }),
           define({
             id: "motion-success-check",
@@ -112,7 +115,8 @@
             desc: "버튼이 로딩 상태로 변형된 뒤 완료 체크 아이콘을 그려냅니다.",
             behavior: "successCheck",
             reference: "https://developer.mozilla.org/en-US/docs/Web/API/Element/animate",
-            html: `<div class="motion-stage expressive-stage expressive-check"><button class="check-button" data-check-button type="button"><span class="check-label">저장하기</span><span class="check-spinner" aria-hidden="true"></span><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path data-check-path pathLength="1" d="M5 13 L10 18 L19 7"/></svg></button></div><p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+            html: `<div class="motion-stage expressive-stage expressive-check"><button class="check-button" data-check-button type="button"><span class="check-label">저장하기</span><span class="check-spinner" aria-hidden="true"></span><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path data-check-path pathLength="1" d="M5 13 L10 18 L19 7"/></svg></button></div>`,
+            status: true,
           }),
         ],
       },

@@ -44,8 +44,7 @@ const strategies = {
       meter.style.setProperty("--fill", `${(left / 9000) * 100}%`);
     };
     tick();
-    const id = setInterval(tick, 1000);
-    scope.own(() => clearInterval(id));
+    scope.every(tick, 1000);
     let loss = true;
     act(root, scope, "frame", (event) => {
       loss = !loss;

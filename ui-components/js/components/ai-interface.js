@@ -11,7 +11,7 @@
     "ai-copy": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API",
     "ai-citations": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
   };
-  const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
+  const { status } = window.CanvasSamples;
   const avatar = `<span class="ai-avatar" aria-hidden="true"><svg class="ai-sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg></span>`;
   const regenSvg = `<svg class="ai-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/></svg>`;
   const copySvg = `<svg class="ai-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z" fill="currentColor"/></svg>`;

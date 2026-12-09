@@ -1,6 +1,6 @@
 (function () {
   const { define, register } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const button = (key, label) =>
     `<button type="button" class="lp-choice" data-view="${key}">${label}</button>`;
   const cards = ["빛을 담은 기록", "천천히 걷는 시간", "작은 발견", "일상의 온도"]

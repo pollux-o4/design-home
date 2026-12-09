@@ -8,7 +8,7 @@
     "chart-line": "https://developer.mozilla.org/en-US/docs/Web/SVG",
     "chart-sparkline": "https://developer.mozilla.org/en-US/docs/Web/SVG",
   };
-  const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
+  const { status } = window.CanvasSamples;
 
   const sample = (opts) =>
     define({

@@ -1,7 +1,7 @@
 (function () {
   const { define: d, register } = window.CanvasSamples;
   const reference = "https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API";
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const replay = '<button class="ui-btn ui-btn-primary" data-replay>다시 재생</button>';
   register(
     "motion-foundations",

@@ -10,7 +10,7 @@
     "shop-coupon": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
     "shop-lowest-price": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
   };
-  const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
+  const { status } = window.CanvasSamples;
   const truckSvg = `<svg class="shop-truck-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h14v11H1V4zm15 4h3.5L23 12v3h-7V8zM5.5 18.5a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm12 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="currentColor"/></svg>`;
 
   const sample = (opts) =>

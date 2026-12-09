@@ -165,11 +165,10 @@ const strategies = {
       return seconds;
     };
     paint();
-    const id = setInterval(() => {
+    const id = scope.every(() => {
       if (paint() === 0) clearInterval(id);
       replay(sEl, "is-tick");
     }, 1000);
-    scope.own(() => clearInterval(id));
   },
 
   "shop-low-stock"(root, scope) {

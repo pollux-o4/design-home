@@ -11,7 +11,7 @@
     "rate-slider": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
     "rate-nps": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
   };
-  const status = `<p class="sample-status" data-status role="status" aria-live="polite"></p>`;
+  const { status } = window.CanvasSamples;
   const starSvg = `<svg class="rate-star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>`;
   const thumbUpSvg = `<svg class="rate-thumb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9h3zm2 9h8.2c1 0 1.8-.7 2-1.7l1.2-6c.2-1.2-.7-2.3-1.9-2.3H14l.7-3.4c.1-.6-.1-1.2-.6-1.6L13 4l-4 5.2V20z" fill="currentColor"/></svg>`;
   const thumbDownSvg = `<svg class="rate-thumb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 13V4h3v9h-3zm-2-9H6.8c-1 0-1.8.7-2 1.7l-1.2 6c-.2 1.2.7 2.3 1.9 2.3H10l-.7 3.4c-.1.6.1 1.2.6 1.6L11 20l4-5.2V4z" fill="currentColor"/></svg>`;

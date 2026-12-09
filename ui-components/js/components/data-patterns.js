@@ -1,4 +1,5 @@
 (function () {
+  const { status } = window.CanvasSamples;
   const { define: d, register } = window.CanvasSamples;
   const projects = [
     { name: "Studio", members: 8, progress: 72 },
@@ -86,7 +87,7 @@
           desc: "입력 검증 후 다음 단계로 이동하고, 검토 후 신청을 완료합니다.",
           reference: "https://www.w3.org/WAI/tutorials/forms/multi-page/",
           behavior: "dataFormStepper",
-          html: `<form class="sample-stack" novalidate><ol class="dp-steps" aria-label="신청 단계"><li aria-current="step">1. 연락처</li><li>2. 플랜</li><li>3. 검토</li></ol><section data-form-step="0" class="sample-stack"><h3 tabindex="-1">연락처 입력</h3><label class="ui-form-group">이름<input class="ui-input" name="name" required autocomplete="name" placeholder="이름 입력"></label><label class="ui-form-group">이메일<input class="ui-input" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label></section><section data-form-step="1" class="sample-stack" hidden><h3 tabindex="-1">플랜 선택</h3><label class="ui-form-group">사용할 플랜<select name="plan" class="ui-select"><option>Personal</option><option>Team</option></select></label><p class="sample-muted">Personal은 개인 작업, Team은 공동 작업에 적합합니다.</p></section><section data-form-step="2" class="sample-stack" hidden><h3 tabindex="-1">신청 내용 검토</h3><p class="sample-panel" data-review></p></section><div class="sample-row"><button type="button" class="ui-btn ui-btn-secondary" data-form-back hidden>이전</button><button class="ui-btn ui-btn-primary" data-form-next>다음</button><button type="button" class="ui-btn ui-btn-secondary" data-form-reset hidden>다시 신청</button></div><p class="sample-status" data-status role="status"></p></form>`,
+          html: `<form class="sample-stack" novalidate><ol class="dp-steps" aria-label="신청 단계"><li aria-current="step">1. 연락처</li><li>2. 플랜</li><li>3. 검토</li></ol><section data-form-step="0" class="sample-stack"><h3 tabindex="-1">연락처 입력</h3><label class="ui-form-group">이름<input class="ui-input" name="name" required autocomplete="name" placeholder="이름 입력"></label><label class="ui-form-group">이메일<input class="ui-input" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label></section><section data-form-step="1" class="sample-stack" hidden><h3 tabindex="-1">플랜 선택</h3><label class="ui-form-group">사용할 플랜<select name="plan" class="ui-select"><option>Personal</option><option>Team</option></select></label><p class="sample-muted">Personal은 개인 작업, Team은 공동 작업에 적합합니다.</p></section><section data-form-step="2" class="sample-stack" hidden><h3 tabindex="-1">신청 내용 검토</h3><p class="sample-panel" data-review></p></section><div class="sample-row"><button type="button" class="ui-btn ui-btn-secondary" data-form-back hidden>이전</button><button class="ui-btn ui-btn-primary" data-form-next>다음</button><button type="button" class="ui-btn ui-btn-secondary" data-form-reset hidden>다시 신청</button></div>${status}</form>`,
         }),
       ],
     },

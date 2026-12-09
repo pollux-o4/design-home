@@ -1,4 +1,5 @@
 (function () {
+  const { status } = window.CanvasSamples;
   const { define: d, register } = window.CanvasSamples;
   register(
     "inputs-and-controls",
@@ -64,7 +65,7 @@
             term: "File Input / Dropzone",
             desc: "클릭·키보드·드롭을 지원합니다. 서버 전송 없이 선택을 시연합니다.",
             behavior: "upload",
-            html: `<div class="upload-zone" data-drop-zone><label class="ui-form-group">파일 선택<input type="file" class="ui-input"></label><p class="sample-muted">파일을 이곳에 드롭해도 됩니다.</p></div><p class="sample-filename" data-filename>선택한 파일이 없습니다.</p><button class="ui-btn ui-btn-secondary" data-reset-file hidden>선택 취소</button><p class="sample-status" data-status role="status"></p>`,
+            html: `<div class="upload-zone" data-drop-zone><label class="ui-form-group">파일 선택<input type="file" class="ui-input"></label><p class="sample-muted">파일을 이곳에 드롭해도 됩니다.</p></div><p class="sample-filename" data-filename>선택한 파일이 없습니다.</p><button class="ui-btn ui-btn-secondary" data-reset-file hidden>선택 취소</button>${status}`,
           }),
           d({
             id: "form-validation",
@@ -146,7 +147,7 @@
             term: "Chip / Tag",
             desc: "삭제 후 모든 필터를 다시 복원할 수 있습니다.",
             behavior: "chips",
-            html: `<div class="sample-row" data-chips>${["React", "TypeScript", "Design"].map((label) => `<span class="ui-chip"><span>${label}</span><button data-remove aria-label="${label} 필터 삭제">×</button></span>`).join("")}</div><button class="ui-btn ui-btn-secondary" data-add-chip>필터 복원</button><p class="sample-status" data-status role="status"></p>`,
+            html: `<div class="sample-row" data-chips>${["React", "TypeScript", "Design"].map((label) => `<span class="ui-chip"><span>${label}</span><button data-remove aria-label="${label} 필터 삭제">×</button></span>`).join("")}</div><button class="ui-btn ui-btn-secondary" data-add-chip>필터 복원</button>${status}`,
           }),
           d({
             id: "accordion",

@@ -1,4 +1,5 @@
 (function () {
+  const { status } = window.CanvasSamples;
   const { define: d, icon: i, register } = window.CanvasSamples;
   const EMPTY_MODES = [
     {
@@ -87,7 +88,8 @@
           term: "Progress Bar",
           desc: "막대·원형·단계·미정 형태로 진행 상태를 시연합니다.",
           behavior: "progress",
-          html: `<div class="mode-switch" data-mode-switch role="group" aria-label="진행률 표시 형태"><button type="button" data-mode="bar" aria-pressed="true">막대</button><button type="button" data-mode="ring" aria-pressed="false">원형</button><button type="button" data-mode="steps" aria-pressed="false">단계</button><button type="button" data-mode="indeterminate" aria-pressed="false">미정</button></div><div class="sample-between" data-mode-panel="bar ring steps"><span>업로드 진행률</span><output>0%</output></div><div data-mode-panel="bar"><p class="sample-muted">막대형 진행률</p><progress class="sample-progress" max="100" value="0" aria-label="업로드 진행률"></progress></div><div class="ui-progress-ring-wrap" data-mode-panel="ring"><p class="sample-muted">원형 진행률</p><svg class="ui-progress-ring" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><circle class="ui-progress-ring-track" cx="32" cy="32" r="26" fill="none" stroke-width="6"></circle><circle class="ui-progress-ring-fill" data-ring-circle cx="32" cy="32" r="26" fill="none" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle></svg></div><ol class="ui-progress-steps" data-mode-panel="steps"><li data-step="0">준비</li><li data-step="1">업로드</li><li data-step="2">검증</li><li data-step="3">완료</li></ol><div class="ui-progress-indeterminate" data-mode-panel="indeterminate" role="progressbar" aria-label="처리 중"><span class="ui-progress-indeterminate-bar"></span></div><button type="button" class="ui-btn ui-btn-secondary" data-mode-panel="bar ring steps" data-progress-run>실행</button><p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+          html: `<div class="mode-switch" data-mode-switch role="group" aria-label="진행률 표시 형태"><button type="button" data-mode="bar" aria-pressed="true">막대</button><button type="button" data-mode="ring" aria-pressed="false">원형</button><button type="button" data-mode="steps" aria-pressed="false">단계</button><button type="button" data-mode="indeterminate" aria-pressed="false">미정</button></div><div class="sample-between" data-mode-panel="bar ring steps"><span>업로드 진행률</span><output>0%</output></div><div data-mode-panel="bar"><p class="sample-muted">막대형 진행률</p><progress class="sample-progress" max="100" value="0" aria-label="업로드 진행률"></progress></div><div class="ui-progress-ring-wrap" data-mode-panel="ring"><p class="sample-muted">원형 진행률</p><svg class="ui-progress-ring" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><circle class="ui-progress-ring-track" cx="32" cy="32" r="26" fill="none" stroke-width="6"></circle><circle class="ui-progress-ring-fill" data-ring-circle cx="32" cy="32" r="26" fill="none" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle></svg></div><ol class="ui-progress-steps" data-mode-panel="steps"><li data-step="0">준비</li><li data-step="1">업로드</li><li data-step="2">검증</li><li data-step="3">완료</li></ol><div class="ui-progress-indeterminate" data-mode-panel="indeterminate" role="progressbar" aria-label="처리 중"><span class="ui-progress-indeterminate-bar"></span></div><button type="button" class="ui-btn ui-btn-secondary" data-mode-panel="bar ring steps" data-progress-run>실행</button>`,
+          status: true,
         }),
         d({
           id: "empty-state",
@@ -96,7 +98,8 @@
           term: "Empty State",
           desc: "상황별 빈 상태와 다음 행동을 제안하고 결과를 바로 표시합니다.",
           behavior: "empty",
-          html: `<div class="mode-switch" data-mode-switch role="group" aria-label="빈 상태 유형">${EMPTY_MODES.map((m, idx) => `<button type="button" data-mode="${m.mode}" aria-pressed="${idx === 0}">${m.label}</button>`).join("")}</div>${EMPTY_MODES.map((m) => `<div class="ui-empty-state" data-mode-panel="${m.mode}">${i(m.icon)}<h3>${m.title}</h3><p class="sample-muted">${m.desc}</p><button type="button" class="ui-btn ui-btn-primary" data-empty-reply="${m.reply}">${m.action}</button></div>`).join("")}<p class="sample-status" data-status role="status" aria-live="polite"></p>`,
+          html: `<div class="mode-switch" data-mode-switch role="group" aria-label="빈 상태 유형">${EMPTY_MODES.map((m, idx) => `<button type="button" data-mode="${m.mode}" aria-pressed="${idx === 0}">${m.label}</button>`).join("")}</div>${EMPTY_MODES.map((m) => `<div class="ui-empty-state" data-mode-panel="${m.mode}">${i(m.icon)}<h3>${m.title}</h3><p class="sample-muted">${m.desc}</p><button type="button" class="ui-btn ui-btn-primary" data-empty-reply="${m.reply}">${m.action}</button></div>`).join("")}`,
+          status: true,
         }),
         d({
           id: "error-retry",
@@ -121,7 +124,7 @@
           term: "Callout / Alert Banner",
           desc: "색상에만 의존하지 않는 중요한 안내를 읽고 닫습니다.",
           behavior: "dismiss",
-          html: `<aside class="sample-callout" role="note" data-dismissible>${i("info")}<div><strong>정기 점검 안내</strong><p>매주 일요일 02:00~04:00에 일부 기능이 제한됩니다.</p></div><button type="button" class="sample-dismiss" data-dismiss aria-label="안내 닫기">${i("close")}</button></aside><p class="sample-status" data-status role="status"></p>`,
+          html: `<aside class="sample-callout" role="note" data-dismissible>${i("info")}<div><strong>정기 점검 안내</strong><p>매주 일요일 02:00~04:00에 일부 기능이 제한됩니다.</p></div><button type="button" class="sample-dismiss" data-dismiss aria-label="안내 닫기">${i("close")}</button></aside>${status}`,
         }),
         d({
           id: "tooltip",
@@ -147,7 +150,7 @@
           term: "Coach Mark",
           desc: "처음 보는 기능을 순서대로 짚어 안내합니다.",
           behavior: "coachmark",
-          html: `<div class="sample-coach-stage"><div class="sample-between"><strong data-coach-step="새 리포트는 여기서 만듭니다.">리포트</strong><button type="button" class="ui-btn ui-btn-secondary" data-coach-step="필터로 원하는 기간만 볼 수 있습니다.">${i("settings")}필터</button></div><div class="sample-panel" data-coach-step="저장한 리포트가 이 목록에 모입니다.">저장된 리포트 2개</div><div class="sample-coach" data-coach role="dialog" aria-label="기능 안내" hidden><p data-coach-text></p><div class="sample-between"><span class="sample-muted" data-coach-count></span><div class="sample-row"><button type="button" class="ui-btn ui-btn-secondary" data-coach-skip>건너뛰기</button><button type="button" class="ui-btn ui-btn-primary" data-coach-next>다음</button></div></div></div></div><button type="button" class="ui-btn ui-btn-primary" data-coach-start>기능 둘러보기</button><p class="sample-status" data-status role="status"></p>`,
+          html: `<div class="sample-coach-stage"><div class="sample-between"><strong data-coach-step="새 리포트는 여기서 만듭니다.">리포트</strong><button type="button" class="ui-btn ui-btn-secondary" data-coach-step="필터로 원하는 기간만 볼 수 있습니다.">${i("settings")}필터</button></div><div class="sample-panel" data-coach-step="저장한 리포트가 이 목록에 모입니다.">저장된 리포트 2개</div><div class="sample-coach" data-coach role="dialog" aria-label="기능 안내" hidden><p data-coach-text></p><div class="sample-between"><span class="sample-muted" data-coach-count></span><div class="sample-row"><button type="button" class="ui-btn ui-btn-secondary" data-coach-skip>건너뛰기</button><button type="button" class="ui-btn ui-btn-primary" data-coach-next>다음</button></div></div></div></div><button type="button" class="ui-btn ui-btn-primary" data-coach-start>기능 둘러보기</button>${status}`,
         }),
         d({
           id: "avatar",

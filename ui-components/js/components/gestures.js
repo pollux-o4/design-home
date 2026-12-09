@@ -1,7 +1,7 @@
 /* Gestures: each sample responds to the real pointer gesture and offers a keyboard or button fallback. */
 (function () {
   const { define, icon: i, register } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const sample = ({ html, ...rest }) =>
     define({
       behavior: "gesture",

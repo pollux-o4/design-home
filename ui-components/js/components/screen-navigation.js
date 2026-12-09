@@ -1,7 +1,7 @@
 /* Screen navigation: app-shell parts that stay with the user while content scrolls or screens change. */
 (function () {
   const { define, register } = window.CanvasSamples;
-  const status = '<p class="sample-status" data-status role="status"></p>';
+  const { status } = window.CanvasSamples;
   const rows = (names) =>
     names
       .map((n) => `<li class="sn-row"><i aria-hidden="true"></i><span>${n}</span></li>`)

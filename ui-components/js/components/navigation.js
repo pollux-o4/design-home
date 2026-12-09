@@ -1,4 +1,5 @@
 (function () {
+  const { status } = window.CanvasSamples;
   const { define: d, register } = window.CanvasSamples;
   const choices = (items) =>
     items
@@ -103,7 +104,7 @@
           term: "Carousel",
           desc: "이전·다음과 직접 선택. 자동 재생으로 읽기를 방해하지 않습니다.",
           behavior: "carousel",
-          html: `<section class="sample-slide" aria-roledescription="캐러셀" aria-label="디자인 하이라이트"><span class="ui-badge ui-badge-info" data-slide-label></span><h3 data-slide-title></h3><p data-slide-desc></p></section><div class="sample-between"><div class="sample-row" data-dots></div><div class="sample-row"><button class="ui-btn ui-btn-secondary" data-direction="-1" aria-label="이전 슬라이드">이전</button><button class="ui-btn ui-btn-secondary" data-direction="1" aria-label="다음 슬라이드">다음</button></div></div><p class="sample-status" data-status role="status"></p>`,
+          html: `<section class="sample-slide" aria-roledescription="캐러셀" aria-label="디자인 하이라이트"><span class="ui-badge ui-badge-info" data-slide-label></span><h3 data-slide-title></h3><p data-slide-desc></p></section><div class="sample-between"><div class="sample-row" data-dots></div><div class="sample-row"><button class="ui-btn ui-btn-secondary" data-direction="-1" aria-label="이전 슬라이드">이전</button><button class="ui-btn ui-btn-secondary" data-direction="1" aria-label="다음 슬라이드">다음</button></div></div>${status}`,
         }),
         d({
           id: "pagination",
@@ -112,7 +113,7 @@
           term: "Pagination",
           desc: "목록과 페이지 상태가 함께 갱신됩니다.",
           behavior: "pagination",
-          html: `<ul class="sample-list" data-page-items></ul><nav class="sample-row pagination" aria-label="샘플 페이지"><button data-page="prev" aria-label="이전 페이지">‹</button>${[1, 2, 3].map((page) => `<button data-page="${page}" class="page-num-btn" aria-label="${page}페이지">${page}</button>`).join("")}<button data-page="next" aria-label="다음 페이지">›</button></nav><p class="sample-status" data-status role="status"></p>`,
+          html: `<ul class="sample-list" data-page-items></ul><nav class="sample-row pagination" aria-label="샘플 페이지"><button data-page="prev" aria-label="이전 페이지">‹</button>${[1, 2, 3].map((page) => `<button data-page="${page}" class="page-num-btn" aria-label="${page}페이지">${page}</button>`).join("")}<button data-page="next" aria-label="다음 페이지">›</button></nav>${status}`,
         }),
         d({
           id: "infinite-scroll",
