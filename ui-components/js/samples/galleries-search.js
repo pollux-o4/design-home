@@ -1,6 +1,6 @@
 /* Search patterns gallery: 9 search variants over one shared 12-item stay list. */
 import { announce } from "./lifecycle.js";
-import { won } from "./sample-kit.js";
+import { delegate, won } from "./sample-kit.js";
 
 const STAYS = [
   { id: 1, name: "제주 오션뷰 호텔", region: "제주", price: 189000, category: "숙소" },
@@ -152,51 +152,47 @@ export function setupSearch(root, scope, modeSwitch) {
     render();
   });
 
-  scope.on(root, "click", (e) => {
-    const fill = e.target.closest("[data-gl-fill]");
-    if (fill) {
-      input.value = fill.dataset.glFill;
-      state.query = input.value;
-      render();
-      announce(root, `${state.query} 검색`);
-      return;
-    }
-    const del = e.target.closest("[data-gl-del]");
-    if (del) {
-      state.recent = state.recent.filter((t) => t !== del.dataset.glDel);
-      render();
-      announce(root, "최근 검색 삭제");
-      return;
-    }
-    if (e.target.closest("[data-gl-clear-recent]")) {
+  // Each command changes state and names what happened; rendering and announcing are shared.
+  const commands = {
+    "[data-gl-fill]": (el) => {
+      input.value = state.query = el.dataset.glFill;
+      return `${state.query} 검색`;
+    },
+    "[data-gl-del]": (el) => {
+      state.recent = state.recent.filter((t) => t !== el.dataset.glDel);
+      return "최근 검색 삭제";
+    },
+    "[data-gl-clear-recent]": () => {
       state.recent = [];
-      render();
-      announce(root, "최근 검색 전체 지우기");
-      return;
-    }
-    const reg = e.target.closest("[data-gl-region]");
-    if (reg) {
-      state.region = reg.dataset.glRegion;
-      render();
-      announce(root, `${state.region} 필터`);
-      return;
-    }
-    const sc = e.target.closest("[data-gl-scope]");
-    if (sc) {
-      state.scope = sc.dataset.glScope;
-      render();
-      announce(root, `${state.scope} 범위`);
-      return;
-    }
-    if (e.target.closest("[data-gl-mic]")) {
+      return "최근 검색 전체 지우기";
+    },
+    "[data-gl-region]": (el) => {
+      state.region = el.dataset.glRegion;
+      return `${state.region} 필터`;
+    },
+    "[data-gl-scope]": (el) => {
+      state.scope = el.dataset.glScope;
+      return `${state.scope} 범위`;
+    },
+    "[data-gl-mic]": () => {
       state.listening = !state.listening;
       micBtn.setAttribute("aria-pressed", String(state.listening));
-      if (state.listening) {
-        input.value = "제주 오션뷰";
-        state.query = input.value;
-      }
-      render();
-      announce(root, state.listening ? "음성 인식 중" : "음성 인식 종료");
-    }
-  });
+      if (state.listening) input.value = state.query = "제주 오션뷰";
+      return state.listening ? "음성 인식 중" : "음성 인식 종료";
+    },
+  };
+  delegate(
+    root,
+    scope,
+    Object.fromEntries(
+      Object.entries(commands).map(([selector, run]) => [
+        selector,
+        (el) => {
+          const message = run(el);
+          render();
+          announce(root, message);
+        },
+      ]),
+    ),
+  );
 }

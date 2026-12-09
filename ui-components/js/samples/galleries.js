@@ -1,7 +1,7 @@
 /* Galleries behaviors: search-patterns, tab-variants, card-variants, type-styles. */
 import { setupSearch } from "./galleries-search.js";
 import { announce } from "./lifecycle.js";
-import { bySampleId, modeSwitch, toggleAria, won } from "./sample-kit.js";
+import { bySampleId, delegate, modeSwitch, toggleAria, won } from "./sample-kit.js";
 
 const TAB_MESSAGES = [
   "전체 숙소 12곳을 보고 있어요.",
@@ -153,17 +153,14 @@ function setupCards(root, scope) {
     if (!initial) announce(root, `${label} 카드`);
   });
 
-  scope.on(root, "click", (e) => {
-    const exp = e.target.closest("[data-gl-expand]");
-    if (exp) {
+  delegate(root, scope, {
+    "[data-gl-expand]": (exp) => {
       const next = toggleAria(exp, "aria-expanded");
       const body = exp.parentElement?.querySelector("[data-gl-expand-body]");
       if (body) body.hidden = !next;
       announce(root, next ? "카드 상세 펼침" : "카드 상세 접힘");
-      return;
-    }
-    const flip = e.target.closest("[data-gl-flip]");
-    if (flip) {
+    },
+    "[data-gl-flip]": (flip) => {
       const next = toggleAria(flip);
       const card = flip.closest(".gl-card");
       const front = card?.querySelector("[data-gl-front]");
@@ -171,14 +168,9 @@ function setupCards(root, scope) {
       if (front) front.hidden = next;
       if (back) back.hidden = !next;
       announce(root, next ? "카드 뒷면" : "카드 앞면");
-      return;
-    }
-    const sel = e.target.closest('[role="checkbox"]');
-    if (sel) {
-      const next = sel.getAttribute("aria-checked") !== "true";
-      sel.setAttribute("aria-checked", String(next));
-      announce(root, next ? "카드 선택됨" : "카드 선택 해제");
-    }
+    },
+    '[role="checkbox"]': (sel) =>
+      announce(root, toggleAria(sel, "aria-checked") ? "카드 선택됨" : "카드 선택 해제"),
   });
 }
 

@@ -2,7 +2,7 @@
 import { cellInput } from "./cell-input.js";
 import { createFlow } from "./flow.js";
 import { announce } from "./lifecycle.js";
-import { bySampleId, modeSwitch, toggleAria } from "./sample-kit.js";
+import { bySampleId, delegate, modeSwitch, toggleAria } from "./sample-kit.js";
 
 // One permission machine; only the words change per permission (Strategy by data).
 const permissionCopy = {
@@ -104,10 +104,7 @@ function firstRunFlow(root, scope) {
     announce(root, all.checked ? "모든 약관에 동의했습니다." : "모든 약관 동의를 해제했습니다.");
   });
   for (const item of items) scope.on(item, "change", sync);
-  scope.on(root, "click", (event) => {
-    const pick = event.target.closest(".fl-pick");
-    if (pick) toggleAria(pick);
-  });
+  delegate(root, scope, { ".fl-pick": (pick) => toggleAria(pick) });
   sync();
   createFlow(root, scope, {
     initial: "splash",
@@ -140,8 +137,8 @@ function loginMethods(root, scope) {
     show(mode);
     if (!meta.initial) announce(root, `${label} 로그인 화면입니다.`);
   });
-  scope.on(root, "click", (event) => {
-    if (event.target.closest("[data-verify]")) {
+  delegate(root, scope, {
+    "[data-verify]": () => {
       if (codes.has(mode) && !codes.get(mode).complete()) {
         announce(root, "숫자 칸을 모두 채워 주세요.");
         return;
@@ -149,11 +146,12 @@ function loginMethods(root, scope) {
       result.textContent = `${label} 방식으로 로그인했어요.`;
       show("success");
       announce(root, `${label} 로그인 완료`);
-    } else if (event.target.closest('[data-event="RESET"]')) {
+    },
+    '[data-event="RESET"]': () => {
       for (const code of codes.values()) code.clear();
       show(mode);
       announce(root, `${label} 로그인 화면으로 돌아왔습니다.`);
-    }
+    },
   });
 }
 

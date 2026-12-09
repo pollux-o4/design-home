@@ -72,3 +72,14 @@ export function toggleAria(el, attr = "aria-pressed") {
   el.setAttribute(attr, String(next));
   return next;
 }
+
+/* One click listener per root; the first selector the click is inside picks the handler (Strategy table). */
+export function delegate(root, scope, handlers) {
+  const table = Object.entries(handlers);
+  scope.on(root, "click", (event) => {
+    for (const [selector, handle] of table) {
+      const el = event.target.closest(selector);
+      if (el && root.contains(el)) return handle(el, event);
+    }
+  });
+}
