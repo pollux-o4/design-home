@@ -22,6 +22,8 @@
 
 Patterns의 종류별 분류는 `pattern-topics/*`, UX 관점의 원칙 분류는 `pattern-principles.js`가 원본 샘플 ID를 참조한다. `pattern-taxonomy.js`는 두 탐색 투영을 같은 카탈로그에 연결한다. 보기 기준은 `pattern-route.js`의 `view`가 소유하고, `pattern-view-switcher.js`는 네이티브 라디오 선택을 URL에 전달한다. 트리·개요·검색·브레드크럼은 현재 보기 기준을 유지하며 예제의 마크업과 동작은 복제하지 않는다.
 
+`pattern-taxonomy.js`의 `sections`가 분야를 상위 묶음 4개로 나누는 단일 원본이다. 분야 순서와 개수는 이 표에서 파생하며, 트리와 개요는 묶음이 바뀌는 지점에 제목만 넣는다. 원칙 보기는 묶음 없이 평면으로 둔다.
+
 주제 선택 정책은 `pattern-route.js`의 `selectPatternGroup`이 소유하며 아코디언과 숏컷이 같은 선택 명령을 사용한다.
 
 ## 학습 분야별 모듈
@@ -37,6 +39,22 @@ Patterns의 종류별 분류는 `pattern-topics/*`, UX 관점의 원칙 분류�
 상태 변형 예제는 `components/state-morphing.js`의 정의, `samples/state-morphing.js`의 상태·취소·포커스 처리, `controls/state-morphing.css`의 표현으로 나뉜다. 재생·전송은 명시적인 로컬 시뮬레이션이며 타이머는 기존 scope가 해제한다. 원칙별 그룹은 같은 카테고리 내 샘플 ID를 중복 배치하지 않아 캐시된 DOM의 ID와 동작을 격리한다.
 
 다크 패턴(`dark-patterns`)·심리와 편향(`cognitive-biases`)·제스처(`gestures`)는 각각 정의(`components/`)·Strategy 맵 동작(`samples/`)·표현(`css/controls/`)·분류(`pattern-topics/`)로 나뉜다. 한 동작 모듈이 샘플 ID로 전략을 고르고, 제스처는 단일 포인터 추적 Template과 키보드·버튼 대안을 함께 제공한다. 모든 모션은 동작 줄이기 설정에서 생략되며 최종 상태는 유지한다.
+
+## 공용 샘플 엔진
+
+여러 샘플이 같은 동작을 쓰면 엔진 하나와 데이터 표로 표현한다. 새 항목은 표에 행을 더하고, 엔진 코드는 바꾸지 않는다.
+
+| 엔진        | 위치                                                     | 소유하는 규칙                                                                   |
+| ----------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 정의 팩토리 | `sample-definition.js`                                   | 샘플 마크업 감싸기, 상태 알림 영역(`status: true`), 용어집·라이브러리 메타 전달 |
+| 수명주기    | `samples/lifecycle.js`                                   | `on`·`later`·`every`·`own` 해제, `announce`                                     |
+| 모드 전환   | `samples/sample-kit.js` `modeSwitch`                     | `[data-mode-switch]` 버튼의 `aria-pressed`·방향키, `data-mode-panel` 표시       |
+| 전환 프리셋 | `samples/motion-presets.js`                              | `flip`(측정→변경→역재생), 화면 전환 표(앞으로 열고 같은 표를 거꾸로 재생)       |
+| 스크롤 관찰 | `samples/scroll-effects.js` `observeScroll`              | 등장은 IntersectionObserver 하나, 진행은 프레임당 한 번                         |
+| 포인터      | `samples/pointer-track.js`, `samples/pointer-effects.js` | 끌기·가장자리 스와이프, 좌표 효과는 프레임당 한 번 쓰기와 캐시한 영역           |
+| 장치 프레임 | `css/controls/mock-card.css` `.mock-phone`               | 휴대폰·브라우저·워치 화면을 겹쳐 그리는 공용 틀                                 |
+
+아이콘 변신처럼 상태가 둘뿐인 표현은 `aria-pressed`를 유일한 상태로 두고 CSS가 두 모양과 전환을 그린다.
 
 ## 난이도·렌더링·수명주기
 

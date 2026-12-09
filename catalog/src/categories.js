@@ -45,6 +45,26 @@ const definitions = [
     aliases: ["차트", "그래프", "시각화", "대시보드", "chart", "graph", "data visualization"],
   },
   {
+    id: "motion",
+    label: "모션과 전환",
+    aliases: [
+      "모션",
+      "애니메이션",
+      "전환",
+      "호버",
+      "커서",
+      "motion",
+      "animation",
+      "transition",
+      "hover",
+    ],
+  },
+  {
+    id: "screens",
+    label: "화면 구성",
+    aliases: ["목업", "히어로", "위젯", "화면 상태", "mockup", "hero", "widget"],
+  },
+  {
     id: "typography",
     label: "타이포그래피",
     aliases: ["타이포", "서체", "글꼴", "행간", "자간", "typography", "type", "font"],
