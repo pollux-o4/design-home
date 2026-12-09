@@ -21,7 +21,13 @@ export default {
       id: "transitions",
       title: "화면과 레이아웃 전환",
       desc: "겹침과 방향, 카드와 상세 사이의 연속성.",
-      ids: ["motion-crossfade", "motion-page-slide", "motion-flip", "motion-shared-element"],
+      ids: [
+        "motion-crossfade",
+        "motion-page-slide",
+        "motion-flip",
+        "motion-shared-element",
+        "screen-transitions",
+      ],
     },
     {
       id: "spatial",
@@ -33,6 +39,7 @@ export default {
         "motion-parallax",
         "motion-scroll-snap",
         "motion-sticky-shrink",
+        "motion-scale-in",
       ],
     },
     {
@@ -45,6 +52,8 @@ export default {
         "toggle-switch",
         "motion-card-tilt",
         "motion-swipe-stack",
+        "icon-morphs",
+        "motion-icon-toggles",
       ],
     },
     {

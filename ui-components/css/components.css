@@ -22,6 +22,7 @@
 @import url("./controls/ai-interface.css");
 @import url("./controls/data-viz.css");
 @import url("./controls/typography.css");
+@import url("./controls/transitions.css");
 @import url("./controls/cognitive-biases.css");
 @import url("./controls/gestures.css");
 @import url("./controls/screen-navigation.css");

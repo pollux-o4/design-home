@@ -19,6 +19,7 @@ import * as commerce from "./commerce.js";
 import * as aiInterface from "./ai-interface.js";
 import * as dataViz from "./data-viz.js";
 import * as typography from "./typography.js";
+import * as transitions from "./transitions.js";
 import * as cognitiveBiases from "./cognitive-biases.js";
 import * as gestures from "./gestures.js";
 import * as screenNavigation from "./screen-navigation.js";
@@ -44,6 +45,7 @@ const strategies = {
   ...aiInterface,
   ...dataViz,
   ...typography,
+  ...transitions,
   ...cognitiveBiases,
   ...gestures,
   ...screenNavigation,
