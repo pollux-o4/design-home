@@ -14,28 +14,46 @@ import typography from "./pattern-topics/typography.js";
 import cognitiveBiases from "./pattern-topics/cognitive-biases.js";
 import gestures from "./pattern-topics/gestures.js";
 
-// Learning topics reference canonical samples; markup and behavior are never duplicated.
-export const topics = [
-  components,
-  layoutNavigation,
-  interaction,
-  feedback,
-  motion,
-  accessibility,
-  gestures,
-  cognitiveBiases,
-  darkPatterns,
-  ratings,
-  commerce,
-  aiInterface,
-  dataViz,
-  typography,
+// Sections keep the top level within working memory (4±1); topic order is derived from them.
+export const sections = [
+  {
+    id: "basics",
+    title: "기본 조작",
+    term: "Controls",
+    topics: [components, interaction, gestures, accessibility],
+  },
+  {
+    id: "screens",
+    title: "화면과 흐름",
+    term: "Screens & Flows",
+    topics: [layoutNavigation, feedback],
+  },
+  {
+    id: "expression",
+    title: "움직임과 표현",
+    term: "Motion & Expression",
+    topics: [motion, typography, dataViz],
+  },
+  {
+    id: "domains",
+    title: "도메인과 심리",
+    term: "Domains & Behavior",
+    topics: [commerce, ratings, aiInterface, cognitiveBiases, darkPatterns],
+  },
 ];
+// Learning topics reference canonical samples; markup and behavior are never duplicated.
+export const topics = sections.flatMap((section) => section.topics);
+const sectionOf = new Map(
+  sections.flatMap(({ topics: members, ...section }) =>
+    members.map((topic) => [topic.id, section]),
+  ),
+);
 
 export function createPatternModel(catalog) {
   const resolve = (definitions) =>
     definitions.map((topic) => ({
       ...topic,
+      section: sectionOf.get(topic.id),
       groups: topic.groups.map((group) => ({
         ...group,
         components: group.ids.map((id) => {
@@ -55,6 +73,7 @@ export function createPatternModel(catalog) {
       ...topic,
       title: topic.term,
       term: topic.title,
+      section: topic.section && { ...topic.section, title: topic.section.term },
       desc: topic.descEn ?? topic.desc,
       groups: topic.groups.map((group) => ({ ...group, title: group.term || group.title })),
     }));

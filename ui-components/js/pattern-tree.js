@@ -7,7 +7,16 @@ export function createPatternTree(root, model, navigate) {
     entries.forEach((entry) => entry.dispose());
     root.replaceChildren();
     currentView = view;
+    let section;
     entries = model.topicsFor(view).map((topic) => {
+      if (topic.section && topic.section.id !== section?.id) {
+        section = topic.section;
+        const heading = document.createElement("li");
+        heading.className = "layer-section";
+        heading.setAttribute("role", "presentation");
+        heading.textContent = section.title;
+        root.append(heading);
+      }
       const item = document.createElement("li");
       item.className = "layer-item";
       item.dataset.target = topic.id;

@@ -121,6 +121,15 @@
 .layer-item {
   margin-bottom: 4px;
 }
+.layer-section {
+  padding: 14px 10px 4px;
+  color: var(--ui-tertiary);
+  font-size: 11px;
+  font-weight: 700;
+}
+.layer-section:first-child {
+  padding-top: 0;
+}
 .category-button {
   display: flex;
   align-items: center;
