@@ -6,9 +6,7 @@ import test from "node:test";
 const CAP = 250;
 const dirs = ["ui-components/js/samples", "ui-components/js/components"];
 // Ratchet: definition files over the cap before the rule. Counts only go down; remove an entry once it fits.
-const overCapBefore = {
-  "ui-components/js/components/mock-screens.js": 472,
-};
+const overCapBefore = {};
 
 test("sample and definition modules stay under the line cap or shrink their ratchet", () => {
   const over = [];
