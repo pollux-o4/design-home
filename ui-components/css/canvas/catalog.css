@@ -63,12 +63,14 @@
 }
 .component-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 12px;
   justify-content: space-between;
 }
+/* The text keeps a readable measure; on narrow cards the links wrap below it instead. */
 .component-card-header > div {
-  flex: 1;
+  flex: 1 1 14rem;
   min-width: 0;
 }
 .component-title {
