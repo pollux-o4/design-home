@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { parseShard, planShards } from "./shards.mjs";
 import { unitTestFiles } from "./test-unit.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -14,13 +15,10 @@ const allFiles = [
     .map((name) => `${directory}/${name}`),
 );
 
-// TEST_SHARD="i/n" runs the browser files whose sorted index ≡ i-1 (mod n); unit files run in the check job.
-const shard = process.env.TEST_SHARD?.match(/^(\d+)\/(\d+)$/);
-const files = shard
-  ? allFiles
-      .filter((file) => !unitTestFiles.includes(file))
-      .filter((_, index) => index % Number(shard[2]) === Number(shard[1]) - 1)
-  : allFiles;
+// TEST_SHARD="i/n" runs one time-balanced share of the browser files; unit files run in the check job.
+const shard = parseShard(process.env.TEST_SHARD);
+const browserFiles = allFiles.filter((file) => !unitTestFiles.includes(file));
+const files = shard ? planShards(browserFiles, shard.count)[shard.index - 1].files : allFiles;
 
 // Browser engines share the CI runner; serialize files to avoid starving actionability frames.
 const concurrency = process.env.CI ? 1 : 4;

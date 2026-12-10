@@ -14,6 +14,7 @@ export const unitTestFiles = [
   "tests/module-size.test.mjs",
   "tests/runtime-changes.test.mjs",
   "tests/release-plan.test.mjs",
+  "tests/test-shards.test.mjs",
   "catalog/tests/library.test.js",
   "catalog/tests/export-library.test.js",
   "catalog/tests/module-boundaries.test.js",

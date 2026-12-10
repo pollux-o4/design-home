@@ -54,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -64,9 +64,9 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Browser tests ${{ matrix.shard }}/3
+      - name: Browser tests ${{ matrix.shard }}/5
         env:
-          TEST_SHARD: ${{ matrix.shard }}/3
+          TEST_SHARD: ${{ matrix.shard }}/5
         run: node scripts/quality/test.mjs
       - name: Preserve browser failure evidence
         if: failure()
