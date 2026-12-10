@@ -25,7 +25,7 @@ test("component browsing, full sample bounds, search recovery and official refer
         // This sweep checks layout, so it opens groups directly; real clicks are covered below.
         const bounds = await page.evaluate(() => {
           const view = document.querySelector("main");
-          let cards = true;
+          const overflow = [];
           let measured = 0;
           for (const group of document.querySelectorAll("#canvas-grid .pattern-summary")) {
             group.click();
@@ -33,7 +33,10 @@ test("component browsing, full sample bounds, search recovery and official refer
               ".pattern-panel:not([hidden]) .component-body",
             )) {
               measured++;
-              cards &&= e.scrollWidth <= e.clientWidth + 1;
+              if (e.scrollWidth > e.clientWidth + 1)
+                overflow.push(
+                  `${e.closest(".component-card")?.querySelector("[data-sample-id]")?.dataset.sampleId}:${e.scrollWidth}>${e.clientWidth}`,
+                );
             }
           }
           return {
@@ -42,13 +45,13 @@ test("component browsing, full sample bounds, search recovery and official refer
             view: view.scrollWidth,
             client: view.clientWidth,
             measured,
-            cards,
+            overflow,
           };
         });
         assert.ok(bounds.measured > 0, `no samples measured at ${width}, category ${i}`);
         assert.ok(bounds.page <= bounds.width, JSON.stringify(bounds));
         assert.ok(bounds.view <= bounds.client + 1, JSON.stringify(bounds));
-        assert.ok(bounds.cards, `sample overflow at ${width}, category ${i}`);
+        assert.deepEqual(bounds.overflow, [], `sample overflow at ${width}, category ${i}`);
       }
       await page.close();
     });
