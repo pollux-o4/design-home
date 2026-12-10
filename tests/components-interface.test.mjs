@@ -7,8 +7,8 @@ test("component browsing, full sample bounds, search recovery and official refer
   withSite(async ({ browser, origin }) => {
     const errors = [];
     const url = `${origin}/ui-components/index.html`;
-    const open = async (width) => {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const open = async (width, options = {}) => {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, ...options });
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(url);
       await page.locator(".pattern-topic-card").first().waitFor();
@@ -16,30 +16,36 @@ test("component browsing, full sample bounds, search recovery and official refer
     };
     // Widths are independent layouts, so each sweeps every category on its own page.
     await forEachConcurrent([320, 390, 768, 1440], 4, async (width) => {
-      const page = await open(width);
+      // Reduced motion settles each single-open panel synchronously, so no closing panel is measured.
+      const page = await open(width, { reducedMotion: "reduce" });
       const categories = page.locator(".category-button");
       for (let i = 0; i < (await categories.count()); i++) {
         await categories.nth(i).click();
         assert.equal(await page.locator(".pattern-topic-header").count(), 1);
         // This sweep checks layout, so it opens groups directly; real clicks are covered below.
-        await page.evaluate(async () => {
-          for (const group of document.querySelectorAll("#canvas-grid .pattern-summary"))
-            group.click();
-          for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
-        });
-        await page.locator(".component-body").first().waitFor();
         const bounds = await page.evaluate(() => {
           const view = document.querySelector("main");
+          let cards = true;
+          let measured = 0;
+          for (const group of document.querySelectorAll("#canvas-grid .pattern-summary")) {
+            group.click();
+            for (const e of document.querySelectorAll(
+              ".pattern-panel:not([hidden]) .component-body",
+            )) {
+              measured++;
+              cards &&= e.scrollWidth <= e.clientWidth + 1;
+            }
+          }
           return {
             page: document.body.scrollWidth,
             width: innerWidth,
             view: view.scrollWidth,
             client: view.clientWidth,
-            cards: [...document.querySelectorAll(".component-body")].every(
-              (e) => e.scrollWidth <= e.clientWidth + 1,
-            ),
+            measured,
+            cards,
           };
         });
+        assert.ok(bounds.measured > 0, `no samples measured at ${width}, category ${i}`);
         assert.ok(bounds.page <= bounds.width, JSON.stringify(bounds));
         assert.ok(bounds.view <= bounds.client + 1, JSON.stringify(bounds));
         assert.ok(bounds.cards, `sample overflow at ${width}, category ${i}`);
