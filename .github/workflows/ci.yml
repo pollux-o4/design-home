@@ -1,9 +1,8 @@
 name: CI
 
-# dev 푸시가 통합 커밋을 검사한다. dev→main 릴리스 PR은 같은 트리라 다시 검사하지 않는다(ADR-0007).
+# PR만 검사한다. dev는 최신 상태와 ci-ok를 요구하므로 dev 끝은 항상 검사된 트리이고,
+# dev→main 릴리스 PR은 같은 트리라 다시 검사하지 않는다(ADR-0007).
 on:
-  push:
-    branches: [dev]
   pull_request:
   workflow_dispatch:
 
@@ -30,7 +29,7 @@ jobs:
       - name: Detect runtime changes
         id: changes
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
         run: node scripts/quality/runtime-changes.mjs "$BASE" >> "$GITHUB_OUTPUT"
       - name: Audit dependencies
         run: pnpm audit --audit-level=high

@@ -1,6 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { forEachConcurrent } from "./support/pool.mjs";
 import { createStaticServer } from "./support/static-server.mjs";
 let browser, server, base;
 before(async () => {
@@ -263,29 +264,35 @@ test("popover light dismiss, tooltip keyboard, chip recovery and stepper bounds"
   }
 });
 test("all sample definitions keep accessible labels and responsive bounds", async () => {
-  const p = await browser.newPage();
+  const pages = await Promise.all(Array.from({ length: 4 }, () => browser.newPage()));
   const errors = [];
-  p.on("pageerror", (e) => errors.push(e.message));
-  await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  for (const p of pages) {
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  }
   try {
-    await p.goto(base);
-    const definitions = await p.evaluate(() =>
+    await pages[0].goto(base);
+    const definitions = await pages[0].evaluate(() =>
       Object.values(ComponentModules)
         .flatMap((m) => CanvasCatalog.create().components(m))
         .map((c) => ({ id: c.id, render: c.render() })),
     );
     assert.equal(new Set(definitions.map((d) => d.id)).size, definitions.length);
-    for (const definition of definitions) {
+    await forEachConcurrent(definitions, pages.length, async (definition, worker) => {
+      const p = pages[worker];
       assert.equal(
         /on(click|change|input|drop)=|style=|\p{Extended_Pictographic}/u.test(definition.render),
         false,
         definition.id,
       );
-      for (const width of [320, 768, 1440]) {
+      // One mount per definition: shrink the viewport in place, ending at the narrowest width.
+      await p.setViewportSize({ width: 1440, height: 900 });
+      await p.goto(`${base}?view=specimen&component=${definition.id}`);
+      await p.locator(".sample").waitFor();
+      for (const width of [1440, 768, 320]) {
         await p.setViewportSize({ width, height: 900 });
-        await p.goto(`${base}?view=specimen&component=${definition.id}`);
-        await p.locator(".sample").waitFor();
-        const checks = await p.evaluate(() => {
+        const checks = await p.evaluate(async () => {
+          await new Promise(requestAnimationFrame);
           const root = document.querySelector(".sample");
           return {
             overflow: root.scrollWidth > root.clientWidth + 1,
@@ -308,13 +315,10 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
         assert.deepEqual(checks.inputs, [], definition.id);
       }
       // Hidden modes have their own layouts, so the narrowest width visits every mode too.
-      await p.setViewportSize({ width: 320, height: 900 });
-      await p.goto(`${base}?view=specimen&component=${definition.id}`);
       const overflowing = await p.evaluate(async () => {
         const root = document.querySelector(".sample");
-        const modes = [...root.querySelectorAll("[data-mode-switch] [data-mode]")];
         const bad = [];
-        for (const button of modes) {
+        for (const button of root.querySelectorAll("[data-mode-switch] [data-mode]")) {
           button.click();
           await new Promise(requestAnimationFrame);
           if (root.scrollWidth > root.clientWidth + 1) bad.push(button.dataset.mode);
@@ -322,10 +326,10 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
         return bad;
       });
       assert.deepEqual(overflowing, [], `${definition.id} modes overflow at 320`);
-    }
+    });
     assert.deepEqual(errors, []);
   } finally {
-    await p.close();
+    await Promise.all(pages.map((p) => p.close()));
   }
 });
 
