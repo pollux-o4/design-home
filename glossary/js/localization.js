@@ -1,21 +1,25 @@
 import { createTextLocalizer } from "../../shared/js/text-localizer.js";
-import descriptions from "./entry-messages-en.js";
 import interfaceMessages from "./messages-en.js";
 import screenMessages from "./messages-en-screens.js";
+import patternMessages from "./messages-en-patterns.js";
 
 export function localizeGlossary(entries, root) {
   const messages = { ...interfaceMessages, ...screenMessages };
   for (const entry of entries) {
     messages[entry.title] = entry.term;
-    if (descriptions[entry.id]) messages[entry.desc] = descriptions[entry.id];
+    if (entry.en) messages[entry.desc] = entry.en;
   }
   // One-letter keys (weekday headers) match whole strings only; inside text they would split words.
   const phrases = Object.keys(messages)
     .filter((phrase) => phrase.length > 1)
     .sort((a, b) => b.length - a.length);
+  // Sample text matches its exact source only, so it never joins the O(phrases) substring pass.
+  const exact = { ...patternMessages, ...messages };
   const translate = (source) => {
     const trimmed = source.trim();
-    if (messages[trimmed]) return source.replace(trimmed, messages[trimmed]);
+    if (exact[trimmed]) return source.replace(trimmed, exact[trimmed]);
+    const copyLabel = /^(.*) 복사$/.exec(trimmed);
+    if (copyLabel && messages[copyLabel[1]]) return `Copy ${messages[copyLabel[1]]}`;
     const example = /^(.*) 예시 체험$/.exec(trimmed);
     if (example && messages[example[1]]) return `${messages[example[1]]} example`;
     const steps = /^이번 달 ([\d,]+) 걸음$/.exec(trimmed);
@@ -28,6 +32,8 @@ export function localizeGlossary(entries, root) {
     if (spring) return `Spring damping: ${spring[1]}. Higher values settle faster.`;
     const card = /^첫 번째 카드가 (.*?)로 바뀌었습니다\.$/.exec(trimmed);
     if (card) return `The first card is now ${translate(card[1])}.`;
+    const typeStyle = /^(.*?) 글자 스타일$/.exec(trimmed);
+    if (typeStyle) return `${translate(typeStyle[1])} text style`;
     const selected = /^(.*?) 선택$/.exec(trimmed);
     if (selected) return `${translate(selected[1])} selected`;
     const date = /^선택 일시: (.*)$/.exec(trimmed);
@@ -73,5 +79,5 @@ export function localizeGlossary(entries, root) {
   };
   document.addEventListener("dh:language-change", update);
   update();
-  return { update };
+  return { update, translate };
 }

@@ -88,4 +88,32 @@ export const motionSketches = {
     '<circle cx="59" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m50 22 6 6 12-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
   "sheet-rise":
     '<rect x="14" y="6" width="90" height="32" rx="5" opacity=".18"/><path d="M14 23a5 5 0 0 1 5-5h80a5 5 0 0 1 5 5v15H14z"/><path d="M48 23h22" stroke="white" stroke-width="2" opacity=".65"/><path d="M59 14V8m-4 4 4-4 4 4"/>',
+  cursor:
+    '<circle cx="30" cy="22" r="12" opacity=".2"/><circle cx="30" cy="22" r="4"/><path d="M70 12l10 22 3-9 9-3z"/>',
+  hover:
+    '<rect x="10" y="14" width="40" height="16" rx="8" opacity=".3"/><rect x="66" y="10" width="44" height="22" rx="11"/><path d="M92 26l6 12 2-5 5-2z" opacity=".6"/>',
+  "screen-swap":
+    '<rect x="8" y="8" width="40" height="28" rx="4" opacity=".3"/><path d="M54 22h12m-4-4 4 4-4 4"/><rect x="72" y="8" width="40" height="28" rx="4"/>',
+  "icon-morph":
+    '<path d="M12 14h22M12 22h22M12 30h22"/><path d="M48 22h14m-4-4 4 4-4 4"/><path d="M80 12l20 20M100 12 80 32"/>',
+  "icon-toggle":
+    '<circle cx="28" cy="22" r="11" opacity=".3"/><path d="M22 22l4 4 8-8"/><path d="M50 22h14m-4-4 4 4-4 4"/><circle cx="90" cy="22" r="11"/>',
+  tap: '<circle cx="59" cy="22" r="6"/><circle cx="59" cy="22" r="13" opacity=".25"/>',
+  "long-press":
+    '<circle cx="40" cy="22" r="6"/><path d="M58 22a14 14 0 1 1-4-10" opacity=".5"/><path d="M76 16h30M76 28h20"/>',
+  "double-tap":
+    '<circle cx="44" cy="22" r="6"/><circle cx="44" cy="22" r="12" opacity=".2"/><circle cx="76" cy="22" r="6"/><circle cx="76" cy="22" r="12" opacity=".2"/>',
+  swipe: '<circle cx="20" cy="22" r="6"/><path d="M32 22h66m-8-6 8 6-8 6"/>',
+  "swipe-delete":
+    '<rect x="8" y="12" width="70" height="20" rx="4" opacity=".3"/><rect x="82" y="12" width="28" height="20" rx="4"/><path d="M90 18l12 8M102 18l-12 8" opacity=".4"/>',
+  "edge-swipe":
+    '<path d="M10 6v32" opacity=".4"/><circle cx="18" cy="22" r="5"/><path d="M28 22h40m-7-6 7 6-7 6"/><rect x="78" y="8" width="32" height="28" rx="4" opacity=".5"/>',
+  "drag-drop":
+    '<rect x="10" y="10" width="26" height="24" rx="4"/><path d="M42 22q24-18 44 0m-7-5 7 5-8 3" opacity=".6"/><rect x="84" y="10" width="26" height="24" rx="4" opacity=".2"/>',
+  "pull-refresh":
+    '<rect x="30" y="20" width="58" height="18" rx="4" opacity=".3"/><path d="M59 4v10m-5-5 5 5 5-5"/><path d="M72 12a6 6 0 1 1-2-4" opacity=".6"/>',
+  pinch:
+    '<circle cx="34" cy="14" r="5"/><circle cx="84" cy="30" r="5"/><path d="M42 18l12 6M76 26l-12-6" opacity=".5"/><rect x="50" y="14" width="18" height="16" rx="3" opacity=".3"/>',
+  "scale-in":
+    '<rect x="20" y="17" width="10" height="10" rx="2" opacity=".3"/><path d="M38 22h14m-4-4 4 4-4 4"/><rect x="62" y="8" width="36" height="28" rx="5"/>',
 };

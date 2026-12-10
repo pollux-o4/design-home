@@ -9,6 +9,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 html[lang="en"] .term-english,
+html[lang="en"] .variant-english,
 html[lang="en"] .detail-english {
   display: none;
 }
@@ -186,6 +187,39 @@ h1 {
 .list-meta b {
   color: var(--ui-text);
   font-weight: 600;
+}
+.list-meta {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.copy-terms,
+.copy-term {
+  min-height: 24px;
+  border: 1px solid var(--ui-line);
+  border-radius: 8px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+.copy-terms {
+  margin-left: auto;
+  padding: 4px 10px;
+}
+.copy-term {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--ui-secondary);
+}
+.copy-terms:hover,
+.copy-term:hover {
+  border-color: var(--ui-text);
+  color: var(--ui-text);
+}
+.copy-status:empty {
+  display: none;
 }
 .term-category {
   border: 1px solid var(--ui-line);
@@ -481,6 +515,21 @@ h1 {
   color: var(--ui-secondary);
   font-size: 14px;
   margin: -4px 0 20px;
+}
+.term-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ui-secondary);
+}
+.term-variants li:not(:last-child)::after {
+  content: "·";
+  padding: 0 6px;
 }
 .detail-definition {
   font-size: 16px;
@@ -1582,4 +1631,72 @@ h1 {
   height: 4px;
   border-radius: 2px;
   background: var(--ui-border);
+}
+
+/* Variant comparison grid (UX-001 한눈 비교) */
+.variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.variant-grid > .variant-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+  background: var(--ui-subtle);
+  overflow: hidden;
+}
+.variant-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.variant-english {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ui-secondary);
+}
+.variant-grid > .variant-cell .variant-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-secondary);
+}
+.variant-grid > .variant-cell [data-mode-switch] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.variant-sample {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.variant-sample > * {
+  max-width: 100%;
+  min-width: 0;
+  zoom: 0.78;
+}
+@media (max-width: 480px) {
+  .example-stage {
+    padding: 20px 12px;
+  }
+  .variant-sample > * {
+    zoom: 0.72;
+  }
 }

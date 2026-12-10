@@ -1,3 +1,11 @@
+/** The sample's choices under a term, so its family is visible at a glance; null for single-form terms. */
+function variantList(entry, el, className) {
+  if (!entry.variants?.length) return null;
+  const list = el("ul", className);
+  list.setAttribute("aria-label", "하위 방식");
+  for (const name of entry.variants) list.append(el("li", "", name));
+  return list;
+}
 function table(items, context) {
   const table = context.el("table", "terms-table");
   const caption = context.el("caption", "sr-only", "용어, 뜻, 시각적 예시와 체험");
@@ -22,8 +30,12 @@ function table(items, context) {
     );
     const english = context.el("span", "term-english", entry.term);
     english.lang = "en";
-    name.append(title, english);
+    const copyButton = context.button("복사", "copy-term", () => context.onCopy(entry, copyButton));
+    copyButton.setAttribute("aria-label", `${entry.title} 복사`);
+    name.append(title, english, copyButton);
     const definition = context.el("td", "term-definition", entry.desc);
+    const variants = variantList(entry, context.el, "term-variants");
+    if (variants) definition.append(variants);
     const preview = context.el("td", "term-preview");
     const trigger = context.button("", "try-button", () => context.onExpand(entry, row, trigger));
     trigger.dataset.expand = entry.id;
@@ -48,7 +60,10 @@ export function renderGlossaryList(context) {
   const { state, entries, categories, search, container, status, el, button } = context;
   const query = state.query.trim().toLocaleLowerCase();
   const filtered = entries.filter((entry) =>
-    [entry.title, entry.term, entry.desc].join(" ").toLocaleLowerCase().includes(query),
+    [entry.title, entry.term, entry.desc, ...(entry.variants ?? [])]
+      .join(" ")
+      .toLocaleLowerCase()
+      .includes(query),
   );
   search.value = state.query;
   document.querySelector("#clear-search").hidden = !state.query;
@@ -101,4 +116,5 @@ export function renderGlossaryList(context) {
     );
     container.prepend(notice);
   }
+  return filtered;
 }

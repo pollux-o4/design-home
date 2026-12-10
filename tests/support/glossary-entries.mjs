@@ -23,3 +23,9 @@ async function loadPatterns() {
 export async function loadGlossaryEntries() {
   return createGlossary(createGlossarySource(await loadPatterns()));
 }
+
+/** Every Patterns sample id, in catalog order. */
+export async function loadPatternIds() {
+  const catalog = await loadPatterns();
+  return catalog.modules.flatMap((module) => catalog.components(module).map(({ id }) => id));
+}

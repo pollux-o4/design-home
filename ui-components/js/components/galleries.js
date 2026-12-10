@@ -154,7 +154,7 @@
           define({
             id: "search-patterns",
             title: "검색 9가지",
-            term: "검색",
+            term: "Search Patterns",
             level: "basic",
             reference: "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/search",
             desc: "같은 숙소 목록을 기본·자동완성·최근·인기·필터·범위·빈 상태·음성·결과 개수로 바꿉니다.",
@@ -166,7 +166,7 @@
           define({
             id: "tab-variants",
             title: "탭 9가지",
-            term: "탭",
+            term: "Tab Variants",
             level: "basic",
             reference: "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
             desc: "하나의 탭 상태와 키보드 이동을 9가지 시각 스타일로 비교합니다.",
@@ -178,7 +178,7 @@
           define({
             id: "card-variants",
             title: "카드 9가지",
-            term: "카드",
+            term: "Card Variants",
             level: "basic",
             reference: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap",
             desc: "같은 숙소 데이터를 상품·리스트·오버레이·가로·펼침·스와이프·뒤집기·KPI·선택 카드로 표현합니다.",
@@ -190,7 +190,7 @@
           define({
             id: "type-styles",
             title: "글자 스타일 9가지",
-            term: "글자 스타일",
+            term: "Type Styles",
             level: "basic",
             reference: "https://developer.mozilla.org/en-US/docs/Web/CSS/text-shadow",
             desc: "시스템 폰트와 CSS만으로 9가지 타이포그래피 스타일을 실시간 문구로 확인합니다.",

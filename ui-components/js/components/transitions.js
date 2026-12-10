@@ -100,7 +100,7 @@
     },
   ];
   const tile = ({ key, label, on, off, shape }) =>
-    `<button type="button" class="tr-tile" data-icon-toggle="${key}" aria-pressed="false" data-say-on="${on}" data-say-off="${off}">${glyph(shape)}<span>${label}</span></button>`;
+    `<button type="button" class="tr-tile" data-icon-toggle="${key}" data-replay aria-pressed="false" data-say-on="${on}" data-say-off="${off}">${glyph(shape)}<span>${label}</span></button>`;
 
   const rows = [
     ["모션 리듬 가이드", "곡선과 길이로 리듬 만들기", "is-blue"],
@@ -108,8 +108,8 @@
     ["마이크로 인터랙션", "작은 반응으로 신뢰 쌓기", "is-green"],
   ]
     .map(
-      ([title, sub, tone]) =>
-        `<button type="button" class="tr-row" data-open-detail data-title="${title}"><span class="tr-thumb ${tone}" aria-hidden="true"></span><span><strong>${title}</strong><small>${sub}</small></span></button>`,
+      ([title, sub, tone], index) =>
+        `<button type="button" class="tr-row" data-open-detail${index === 0 ? " data-replay" : ""} data-title="${title}"><span class="tr-thumb ${tone}" aria-hidden="true"></span><span><strong>${title}</strong><small>${sub}</small></span></button>`,
     )
     .join("");
   const modes = [
@@ -155,7 +155,7 @@
       ${rows}
     </div>
     <div class="mock-screen tr-detail" data-screen="detail" hidden>
-      <button type="button" class="tr-back" data-back>‹ 뒤로</button>
+      <button type="button" class="tr-back" data-back data-replay>‹ 뒤로</button>
       <div class="tr-hero" data-stagger-item aria-hidden="true"></div>
       <h4 data-detail-title data-stagger-item>모션 리듬 가이드</h4>
       <p data-stagger-item>화면 맥락에 맞는 전환 곡선과 방향을 골라 시선을 자연스럽게 잇습니다.</p>

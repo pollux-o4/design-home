@@ -129,7 +129,7 @@
   ];
 
   const renderCard = ({ key, ko, en, preview }) =>
-    `<div class="pe-card pe-${key}" data-pe-effect="${key}" ${key === "grab" ? "" : 'tabindex="0"'} role="group" aria-label="${ko} (${en})">
+    `<div class="pe-card pe-${key}" data-pe-effect="${key}" data-replay="pointer" ${key === "grab" ? "" : 'tabindex="0"'} role="group" aria-label="${ko} (${en})">
   <div class="pe-preview">${preview}</div>
   <div class="pe-meta"><strong>${ko}</strong><small>${en}</small></div>
 </div>`;

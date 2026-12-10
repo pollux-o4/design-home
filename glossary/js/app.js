@@ -4,6 +4,9 @@ import { visual } from "./visual.js";
 import { mount } from "../../ui-components/js/samples/runtime.js";
 import { localizeGlossary } from "./localization.js";
 import { renderGlossaryList } from "./list-view.js";
+import { formatTerm, formatTermList } from "./term-clipboard.js";
+import { writeClipboard } from "../../shared/js/clipboard.js";
+import { renderVariantGrid } from "./variant-grid.js";
 
 const patterns = window.CanvasCatalog.create(window.ComponentModules);
 const catalog = createGlossarySource(patterns);
@@ -72,13 +75,24 @@ function demo(entry, large = false, initialExample = state.example) {
       history.replaceState(null, "", routeHref(state));
     }
     stage.replaceChildren();
+    delete root.dataset.autoplay;
     const definition = catalog.find(id);
-    const sample = el("div", "example-content");
-    sample.innerHTML = definition.render();
-    stage.append(sample);
-    dispose = definition.mount
-      ? definition.mount(sample.firstElementChild)
-      : mount(sample.firstElementChild, definition.behavior);
+    if (entry.variants?.length > 1) {
+      dispose = renderVariantGrid({
+        root,
+        stage,
+        definition,
+        entry,
+        english: localization.translate,
+      });
+    } else {
+      const sample = el("div", "example-content");
+      sample.innerHTML = definition.render();
+      stage.append(sample);
+      dispose = definition.mount
+        ? definition.mount(sample.firstElementChild)
+        : mount(sample.firstElementChild, definition.behavior);
+    }
     choices
       .querySelectorAll("button")
       .forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.sample === id)));
@@ -110,6 +124,10 @@ function demo(entry, large = false, initialExample = state.example) {
   return root;
 }
 function openInline(entry, row, trigger, initialExample = "") {
+  trigger
+    .closest(".category-panel")
+    ?.getAnimations()
+    .forEach((a) => a.finish());
   const wasOpen = expanded === entry.id;
   disposeDemo();
   disposeDemo = () => {};
@@ -126,11 +144,22 @@ function openInline(entry, row, trigger, initialExample = "") {
   const extra = document.getElementById(`example-${entry.id}`);
   extra.hidden = false;
   extra.firstElementChild.append(demo(entry, false, initialExample));
+  extra.scrollIntoView({ block: "nearest" });
   trigger.setAttribute("aria-expanded", "true");
   trigger.querySelector(".try-label").textContent = "접기";
 }
+const copyStatus = document.querySelector("#copy-status");
+const isEnglish = () => document.documentElement.lang === "en";
+const copy = (text, target = copyStatus) =>
+  writeClipboard(text, target, "복사하지 못했어요. 텍스트를 선택해 직접 복사하세요.");
+let visibleEntries = entries;
+document
+  .querySelector("#copy-terms")
+  .addEventListener("click", () =>
+    copy(formatTermList(visibleEntries, categories, isEnglish(), localization.translate)),
+  );
 function renderList() {
-  renderGlossaryList({
+  visibleEntries = renderGlossaryList({
     state,
     entries,
     categories,
@@ -143,6 +172,7 @@ function renderList() {
     visual,
     navigate,
     onExpand: openInline,
+    onCopy: (entry, target) => copy(formatTerm(entry, isEnglish(), localization.translate), target),
   });
 }
 

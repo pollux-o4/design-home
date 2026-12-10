@@ -7,6 +7,9 @@ import test from "node:test";
 import { runSecurityScan } from "../scripts/security/secrets.mjs";
 import { checkStagedBiome } from "../scripts/security/staged-biome.mjs";
 
+// Git hooks export GIT_DIR and friends; inherited, they point fixture commands at this repository.
+for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete process.env[name];
+
 const repoRoot = resolve(import.meta.dirname, "..");
 const leak = ["glpat-", "01234567890123456789"].join("");
 const password = ["Sunset", "Cobalt", "Lantern", "47!"].join("-");

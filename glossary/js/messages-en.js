@@ -1,4 +1,5 @@
 export default {
+  "하위 방식": "Variants",
   용어집: "Glossary",
   "올바른 이메일을 입력해주세요.": "Enter a valid email address.",
   "이름을 입력해주세요.": "Enter your name.",
@@ -73,6 +74,11 @@ export default {
   "일치하는 용어가 없어요.": "No matching terms.",
   "다른 단어로 찾아보세요.": "Try a different search.",
   "검색 초기화": "Clear search",
+  "목록 복사": "Copy list",
+  복사됨: "Copied",
+  복사: "Copy",
+  "복사하지 못했어요. 텍스트를 선택해 직접 복사하세요.":
+    "Could not copy. Select the text and copy it manually.",
   지우기: "Clear",
   "읽는 것에서, 경험하는 것으로.": "From reading to experiencing.",
   "직접 해보기": "Try it yourself",

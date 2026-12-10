@@ -5,6 +5,10 @@ import { createStaticServer } from "./support/static-server.mjs";
 import { readRoute, routeHref } from "../glossary/js/route.js";
 import { mkdir } from "node:fs/promises";
 import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
+import { motionDemos } from "../glossary/js/motion-demos.js";
+
+// Glossary-owned demos expose the motion controls; Patterns-backed motion terms show the Patterns sample.
+const ownMotion = new Set(motionDemos.map((demo) => demo.id));
 
 const fixture = [{ id: "modal", category: "ui" }];
 test("glossary routes preserve search and reject mismatched or missing terms", () => {
@@ -160,7 +164,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
         .evaluateAll((nodes) => nodes.map((node) => node.dataset.expand));
       for (const id of uiTerms) {
         await page.locator(`[data-expand="${id}"]`).click();
-        assert.equal(await page.locator(".expanded-row:visible .sample").count(), 1, id);
+        assert.ok((await page.locator(".expanded-row:visible .sample").count()) >= 1, id);
       }
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
@@ -220,7 +224,11 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
         .evaluateAll((nodes) => nodes.map((node) => node.innerHTML.trim()));
       assert.equal(sketches.length, motionRows);
       assert.ok(sketches.every(Boolean), "Each motion term needs a diagram");
-      assert.equal(new Set(sketches).size, 49, "Different motions need distinguishable diagrams");
+      assert.equal(
+        new Set(sketches).size,
+        motionRows,
+        "Different motions need distinguishable diagrams",
+      );
       assert.equal(await page.locator(".expanded-row:visible").count(), 0);
       await page.screenshot({
         path: ".legacy-review/glossary-motion-list.png",
@@ -232,8 +240,8 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
       assert.equal(motionTerms.length, motionRows);
       for (const id of motionTerms) {
         await page.locator(`[data-expand="${id}"]`).click();
-        assert.equal(await page.locator(".expanded-row:visible .sample").count(), 1, id);
-        if (!id.startsWith("glossary-")) {
+        assert.ok((await page.locator(".expanded-row:visible .sample").count()) >= 1, id);
+        if (ownMotion.has(id)) {
           assert.equal(await page.locator(".motion-more").getAttribute("open"), null);
           await page.locator("[data-play]").click();
           assert.ok(
