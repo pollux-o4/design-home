@@ -79,5 +79,5 @@ export function localizeGlossary(entries, root) {
   };
   document.addEventListener("dh:language-change", update);
   update();
-  return { update };
+  return { update, translate };
 }

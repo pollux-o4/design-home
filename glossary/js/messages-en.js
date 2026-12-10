@@ -1,4 +1,5 @@
 export default {
+  "하위 방식": "Variants",
   용어집: "Glossary",
   "올바른 이메일을 입력해주세요.": "Enter a valid email address.",
   "이름을 입력해주세요.": "Enter your name.",

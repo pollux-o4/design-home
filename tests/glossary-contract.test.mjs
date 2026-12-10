@@ -26,3 +26,43 @@ test("glossary lists every Patterns sample exactly once", async () => {
   );
   assert.equal(new Set(ids).size, ids.length);
 });
+
+test("glossary names concepts, not sample counts, and lists each sample's choices under it", async () => {
+  const entries = await loadGlossaryEntries();
+  // "로그인 방식 9가지" goes stale when a sample is added; the count belongs to the demo.
+  assert.deepEqual(
+    entries.filter((entry) => /\d+\s*가지/u.test(entry.title)).map((entry) => entry.id),
+    [],
+  );
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  assert.equal(byId.get("login-methods").variants.length, 9);
+  assert.ok(byId.get("login-methods").variants.includes("패스키"));
+  assert.equal(byId.get("cursor-effects").variants.length, 9);
+  assert.equal(byId.get("icon-morphs").variants.length, 9);
+});
+
+test("copied terms carry their family's choices in both languages", async () => {
+  const { formatTerm } = await import("../glossary/js/term-clipboard.js");
+  const english = {
+    ...(await import("../glossary/js/messages-en-patterns.js")).default,
+    ...(await import("../glossary/js/messages-en.js")).default,
+    ...(await import("../glossary/js/messages-en-screens.js")).default,
+  };
+  const entries = await loadGlossaryEntries();
+  // An untranslated choice would leak Korean into an English prompt.
+  assert.deepEqual(
+    entries.flatMap((entry) =>
+      (entry.variants ?? []).filter((name) => /[가-힣]/u.test(name) && !english[name]),
+    ),
+    [],
+  );
+  const login = entries.find((entry) => entry.id === "login-methods");
+  assert.match(
+    formatTerm(login),
+    /^로그인 방식 \(Sign-in Methods\): .+\n {2}- 소셜 · 인증번호 · .*패스키/u,
+  );
+  assert.match(
+    formatTerm(login, true, (text) => english[text] ?? text),
+    /\n {2}- Social · Code · .*Passkey/u,
+  );
+});

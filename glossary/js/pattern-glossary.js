@@ -1,4 +1,5 @@
 import terms from "./pattern-terms.js";
+import { classify } from "./variants/kinds.js";
 
 // Strategy tables: a Patterns module decides the glossary category and the fallback sketch of its terms.
 const moduleCategory = {
@@ -51,15 +52,19 @@ export function createPatternEntries(catalog) {
     catalog.components(module).map((definition) => {
       const term = terms[definition.id];
       if (!term) throw new Error(`Missing glossary term: ${definition.id}`);
+      const classified = classify(definition.render());
       return {
         ...definition,
-        title: term.title ?? definition.title,
+        // A sample count ("9가지") names the demo, not the concept.
+        title: term.title ?? definition.title.replace(/\s*\d+가지$/u, ""),
         term: term.term ?? definition.term,
         desc: term.desc,
         en: term.en,
         category: moduleCategory[module.id] ?? "ui",
         visual: term.visual ?? moduleVisual[module.id],
         samples: [definition.id],
+        variants: classified?.names ?? [],
+        variantKind: classified?.kind ?? null,
       };
     }),
   );

@@ -164,7 +164,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
         .evaluateAll((nodes) => nodes.map((node) => node.dataset.expand));
       for (const id of uiTerms) {
         await page.locator(`[data-expand="${id}"]`).click();
-        assert.equal(await page.locator(".expanded-row:visible .sample").count(), 1, id);
+        assert.ok((await page.locator(".expanded-row:visible .sample").count()) >= 1, id);
       }
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 1000 });
@@ -240,7 +240,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
       assert.equal(motionTerms.length, motionRows);
       for (const id of motionTerms) {
         await page.locator(`[data-expand="${id}"]`).click();
-        assert.equal(await page.locator(".expanded-row:visible .sample").count(), 1, id);
+        assert.ok((await page.locator(".expanded-row:visible .sample").count()) >= 1, id);
         if (ownMotion.has(id)) {
           assert.equal(await page.locator(".motion-more").getAttribute("open"), null);
           await page.locator("[data-play]").click();

@@ -167,6 +167,7 @@ export default {
     visual: "grid",
   },
   "search-patterns": {
+    title: "검색 패턴",
     desc: "입력에 따라 결과를 바로 걸러 보여줍니다.",
     en: "Filter results as you type.",
     visual: "search",
@@ -795,10 +796,12 @@ export default {
     en: "The opening top section of a web page that presents the core message and action.",
   },
   "tab-variants": {
+    title: "탭 스타일",
     desc: "같은 탭 탐색 구조를 밑줄·알약 등 다양한 시각 스타일로 표현합니다.",
     en: "Present the same tab navigation pattern in different visual styles.",
   },
   "card-variants": {
+    title: "카드 변형",
     desc: "목적과 맥락에 맞게 정보를 담는 다양한 카드 레이아웃 변형입니다.",
     en: "Variations of card layouts tailored to different content types and contexts.",
   },
