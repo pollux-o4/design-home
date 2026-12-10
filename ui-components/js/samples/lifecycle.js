@@ -18,6 +18,12 @@ export function createScope(root) {
       timers.add(timer);
       return timer;
     },
+    every(handler, delay) {
+      if (abort.signal.aborted) return;
+      const timer = setInterval(handler, delay);
+      cleanup.push(() => clearInterval(timer));
+      return timer;
+    },
     cancel(timer) {
       clearTimeout(timer);
       timers.delete(timer);

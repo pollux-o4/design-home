@@ -5,7 +5,7 @@
   "title": "오류와 재시도",
   "summary": "실패에서 재시도로 이어지는 연결 복구 시나리오",
   "kind": "component",
-  "category": "states-and-feedback",
+  "category": "notifications-and-feedback",
   "keywords": ["오류와 재시도", "error-retry", "접근성", "피드백"],
   "useCases": ["오류와 재시도"],
   "sourcePath": "ui-components/index.html",

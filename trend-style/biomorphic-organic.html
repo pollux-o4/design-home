@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="flora">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+  <title>Biomorphic / Organic SaaS Analytics Dashboard</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit for smooth organic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  
+  <link rel="stylesheet" href="assets/biomorphic-organic/styles.css">
+</head>
+<body>
+
+  <!-- Hidden SVG Gooey Filter Definitions for Dynamic Organic Morphing -->
+  <svg style="width:0; height:0; position:absolute;" aria-hidden="true">
+    <defs>
+      <filter id="gooey">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="gooey" />
+        <feComposite in="SourceGraphic" in2="gooey" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Living Morphing Background Blobs -->
+  <div class="bio-canvas-bg">
+    <div class="living-blob blob-1"></div>
+    <div class="living-blob blob-2"></div>
+    <div class="living-blob blob-3"></div>
+  </div>
+
+  <!-- FIXED TOP-RIGHT 6-VERSION THEME SWITCHER -->
+  <div data-theme-switcher="html" class="version-switcher-bar">
+    <div class="switcher-label">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+      Bio Theme:
+    </div>
+    <button class="theme-btn active" data-theme-value="flora">
+      <span class="color-dot"></span> Flora Pastel
+    </button>
+    <button class="theme-btn" data-theme-value="biolum">
+      <span class="color-dot"></span> Deep Biolum
+    </button>
+    <button class="theme-btn" data-theme-value="terracotta">
+      <span class="color-dot"></span> Terracotta Soil
+    </button>
+    <button class="theme-btn" data-theme-value="forest">
+      <span class="color-dot"></span> Forest Canopy
+    </button>
+    <button class="theme-btn" data-theme-value="cyberbio">
+      <span class="color-dot"></span> Cyber Bio-Tech
+    </button>
+    <button class="theme-btn" data-theme-value="coral">
+      <span class="color-dot"></span> Coral Reef
+    </button>
+  </div>
+
+  <!-- APP WRAPPER CONTAINER -->
+  <div class="app-wrapper">
+
+    <!-- BIOMORPHIC ACCORDION SIDEBAR -->
+    <aside class="sidebar">
+<button type="button" class="responsive-menu-toggle" aria-expanded="false" onclick="const expanded=this.parentElement.classList.toggle('mobile-menu-open');this.setAttribute('aria-expanded', String(expanded));">☰ Navigation</button>
+      <div>
+        <!-- Brand Header -->
+        <div class="brand-header">
+          <div class="brand-logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.21 19.57 10.56 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">ORGANICA</div>
+            <div class="brand-subtitle">Bio-Flow Analytics</div>
+          </div>
+        </div>
+
+        <!-- Accordion Navigation -->
+        <div class="nav-section-title">Core Modules</div>
+        <ul class="nav-list">
+          <!-- Accordion Item 1: Analytics -->
+          <li class="nav-item open active">
+            <div class="nav-link" onclick="toggleAccordion(this)">
+              <div class="nav-link-left">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H7v-4h5v4zm0-6H7V7h5v4zm5 6h-4V7h4v10z"/></svg>
+                <span>Analytics</span>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <ul class="submenu">
+              <li class="submenu-item"><a href="#" class="active">Bio-Overview</a></li>
+              <li class="submenu-item"><a href="#">Conversion Flow</a></li>
+              <li class="submenu-item"><a href="#">Cell Retention</a></li>
+              <li class="submenu-item"><a href="#">Live Funnels</a></li>
+            </ul>
+          </li>
+
+          <!-- Accordion Item 2: Reports -->
+          <li class="nav-item">
+            <div class="nav-link" onclick="toggleAccordion(this)">
+              <div class="nav-link-left">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                <span>Bio-Reports</span>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <ul class="submenu">
+              <li class="submenu-item"><a href="#">Performance Log</a></li>
+              <li class="submenu-item"><a href="#">Cohort Matrix</a></li>
+              <li class="submenu-item"><a href="#">Export CSV Stream</a></li>
+            </ul>
+          </li>
+
+          <!-- Accordion Item 3: Team -->
+          <li class="nav-item">
+            <div class="nav-link" onclick="toggleAccordion(this)">
+              <div class="nav-link-left">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                <span>Bio-Nodes</span>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <ul class="submenu">
+              <li class="submenu-item"><a href="#">Active Organisms</a></li>
+              <li class="submenu-item"><a href="#">Permissions Mesh</a></li>
+            </ul>
+          </li>
+
+          <!-- Accordion Item 4: Settings -->
+          <li class="nav-item">
+            <div class="nav-link" onclick="toggleAccordion(this)">
+              <div class="nav-link-left">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                <span>Settings</span>
+              </div>
+              <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+            <ul class="submenu">
+              <li class="submenu-item"><a href="#">Organica Config</a></li>
+              <li class="submenu-item"><a href="#">Bio-Sync Keys</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sidebar Footer Controls -->
+      <div class="sidebar-footer">
+        <div class="toggle-widget">
+          <div class="toggle-label">
+            <svg style="width:16px; height:16px; fill:var(--accent-1);" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            Living Blobs
+          </div>
+          <input type="checkbox" id="blobSyncToggle" class="switch-input" checked onchange="toggleLivingBlobs(this)">
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD CONTENT AREA -->
+    <main class="main-content">
+
+      <!-- TOP HEADER BAR -->
+      <header class="top-header">
+        <div class="header-title-group">
+          <div class="dashboard-title">
+            <span class="bio-pulse-dot"></span>
+            Performance Cellular Stream
+          </div>
+          <div class="dashboard-subtitle">Real-time organic metrics & dynamic fluid growth telemetry</div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Profile Switcher Dropdown -->
+          <div class="dropdown-container">
+            <div class="profile-pill" onclick="toggleDropdown('profileDropdown')">
+              <div class="profile-avatar">AO</div>
+              <div class="profile-info">
+                <div class="profile-name">Acme Organics</div>
+                <div class="profile-role">Enterprise Bio-Plan</div>
+              </div>
+              <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+            <div id="profileDropdown" class="dropdown-menu">
+              <div class="dropdown-option selected" onclick="selectProfile(this, 'Acme Organics')">Acme Organics</div>
+              <div class="dropdown-option" onclick="selectProfile(this, 'BioHealth AI')">BioHealth AI</div>
+              <div class="dropdown-option" onclick="selectProfile(this, 'FloraLabs Global')">FloraLabs Global</div>
+            </div>
+          </div>
+
+          <!-- Date Range Selector Dropdown -->
+          <div class="dropdown-container">
+            <button class="dropdown-btn" onclick="toggleDropdown('dateDropdown')">
+              <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+              <span id="selectedDateLabel">This Month</span>
+              <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div id="dateDropdown" class="dropdown-menu">
+              <div class="dropdown-option" onclick="changeDateRange('Today')">Today</div>
+              <div class="dropdown-option" onclick="changeDateRange('This Week')">This Week</div>
+              <div class="dropdown-option selected" onclick="changeDateRange('This Month')">This Month</div>
+              <div class="dropdown-option" onclick="changeDateRange('This Year')">This Year</div>
+            </div>
+          </div>
+
+          <!-- Quick Action Modal Trigger Button -->
+          <button class="btn-action-primary" onclick="openModal()">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            + New Project
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTROLS BAR & DATA VIEW TABS ([Daily] [Weekly] [Monthly]) -->
+      <div class="controls-bar">
+        <div class="section-headline">
+          Fluid Telemetry View
+        </div>
+        <div class="data-tabs">
+          <button class="tab-btn" onclick="switchDataTab('daily', this)">Daily</button>
+          <button class="tab-btn active" onclick="switchDataTab('weekly', this)">Weekly</button>
+          <button class="tab-btn" onclick="switchDataTab('monthly', this)">Monthly</button>
+        </div>
+      </div>
+
+      <!-- DRAGGABLE KPI METRIC CARDS GRID -->
+      <div class="widget-grid" id="kpiGrid">
+        
+        <!-- KPI Card 1 -->
+        <div class="kpi-card" draggable="true">
+          <div class="kpi-bg-blob"></div>
+          <div class="kpi-header">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </div>
+            <div class="kpi-badge">+14.8% ▲</div>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Organic Revenue</div>
+            <div class="kpi-value" id="kpi-revenue" data-target="128450">$128,450</div>
+          </div>
+          <div class="kpi-footer">
+            <svg style="width:12px; height:12px; fill:var(--accent-1)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            +$16,400 vs previous period
+          </div>
+        </div>
+
+        <!-- KPI Card 2 -->
+        <div class="kpi-card" draggable="true">
+          <div class="kpi-bg-blob"></div>
+          <div class="kpi-header">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="kpi-badge">+8.2% ▲</div>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Active Bio-Nodes</div>
+            <div class="kpi-value" id="kpi-nodes" data-target="42890">42,890</div>
+          </div>
+          <div class="kpi-footer">
+            <svg style="width:12px; height:12px; fill:var(--accent-1)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            3,420 active concurrent flows
+          </div>
+        </div>
+
+        <!-- KPI Card 3 -->
+        <div class="kpi-card" draggable="true">
+          <div class="kpi-bg-blob"></div>
+          <div class="kpi-header">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="kpi-badge">Optimal</div>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Cell Retention</div>
+            <div class="kpi-value" id="kpi-retention" data-target="98.4">98.4%</div>
+          </div>
+          <div class="kpi-footer">
+            <svg style="width:12px; height:12px; fill:var(--accent-1)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            99.1% biological stability
+          </div>
+        </div>
+
+        <!-- KPI Card 4 -->
+        <div class="kpi-card" draggable="true">
+          <div class="kpi-bg-blob"></div>
+          <div class="kpi-header">
+            <div class="kpi-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            </div>
+            <div class="kpi-badge">-180ms</div>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Flow Latency</div>
+            <div class="kpi-value" id="kpi-latency" data-target="1.24">1.24s</div>
+          </div>
+          <div class="kpi-footer">
+            <svg style="width:12px; height:12px; fill:var(--accent-1)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Ultra-fast organic routing
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INTERACTIVE CHARTS SECTION -->
+      <div class="charts-row">
+
+        <!-- Chart 1: Smooth Organic Bezier Line/Area Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <div class="chart-title">Bio-Flow Growth & Traffic Curves</div>
+              <div class="chart-desc">Continuous fluid spline representing multi-cellular engagement rate</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <span class="legend-dot" style="background:var(--chart-line)"></span> Revenue Stream
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot" style="background:var(--chart-line-2)"></span> Bio-Nodes
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG Chart Container -->
+          <div class="svg-chart-container" id="lineChartContainer">
+            <!-- Dynamic Tooltip -->
+            <div class="chart-tooltip" id="chartTooltip">
+              <div class="tooltip-date" id="ttDate">MAY 14</div>
+              <div class="tooltip-val" id="ttVal">$18,400</div>
+            </div>
+            
+            <svg viewBox="0 0 800 280" preserveAspectRatio="none" id="lineChartSvg">
+              <!-- SVG Gradients -->
+              <defs>
+                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--chart-line)" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="var(--chart-line)" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Dynamic Area Path -->
+              <path id="chartAreaPath" fill="url(#chartGradient)" d="" />
+              <!-- Dynamic Smooth Organic Bezier Line Path -->
+              <path id="chartLinePath" fill="none" stroke="var(--chart-line)" stroke-width="4" stroke-linecap="round" d="" />
+
+              <!-- Interactive Data Points -->
+              <g id="chartPointsGroup"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Chart 2: Cellular Radial Donut Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <div class="chart-title">Cell Density</div>
+              <div class="chart-desc">Organic segment allocation</div>
+            </div>
+          </div>
+
+          <div class="cellular-radial-box">
+            <svg viewBox="0 0 200 200" style="width:220px; height:220px;">
+              <!-- Background Ring -->
+              <circle cx="100" cy="100" r="75" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="18" />
+              <!-- Animated Bio Donut Segments -->
+              <circle cx="100" cy="100" r="75" fill="none" stroke="var(--accent-1)" stroke-width="18" stroke-dasharray="471" stroke-dashoffset="140" stroke-linecap="round" transform="rotate(-90 100 100)" />
+              <circle cx="100" cy="100" r="75" fill="none" stroke="var(--accent-2)" stroke-width="18" stroke-dasharray="471" stroke-dashoffset="310" stroke-linecap="round" transform="rotate(45 100 100)" />
+              <circle cx="100" cy="100" r="75" fill="none" stroke="var(--accent-3)" stroke-width="18" stroke-dasharray="471" stroke-dashoffset="400" stroke-linecap="round" transform="rotate(160 100 100)" />
+            </svg>
+
+            <div class="radial-center-text">
+              <div class="radial-val" id="radialCenterVal">84.6%</div>
+              <div class="radial-lbl">Density</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RECENT BIO-FLOW ACTIVITIES TABLE -->
+      <div class="table-card">
+        <div class="chart-header">
+          <div class="chart-title-box">
+            <div class="chart-title">Recent Bio-Node Activity</div>
+            <div class="chart-desc">Live Telemetry updates from connected organisms</div>
+          </div>
+        </div>
+
+        <table class="bio-table">
+          <thead>
+            <tr>
+              <th>Bio-Node / Organism</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Flow Volume</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="node-cell">
+                  <div class="node-avatar">FX</div>
+                  <div>
+                    <div>FloraX Synthetix</div>
+                    <div style="font-size:0.7rem; color:var(--text-muted);">ID: #BIO-9021</div>
+                  </div>
+                </div>
+              </td>
+              <td>Cellular Mesh</td>
+              <td><span class="status-pill status-active">● Active</span></td>
+              <td>$42,800</td>
+              <td>2 mins ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="node-cell">
+                  <div class="node-avatar">ML</div>
+                  <div>
+                    <div>MicroLab Gen II</div>
+                    <div style="font-size:0.7rem; color:var(--text-muted);">ID: #BIO-4410</div>
+                  </div>
+                </div>
+              </td>
+              <td>Enzyme Stream</td>
+              <td><span class="status-pill status-syncing">● Syncing</span></td>
+              <td>$18,950</td>
+              <td>14 mins ago</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="node-cell">
+                  <div class="node-avatar">CP</div>
+                  <div>
+                    <div>CoralPulse Core</div>
+                    <div style="font-size:0.7rem; color:var(--text-muted);">ID: #BIO-8832</div>
+                  </div>
+                </div>
+              </td>
+              <td>Aqua Fluid</td>
+              <td><span class="status-pill status-pending">● Pending</span></td>
+              <td>$9,400</td>
+              <td>1 hour ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL / SLIDE-OVER POPUP ("+ NEW PROJECT") -->
+  <div class="modal-overlay" id="newProjectModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Initialize New Bio-Project</div>
+        <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <form onsubmit="handleProjectSubmit(event)" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="form-group">
+          <label class="form-label">Project / Organism Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Chlorophyll Synth v3" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bio-Category</label>
+          <select class="form-select">
+            <option>Cellular Telemetry</option>
+            <option>Enzyme Flow</option>
+            <option>Botanical Stream</option>
+            <option>Bioluminescent Mesh</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Target Initial Capacity ($)</label>
+          <input type="number" class="form-input" placeholder="50000" value="50000" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-action-primary">Create Bio-Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMPLETE JAVASCRIPT CONTROLLER -->
+  <script src="../shared/js/dashboard-kit.js"></script>
+<!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="../shared/js/count-up.js"></script>
+<script src="assets/biomorphic-organic/01-controls.js"></script>
+<script src="assets/biomorphic-organic/02-metrics.js"></script>
+<script src="assets/biomorphic-organic/03-workspace.js"></script>
+<script src="assets/biomorphic-organic/04-feedback-and-startup.js"></script>
+
+<!-- Draggable Theme Switcher Script -->
+<script src="../shared/js/draggable-switcher.js"></script>
+
+</body>
+</html>

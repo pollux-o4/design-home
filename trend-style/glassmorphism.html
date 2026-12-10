@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+  <title>NEXUS Analytics // Glassmorphism SaaS Dashboard</title>
+    <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="assets/glassmorphism/styles.css">
+</head>
+<body data-theme="cyberpunk-glass">
+
+  <!-- Background Orbs & Texture Grid -->
+  <div class="orb-container">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- Top-Right 6-Version Theme Switcher -->
+  <div data-theme-switcher class="theme-switcher-bar version-switcher" role="toolbar" aria-label="Glass style versions">
+    <span class="switcher-label">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L2 22h20L12 2z"/></svg>
+      Glass Styles:
+    </span>
+    <button class="switcher-btn active" data-theme-value="cyberpunk-glass">Cyberpunk</button>
+    <button class="switcher-btn" data-theme-value="aurora-frost">Aurora Frost</button>
+    <button class="switcher-btn" data-theme-value="crystal-light">Crystal Light</button>
+    <button class="switcher-btn" data-theme-value="holographic-prism">Holographic</button>
+    <button class="switcher-btn" data-theme-value="tinted-midnight">Tinted Midnight</button>
+    <button class="switcher-btn" data-theme-value="sunset-emerald">Sunset Emerald</button>
+  </div>
+
+
+  <header class="poster-hero" aria-labelledby="posterTitle">
+    <ul class="micro-grid" aria-hidden="true"><li>SIGNAL</li><li>FROST</li><li>LAYER</li><li>DEPTH</li><li>REFRACT</li><li>BLUR 24</li><li>OPACITY</li><li>LIGHT</li><li>INTERFACE</li><li>MOTION</li><li>PANE</li><li>TRACE</li></ul>
+    <div class="poster-copy">
+      <p class="poster-kicker">Issue 04 &mdash; Glassmorphism</p>
+      <h1 id="posterTitle" class="poster-title">UI <span>&amp;</span> IXD</h1>
+      <p class="poster-lede">Frosted panes sit above a live field. Blur gives depth, a bright top edge gives light, and the border bends colour like real glass.</p>
+      <a class="poster-cta" href="#dashboard">Inspect the dashboard</a>
+    </div>
+    <div class="poster-art" aria-hidden="true">
+      <svg class="profile-svg" viewBox="0 0 480 540" focusable="false">
+        <defs>
+          <path id="profileShape" d="M196 112 C176 120 160 140 154 164 C150 180 150 192 146 202 L140 212 C146 218 152 222 152 230 C146 246 128 264 112 284 C108 290 112 296 122 298 L140 300 C136 306 132 310 132 314 C136 318 144 320 146 322 C140 326 134 330 136 336 C140 342 150 346 154 350 C150 360 148 370 152 380 C160 396 184 402 212 404 C222 420 226 450 222 540 L384 540 C372 500 364 462 368 430 A26 26 0 0 0 404 392 A26 26 0 0 0 424 346 A26 26 0 0 0 432 298 A26 26 0 0 0 426 250 A26 26 0 0 0 408 206 A26 26 0 0 0 380 170 A26 26 0 0 0 344 142 A26 26 0 0 0 302 122 A26 26 0 0 0 258 108 A26 26 0 0 0 222 102 A26 26 0 0 0 196 112 Z"/>
+          <clipPath id="band0"><rect x="-40" y="0.0" width="560" height="19.7"/></clipPath><clipPath id="band1"><rect x="-40" y="19.3" width="560" height="19.7"/></clipPath><clipPath id="band2"><rect x="-40" y="38.6" width="560" height="19.7"/></clipPath><clipPath id="band3"><rect x="-40" y="57.9" width="560" height="19.7"/></clipPath><clipPath id="band4"><rect x="-40" y="77.1" width="560" height="19.7"/></clipPath><clipPath id="band5"><rect x="-40" y="96.4" width="560" height="19.7"/></clipPath><clipPath id="band6"><rect x="-40" y="115.7" width="560" height="19.7"/></clipPath><clipPath id="band7"><rect x="-40" y="135.0" width="560" height="19.7"/></clipPath><clipPath id="band8"><rect x="-40" y="154.3" width="560" height="19.7"/></clipPath><clipPath id="band9"><rect x="-40" y="173.6" width="560" height="19.7"/></clipPath><clipPath id="band10"><rect x="-40" y="192.9" width="560" height="19.7"/></clipPath><clipPath id="band11"><rect x="-40" y="212.1" width="560" height="19.7"/></clipPath><clipPath id="band12"><rect x="-40" y="231.4" width="560" height="19.7"/></clipPath><clipPath id="band13"><rect x="-40" y="250.7" width="560" height="19.7"/></clipPath><clipPath id="band14"><rect x="-40" y="270.0" width="560" height="19.7"/></clipPath><clipPath id="band15"><rect x="-40" y="289.3" width="560" height="19.7"/></clipPath><clipPath id="band16"><rect x="-40" y="308.6" width="560" height="19.7"/></clipPath><clipPath id="band17"><rect x="-40" y="327.9" width="560" height="19.7"/></clipPath><clipPath id="band18"><rect x="-40" y="347.1" width="560" height="19.7"/></clipPath><clipPath id="band19"><rect x="-40" y="366.4" width="560" height="19.7"/></clipPath><clipPath id="band20"><rect x="-40" y="385.7" width="560" height="19.7"/></clipPath><clipPath id="band21"><rect x="-40" y="405.0" width="560" height="19.7"/></clipPath><clipPath id="band22"><rect x="-40" y="424.3" width="560" height="19.7"/></clipPath><clipPath id="band23"><rect x="-40" y="443.6" width="560" height="19.7"/></clipPath><clipPath id="band24"><rect x="-40" y="462.9" width="560" height="19.7"/></clipPath><clipPath id="band25"><rect x="-40" y="482.1" width="560" height="19.7"/></clipPath><clipPath id="band26"><rect x="-40" y="501.4" width="560" height="19.7"/></clipPath><clipPath id="band27"><rect x="-40" y="520.7" width="560" height="19.7"/></clipPath>
+        </defs>
+        <use href="#profileShape" clip-path="url(#band0)" class="slice" transform="translate(0 0)"/><use href="#profileShape" clip-path="url(#band1)" class="slice slice-alt" transform="translate(-4 0)"/><use href="#profileShape" clip-path="url(#band2)" class="slice" transform="translate(2 0)"/><use href="#profileShape" clip-path="url(#band3)" class="slice" transform="translate(-9 0)"/><use href="#profileShape" clip-path="url(#band4)" class="slice slice-alt" transform="translate(-6 0)"/><use href="#profileShape" clip-path="url(#band5)" class="slice" transform="translate(5 0)"/><use href="#profileShape" clip-path="url(#band6)" class="slice" transform="translate(-6 0)"/><use href="#profileShape" clip-path="url(#band7)" class="slice slice-alt" transform="translate(0 0)"/><use href="#profileShape" clip-path="url(#band8)" class="slice" transform="translate(8 0)"/><use href="#profileShape" clip-path="url(#band9)" class="slice" transform="translate(-9 0)"/><use href="#profileShape" clip-path="url(#band10)" class="slice slice-alt" transform="translate(5 0)"/><use href="#profileShape" clip-path="url(#band11)" class="slice" transform="translate(-2 0)"/><use href="#profileShape" clip-path="url(#band12)" class="slice" transform="translate(-9 0)"/><use href="#profileShape" clip-path="url(#band13)" class="slice slice-alt" transform="translate(-6 0)"/><use href="#profileShape" clip-path="url(#band14)" class="slice" transform="translate(2 0)"/><use href="#profileShape" clip-path="url(#band15)" class="slice" transform="translate(2 0)"/><use href="#profileShape" clip-path="url(#band16)" class="slice slice-alt" transform="translate(-6 0)"/><use href="#profileShape" clip-path="url(#band17)" class="slice" transform="translate(-2 0)"/><use href="#profileShape" clip-path="url(#band18)" class="slice" transform="translate(-6 0)"/><use href="#profileShape" clip-path="url(#band19)" class="slice slice-alt" transform="translate(5 0)"/><use href="#profileShape" clip-path="url(#band20)" class="slice" transform="translate(2 0)"/><use href="#profileShape" clip-path="url(#band21)" class="slice" transform="translate(-9 0)"/><use href="#profileShape" clip-path="url(#band22)" class="slice slice-alt" transform="translate(8 0)"/><use href="#profileShape" clip-path="url(#band23)" class="slice" transform="translate(-6 0)"/><use href="#profileShape" clip-path="url(#band24)" class="slice" transform="translate(-2 0)"/><use href="#profileShape" clip-path="url(#band25)" class="slice slice-alt" transform="translate(8 0)"/><use href="#profileShape" clip-path="url(#band26)" class="slice" transform="translate(-9 0)"/><use href="#profileShape" clip-path="url(#band27)" class="slice" transform="translate(8 0)"/>
+        <rect class="scanline" x="0" y="0" width="480" height="2"/>
+      </svg>
+      <div class="glass-lens lens-front"></div>
+      <div class="glass-bridge"></div>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-layout" id="dashboard">
+
+    <!-- Accordion Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="brand-title">NEXUS</span>
+        <span class="brand-version">v4.8</span>
+      </div>
+
+      <!-- Live Sync Switcher Widget -->
+      <div class="sync-widget">
+        <div class="sync-info">
+          <div class="pulse-dot" id="syncPulse"></div>
+          <span id="syncText">Live Telemetry</span>
+        </div>
+        <div class="toggle-switch checked" id="liveSyncToggle" onclick="toggleLiveSync()">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+
+      <!-- Accordion Navigation Menu -->
+      <nav class="nav-menu">
+        <div class="nav-section-title">Core Engine</div>
+
+        <!-- Accordion Item 1: Analytics (Default Open) -->
+        <div class="accordion-item open" id="nav-analytics">
+          <div class="accordion-header active" onclick="toggleAccordion('nav-analytics')">
+            <div class="header-content">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg>
+              <span>Analytics</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="accordion-body">
+            <a href="#" class="subnav-link active">Overview Matrix</a>
+            <a href="#" class="subnav-link">Realtime Traffic</a>
+            <a href="#" class="subnav-link">Conversion Funnels</a>
+            <a href="#" class="subnav-link">Cohort Retention</a>
+          </div>
+        </div>
+
+        <!-- Accordion Item 2: Performance -->
+        <div class="accordion-item" id="nav-performance">
+          <div class="accordion-header" onclick="toggleAccordion('nav-performance')">
+            <div class="header-content">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              <span>Performance</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="accordion-body">
+            <a href="#" class="subnav-link">API Response Time</a>
+            <a href="#" class="subnav-link">Error Monitor</a>
+            <a href="#" class="subnav-link">Cluster Health</a>
+          </div>
+        </div>
+
+        <!-- Accordion Item 3: Reports -->
+        <div class="accordion-item" id="nav-reports">
+          <div class="accordion-header" onclick="toggleAccordion('nav-reports')">
+            <div class="header-content">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+              <span>Reports</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="accordion-body">
+            <a href="#" class="subnav-link">Monthly Revenue</a>
+            <a href="#" class="subnav-link">User Churn Report</a>
+            <a href="#" class="subnav-link">Export Data CSV</a>
+          </div>
+        </div>
+
+        <!-- Accordion Item 4: Settings -->
+        <div class="accordion-item" id="nav-settings">
+          <div class="accordion-header" onclick="toggleAccordion('nav-settings')">
+            <div class="header-content">
+              <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+              <span>Settings</span>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+          <div class="accordion-body">
+            <a href="#" class="subnav-link">API Keys & Tokens</a>
+            <a href="#" class="subnav-link">Billing & SLA</a>
+            <a href="#" class="subnav-link">Team Permissions</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Sidebar Storage Meter -->
+      <div class="sidebar-footer">
+        <div class="gauge-title">
+          <span>CLOUD STORAGE</span>
+          <span>740 GB / 1 TB</span>
+        </div>
+        <div class="gauge-bar-bg">
+          <div class="gauge-bar-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Header & Navigation Bar -->
+      <header class="header-bar">
+        <div class="header-title-group">
+          <h2 class="dash-title">SaaS Telemetry & Revenue Dashboard</h2>
+          <p>Real-time system telemetry, cohort metrics & engine throughput</p>
+        </div>
+
+        <div class="header-actions">
+
+          <!-- Profile Switcher Dropdown -->
+          <div class="dropdown" id="profileDropdown">
+            <button class="dropdown-btn" onclick="toggleDropdown('profileDropdown')">
+              <div class="avatar-badge">AC</div>
+              <span id="selectedProfile">Acme Corp (Prod)</span>
+              <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <div class="dropdown-item selected" onclick="selectProfile('Acme Corp (Prod)')">
+                <div class="avatar-badge">AC</div> Acme Corp (Prod)
+              </div>
+              <div class="dropdown-item" onclick="selectProfile('Stark Labs (Staging)')">
+                <div class="avatar-badge" style="background:#8b5cf6">SL</div> Stark Labs (Staging)
+              </div>
+              <div class="dropdown-item" onclick="selectProfile('Cyberdyne Systems')">
+                <div class="avatar-badge" style="background:#06b6d4">CS</div> Cyberdyne Systems
+              </div>
+            </div>
+          </div>
+
+          <!-- Date Range Selector Dropdown -->
+          <div class="dropdown" id="dateDropdown">
+            <button class="dropdown-btn" onclick="toggleDropdown('dateDropdown')">
+              <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+              <span id="selectedDateRange">This Month</span>
+              <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <div class="dropdown-item" onclick="selectDateRange('Today')">Today (Aug 4)</div>
+              <div class="dropdown-item" onclick="selectDateRange('This Week')">This Week</div>
+              <div class="dropdown-item selected" onclick="selectDateRange('This Month')">This Month</div>
+              <div class="dropdown-item" onclick="selectDateRange('This Year')">This Year (2026)</div>
+            </div>
+          </div>
+
+          <!-- Quick Action Button (+ New Project Modal Trigger) -->
+          <button class="btn-primary" onclick="openModal()">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            + Add Project
+          </button>
+        </div>
+      </header>
+
+      <!-- Data View Mode Tabs Bar ([Daily] [Weekly] [Monthly]) -->
+      <div class="tabs-row">
+        <div class="tab-strip">
+          <button class="tab-btn" onclick="switchDataTab('daily', this)">Daily</button>
+          <button class="tab-btn active" onclick="switchDataTab('weekly', this)">Weekly</button>
+          <button class="tab-btn" onclick="switchDataTab('monthly', this)">Monthly</button>
+        </div>
+
+        <div class="live-status-pill">
+          <span style="color:var(--accent)">●</span> Cluster Latency: <strong style="color:var(--text-main)" id="clusterPing">142ms</strong>
+        </div>
+      </div>
+
+      <!-- Draggable KPI Metric Cards Grid -->
+      <div class="draggable-grid" id="kpiGrid">
+
+        <!-- Card 1: Total Revenue -->
+        <div class="glass-panel kpi-card" draggable="true" id="kpi-1">
+          <div class="skeleton-overlay"></div>
+          <div class="card-top">
+            <div class="kpi-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+          <div class="kpi-title">TOTAL REVENUE</div>
+          <div class="kpi-value-group">
+            <span class="kpi-number" id="val-revenue" data-target="128450" data-prefix="$">$0</span>
+            <span class="badge-trend up">▲ 18.4%</span>
+          </div>
+          <svg class="mini-sparkline" viewBox="0 0 100 30">
+            <path d="M0,25 Q15,5 30,18 T60,8 T90,20 T100,5"/>
+          </svg>
+        </div>
+
+        <!-- Card 2: Active Users -->
+        <div class="glass-panel kpi-card" draggable="true" id="kpi-2">
+          <div class="skeleton-overlay"></div>
+          <div class="card-top">
+            <div class="kpi-icon-box" style="color:var(--accent-secondary)">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+          <div class="kpi-title">ACTIVE USERS</div>
+          <div class="kpi-value-group">
+            <span class="kpi-number" id="val-users" data-target="48290" data-prefix="">0</span>
+            <span class="badge-trend up">▲ 12.1%</span>
+          </div>
+          <svg class="mini-sparkline" viewBox="0 0 100 30">
+            <path d="M0,20 Q20,28 40,12 T70,22 T100,8" style="stroke:var(--accent-secondary)"/>
+          </svg>
+        </div>
+
+        <!-- Card 3: Conversion Rate -->
+        <div class="glass-panel kpi-card" draggable="true" id="kpi-3">
+          <div class="skeleton-overlay"></div>
+          <div class="card-top">
+            <div class="kpi-icon-box" style="color:#34d399">
+              <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+          <div class="kpi-title">CONVERSION RATE</div>
+          <div class="kpi-value-group">
+            <span class="kpi-number" id="val-conversion" data-target="4.86" data-suffix="%" data-decimals="2">0.00%</span>
+            <span class="badge-trend up">▲ 0.64%</span>
+          </div>
+          <svg class="mini-sparkline" viewBox="0 0 100 30">
+            <path d="M0,28 Q25,18 50,22 T75,10 T100,4" style="stroke:#34d399"/>
+          </svg>
+        </div>
+
+        <!-- Card 4: Avg Latency -->
+        <div class="glass-panel kpi-card" draggable="true" id="kpi-4">
+          <div class="skeleton-overlay"></div>
+          <div class="card-top">
+            <div class="kpi-icon-box" style="color:#f59e0b">
+              <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+          <div class="kpi-title">AVG RESPONSE TIME</div>
+          <div class="kpi-value-group">
+            <span class="kpi-number" id="val-latency" data-target="142" data-suffix="ms">0ms</span>
+            <span class="badge-trend down">▼ 24ms</span>
+          </div>
+          <svg class="mini-sparkline" viewBox="0 0 100 30">
+            <path d="M0,8 Q30,15 50,5 T80,25 T100,12" style="stroke:#f59e0b"/>
+          </svg>
+        </div>
+
+      </div>
+
+      <!-- Main Interactive SVG Chart Panel -->
+      <div class="glass-panel chart-panel" id="mainChartPanel">
+        <div class="skeleton-overlay"></div>
+
+        <div class="chart-header">
+          <div class="chart-title-box">
+            <h2>System Performance & Throughput Trend</h2>
+            <p>Hover over chart points to inspect dynamic glass tooltips</p>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--accent)"></div>
+              <span>API Throughput (req/s)</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--accent-secondary)"></div>
+              <span>Baseline SLA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Chart Container with Dynamic Tooltip -->
+        <div class="svg-chart-container" id="chartContainer">
+          <div class="chart-tooltip" id="chartTooltip">
+            <div class="tooltip-date" id="tooltipDate">Aug 04, 2026</div>
+            <div class="tooltip-val" id="tooltipVal">14,280 req/s</div>
+          </div>
+
+          <svg class="main-svg-chart" viewBox="0 0 1000 280" preserveAspectRatio="none" id="mainSvg">
+            <defs>
+              <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background Grid Lines -->
+            <line x1="0" y1="40" x2="1000" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="0" y1="220" x2="1000" y2="220" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+            <!-- Area Gradient Fill under Main Curve -->
+            <path id="chartArea" d="M0,220 C150,180 300,60 450,120 C600,180 750,40 1000,90 L1000,260 L0,260 Z" fill="url(#chartGradient)"/>
+
+            <!-- Secondary Baseline Line -->
+            <path d="M0,190 C200,170 400,160 600,150 C800,140 1000,130 1000,130" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+
+            <!-- Primary Smooth Line Curve -->
+            <path id="chartLine" d="M0,220 C150,180 300,60 450,120 C600,180 750,40 1000,90" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Vertical Crosshair Line -->
+            <line id="crosshair" class="chart-crosshair" x1="0" y1="0" x2="0" y2="260"/>
+
+            <!-- Interactive Data Points (Nodes) -->
+            <g id="chartNodes">
+              <circle class="chart-node" cx="0" cy="220" r="6" data-date="Mon 01" data-val="6,420 req/s"/>
+              <circle class="chart-node" cx="166" cy="180" r="6" data-date="Tue 02" data-val="8,910 req/s"/>
+              <circle class="chart-node" cx="333" cy="70" r="6" data-date="Wed 03" data-val="16,840 req/s"/>
+              <circle class="chart-node" cx="500" cy="130" r="6" data-date="Thu 04" data-val="12,150 req/s"/>
+              <circle class="chart-node" cx="666" cy="170" r="6" data-date="Fri 05" data-val="9,400 req/s"/>
+              <circle class="chart-node" cx="833" cy="45" r="6" data-date="Sat 06" data-val="18,920 req/s"/>
+              <circle class="chart-node" cx="1000" cy="90" r="6" data-date="Sun 07" data-val="15,310 req/s"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Secondary Widgets Grid (Bar Chart & Donut Chart) -->
+      <div class="widgets-grid" id="widgetsGrid">
+
+        <!-- Bar Chart Widget -->
+        <div class="glass-panel chart-panel">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h2>Traffic Sources Breakdown</h2>
+              <p>Acquisition channels this period</p>
+            </div>
+          </div>
+
+          <div class="bar-chart-box">
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 75%;" data-val="42.5k Organic"></div>
+              <span class="bar-label">Organic</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 55%;" data-val="28.1k Direct"></div>
+              <span class="bar-label">Direct</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 90%; background:linear-gradient(180deg, var(--accent-secondary), rgba(255,255,255,0.05));" data-val="64.2k Referral"></div>
+              <span class="bar-label">Referral</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 40%;" data-val="19.8k Social"></div>
+              <span class="bar-label">Social</span>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height: 65%;" data-val="33.4k Email"></div>
+              <span class="bar-label">Email</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donut Chart Widget -->
+        <div class="glass-panel chart-panel">
+          <div class="chart-header">
+            <div class="chart-title-box">
+              <h2>Client Device Share</h2>
+              <p>Platform distribution across active sessions</p>
+            </div>
+          </div>
+
+          <div class="donut-container">
+            <svg class="donut-svg" viewBox="0 0 100 100">
+              <circle class="donut-circle-bg" cx="50" cy="50" r="35"/>
+              <!-- Segment 1: Desktop (58%) -->
+              <circle class="donut-segment" cx="50" cy="50" r="35" stroke="var(--accent)" stroke-dasharray="127 220" stroke-dashoffset="0"/>
+              <!-- Segment 2: Mobile (32%) -->
+              <circle class="donut-segment" cx="50" cy="50" r="35" stroke="var(--accent-secondary)" stroke-dasharray="70 220" stroke-dashoffset="-130"/>
+              <!-- Segment 3: Tablet (10%) -->
+              <circle class="donut-segment" cx="50" cy="50" r="35" stroke="#f59e0b" stroke-dasharray="22 220" stroke-dashoffset="-203"/>
+            </svg>
+
+            <div class="donut-legend-list">
+              <div class="donut-legend-item">
+                <div class="donut-legend-label">
+                  <div class="legend-dot" style="background:var(--accent)"></div>
+                  <span>Desktop Web</span>
+                </div>
+                <span class="donut-legend-val">58%</span>
+              </div>
+              <div class="donut-legend-item">
+                <div class="donut-legend-label">
+                  <div class="legend-dot" style="background:var(--accent-secondary)"></div>
+                  <span>Mobile iOS/Android</span>
+                </div>
+                <span class="donut-legend-val">32%</span>
+              </div>
+              <div class="donut-legend-item">
+                <div class="donut-legend-label">
+                  <div class="legend-dot" style="background:#f59e0b"></div>
+                  <span>Tablet / Other</span>
+                </div>
+                <span class="donut-legend-val">10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Slide-over Popup ("+ New Project") -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Analytics Project</h3>
+        <button class="modal-close-btn" aria-label="Close dialog" onclick="closeModal()">✕</button>
+      </div>
+
+      <form id="projectForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Project Identifier</label>
+          <input type="text" class="form-input" placeholder="e.g. quantum-cluster-prod" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Deployment Environment</label>
+          <select class="form-select">
+            <option>Production (US-East Edge)</option>
+            <option>Staging (EU-Central)</option>
+            <option>Development Sandbox</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Target SLA Threshold</label>
+          <input type="text" class="form-input" value="99.99% Availability">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="btnDeploy">
+            <span>Deploy Project</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript Logic -->
+  <script src="../shared/js/dashboard-kit.js"></script>
+<!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="../shared/js/count-up.js"></script>
+<script src="assets/glassmorphism/01-controls.js"></script>
+<script src="assets/glassmorphism/02-metrics.js"></script>
+<script src="assets/glassmorphism/03-workspace.js"></script>
+<script src="assets/glassmorphism/04-modal-and-startup.js"></script>
+
+<!-- Draggable Theme Switcher Script -->
+<script src="../shared/js/draggable-switcher.js"></script>
+
+</body>
+</html>

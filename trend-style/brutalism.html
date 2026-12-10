@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+    <title>BRUTAL_ANALYTICS // SaaS Performance Dashboard</title>
+    <link rel="stylesheet" href="../shared/css/trend-controls.css">
+    <link rel="stylesheet" href="assets/brutalism/styles.css">
+</head>
+<body data-theme="v1">
+
+    <!-- FIXED TOP-RIGHT 6-VERSION SWITCHER -->
+    <div class="version-switcher" id="versionSwitcher" data-theme-switcher role="group" aria-label="Theme versions">
+        <button class="version-btn active" data-theme-value="v1">V1: RAW_RED</button>
+        <button class="version-btn" data-theme-value="v2">V2: CYBER_YELLOW</button>
+        <button class="version-btn" data-theme-value="v3">V3: MATRIX_DARK</button>
+        <button class="version-btn" data-theme-value="v4">V4: SWISS_GRID</button>
+        <button class="version-btn" data-theme-value="v5">V5: PRINT_ZINE</button>
+        <button class="version-btn" data-theme-value="v6">V6: OBSIDIAN_ACID</button>
+    </div>
+
+
+    <a class="skip-link" href="#mainContentArea">Skip to dashboard</a>
+
+    <!-- EDITORIAL POSTER HERO -->
+    <header class="poster" aria-labelledby="posterTitle">
+        <span class="reg reg--tl" aria-hidden="true"></span>
+        <span class="reg reg--tr" aria-hidden="true"></span>
+        <span class="reg reg--bl" aria-hidden="true"></span>
+        <span class="reg reg--br" aria-hidden="true"></span>
+        <p class="edge-cap edge-cap--left" aria-hidden="true">BRUTAL_DASH / ISSUE 04 / PRINTED 2026.08.03 / OFFSET 1C</p>
+        <p class="edge-cap edge-cap--right" aria-hidden="true">LAT 40.71 N / LON 74.00 W / NODE US-EAST-802</p>
+
+        <div class="poster-meta">
+            <span>Field report</span>
+            <span>Revenue &amp; traffic, Q3</span>
+            <span>No. 04</span>
+        </div>
+
+        <h1 class="poster-title" id="posterTitle">
+            <span class="pw pw--1">Where</span>
+            <span class="pw pw--2">is the</span>
+            <span class="pw pw--3">money</span>
+            <span class="pw pw--4">going?</span>
+        </h1>
+
+        <figure class="photo photo--a" aria-hidden="true"><span class="photo-fig"></span><figcaption>FIG.01 / SERVER HALL</figcaption></figure>
+        <figure class="photo photo--b" aria-hidden="true"><span class="photo-fig"></span><figcaption>FIG.02 / CROWD</figcaption></figure>
+        <figure class="photo photo--c" aria-hidden="true"><span class="photo-fig"></span><figcaption>FIG.03 / CONCRETE</figcaption></figure>
+        <figure class="photo photo--d" aria-hidden="true"><span class="photo-fig"></span><figcaption>FIG.04 / HORIZON</figcaption></figure>
+
+        <div class="poster-foot">
+            <p class="poster-lede">$148,920 came in this month. 4,892 accounts pay for it. Below is the raw ledger &mdash; no gloss, no gradients, every number exposed.</p>
+            <a class="poster-cta" href="#mainContentArea">Read the ledger</a>
+        </div>
+    </header>
+
+    <!-- ANNOUNCEMENT / MARQUEE TICKER BAR -->
+    <div class="marquee-bar" role="status" aria-label="System status ticker">
+        <div class="marquee-content" id="marqueeText">
+            SYSTEM_STATUS: OPERATIONAL 100% | MONTHLY REVENUE: $148,920 (+18.4%) | ACTIVE CLUSTERS: 42/42 | SECURITY AUDIT: PASSED 2026-08-03 | SYSTEM_STATUS: OPERATIONAL 100% | MONTHLY REVENUE: $148,920 (+18.4%) | ACTIVE CLUSTERS: 42/42
+        </div>
+    </div>
+
+    <!-- APP MAIN CONTAINER -->
+    <div class="app-container">
+
+        <!-- HEADER & TOOLBAR -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-box">BRUTAL_DASH</div>
+                <div class="logo-tag">v4.8.2 // PROD</div>
+            </div>
+
+            <div class="header-controls">
+                <!-- Date Selector Dropdown -->
+                <div class="brutal-dropdown" id="dateDropdown">
+                    <button class="dropdown-trigger" onclick="toggleDropdown('dateDropdownMenu')">
+                        RANGE: <span id="selectedDateText">THIS MONTH</span> ▼
+                    </button>
+                    <div class="dropdown-menu" id="dateDropdownMenu">
+                        <div class="dropdown-item" onclick="selectDateRange('TODAY')">TODAY</div>
+                        <div class="dropdown-item" onclick="selectDateRange('THIS WEEK')">THIS WEEK</div>
+                        <div class="dropdown-item selected" onclick="selectDateRange('THIS MONTH')">THIS MONTH</div>
+                        <div class="dropdown-item" onclick="selectDateRange('THIS YEAR')">THIS YEAR</div>
+                    </div>
+                </div>
+
+                <!-- Profile Switcher Dropdown -->
+                <div class="brutal-dropdown" id="profileDropdown">
+                    <button class="dropdown-trigger" onclick="toggleDropdown('profileDropdownMenu')">
+                        SYS_ADMIN // ALICE_V ▼
+                    </button>
+                    <div class="dropdown-menu" id="profileDropdownMenu">
+                        <div class="dropdown-item">ACCOUNT SETTINGS</div>
+                        <div class="dropdown-item">API KEYS & TOKENS</div>
+                        <div class="dropdown-item">ACCESS LOGS</div>
+                        <div class="dropdown-item dropdown-item--danger">LOGOUT SYS</div>
+                    </div>
+                </div>
+
+                <!-- Quick Action CTA Button -->
+                <button class="btn-brutal" onclick="openModal()">
+                    + NEW PROJECT
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD BODY (SIDEBAR + MAIN CONTENT) -->
+        <div class="dashboard-body">
+
+            <!-- SIDEBAR NAVIGATION -->
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-section-title">NAVIGATION MENU</div>
+                    
+                    <!-- Accordion Sub-Menus -->
+                    <div class="nav-accordion">
+                        <!-- Accordion 1: Analytics -->
+                        <div class="accordion-item">
+                            <div class="accordion-header active" onclick="toggleAccordion(this)">
+                                <span>ANALYTICS</span>
+                                <span class="accordion-icon">−</span>
+                            </div>
+                            <div class="accordion-content show">
+                                <div class="sub-nav-item active" onclick="setActiveNav(this)">▸ OVERVIEW METRICS</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ TRAFFIC & CONVERSION</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ REVENUE STREAMS</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ FUNNEL PERFORMANCE</div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion 2: Reports -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>REPORTS</span>
+                                <span class="accordion-icon">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ EXECUTIVE SUMMARY</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ EXPORT DATA (CSV)</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ SCHEDULED EMAILS</div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion 3: Team -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>TEAM & ACCESS</span>
+                                <span class="accordion-icon">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ MEMBERS & ROLES</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ AUDIT TRAILS</div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion 4: Settings -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>SETTINGS</span>
+                                <span class="accordion-icon">+</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ API INTEGRATIONS</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ BILLING & INVOICES</div>
+                                <div class="sub-nav-item" onclick="setActiveNav(this)">▸ SYSTEM WEBHOOKS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Controls / Toggles -->
+                <div class="sidebar-controls">
+                    <div class="toggle-row">
+                        <span>LIVE SYNC:</span>
+                        <div class="brutal-toggle on" id="liveSyncToggle" onclick="toggleSwitch(this, 'Live Sync')">
+                            <div class="brutal-toggle-handle"></div>
+                        </div>
+                    </div>
+                    <div class="toggle-row">
+                        <span>GRID LINES:</span>
+                        <div class="brutal-toggle on" id="gridToggle" onclick="toggleSwitch(this, 'Grid Lines')">
+                            <div class="brutal-toggle-handle"></div>
+                        </div>
+                    </div>
+                    <div class="node-meta">
+                        NODE ID: #US-EAST-802<br>UPTIME: 99.98%
+                    </div>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="content-area" id="mainContentArea">
+
+                <!-- TOP BAR WITH VIEW MODE DATA TABS -->
+                <div class="content-top-bar">
+                    <div class="page-title-box">
+                        <h2>SYSTEM PERFORMANCE ANALYTICS</h2>
+                        <p>REAL-TIME AGGREGATED METRICS & REVENUE MONITORING</p>
+                    </div>
+
+                    <!-- View Mode Data Tabs -->
+                    <div class="data-tabs">
+                        <button class="tab-btn" onclick="switchDataTab(this, 'daily')">DAILY</button>
+                        <button class="tab-btn" onclick="switchDataTab(this, 'weekly')">WEEKLY</button>
+                        <button class="tab-btn active" onclick="switchDataTab(this, 'monthly')">MONTHLY</button>
+                        <button class="tab-btn" onclick="switchDataTab(this, 'yearly')">YEARLY</button>
+                    </div>
+                </div>
+
+                <!-- DRAGGABLE KPI METRIC CARDS GRID -->
+                <div class="draggable-grid" id="draggableGrid">
+
+                    <!-- KPI CARD 1 -->
+                    <div class="widget-card" draggable="true" id="widget-1">
+                        <div class="card-header">
+                            <span class="card-title">TOTAL REVENUE</span>
+                            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">::</span>
+                        </div>
+                        <div class="card-value skeleton-target" id="kpiVal1">$148,920</div>
+                        <div class="card-trend trend-up">
+                            ▲ +18.4% <span class="badge-tag">vs LAST PERIOD</span>
+                        </div>
+                        <svg class="sparkline-svg" viewBox="0 0 100 30">
+                            <path class="sparkline-path" d="M0,25 L20,18 L40,22 L60,10 L80,14 L100,4" />
+                        </svg>
+                    </div>
+
+                    <!-- KPI CARD 2 -->
+                    <div class="widget-card" draggable="true" id="widget-2">
+                        <div class="card-header">
+                            <span class="card-title">ACTIVE SUBSCRIPTIONS</span>
+                            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">::</span>
+                        </div>
+                        <div class="card-value skeleton-target" id="kpiVal2">4,892</div>
+                        <div class="card-trend trend-up">
+                            ▲ +312 NEW <span class="badge-tag">THIS WEEK</span>
+                        </div>
+                        <svg class="sparkline-svg" viewBox="0 0 100 30">
+                            <path class="sparkline-path" d="M0,20 L20,15 L40,18 L60,8 L80,12 L100,2" />
+                        </svg>
+                    </div>
+
+                    <!-- KPI CARD 3 -->
+                    <div class="widget-card" draggable="true" id="widget-3">
+                        <div class="card-header">
+                            <span class="card-title">AVERAGE CHURN RATE</span>
+                            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">::</span>
+                        </div>
+                        <div class="card-value skeleton-target" id="kpiVal3">1.42%</div>
+                        <div class="card-trend trend-down">
+                            ▼ -0.28% <span class="badge-tag">OPTIMIZED</span>
+                        </div>
+                        <svg class="sparkline-svg" viewBox="0 0 100 30">
+                            <path class="sparkline-path" d="M0,5 L20,10 L40,8 L60,20 L80,18 L100,26" />
+                        </svg>
+                    </div>
+
+                    <!-- KPI CARD 4 -->
+                    <div class="widget-card" draggable="true" id="widget-4">
+                        <div class="card-header">
+                            <span class="card-title">NET PROFIT MARGIN</span>
+                            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">::</span>
+                        </div>
+                        <div class="card-value skeleton-target" id="kpiVal4">$62,450</div>
+                        <div class="card-trend trend-up">
+                            ▲ 41.9% <span class="badge-tag">HIGH MARGIN</span>
+                        </div>
+                        <svg class="sparkline-svg" viewBox="0 0 100 30">
+                            <path class="sparkline-path" d="M0,28 L20,22 L40,15 L60,18 L80,8 L100,3" />
+                        </svg>
+                    </div>
+
+                </div>
+
+                <!-- CHARTS ROW -->
+                <div class="charts-row">
+
+                    <!-- MAIN SVG REVENUE & TRAFFIC CHART -->
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div class="chart-title-group">
+                                <h3>REVENUE & TRAFFIC FLOW TREND</h3>
+                                <p>HOVER NODES & BARS FOR DETAILED BREAKDOWN</p>
+                            </div>
+                            <div class="data-tabs">
+                                <button class="tab-btn active" id="chartTypeLineBtn" onclick="toggleChartType('line')">LINE</button>
+                                <button class="tab-btn" id="chartTypeBarBtn" onclick="toggleChartType('bar')">BAR</button>
+                            </div>
+                        </div>
+
+                        <div class="svg-chart-wrapper" id="chartWrapper">
+                            <svg class="main-svg-chart" viewBox="0 0 700 240" preserveAspectRatio="none" id="mainSvgChart">
+                                <!-- Grid Lines -->
+                                <line x1="0" y1="40" x2="700" y2="40" class="chart-grid-line" />
+                                <line x1="0" y1="90" x2="700" y2="90" class="chart-grid-line" />
+                                <line x1="0" y1="140" x2="700" y2="140" class="chart-grid-line" />
+                                <line x1="0" y1="190" x2="700" y2="190" class="chart-grid-line" />
+
+                                <!-- Bars Group (hidden by default unless bar mode) -->
+                                <g id="chartBarsGroup" style="display:none;">
+                                    <rect x="30" y="80" width="30" height="110" class="chart-bar-rect" data-val="$28,400" data-label="JAN" />
+                                    <rect x="130" y="60" width="30" height="130" class="chart-bar-rect" data-val="$42,100" data-label="FEB" />
+                                    <rect x="230" y="95" width="30" height="95" class="chart-bar-rect" data-val="$35,800" data-label="MAR" />
+                                    <rect x="330" y="45" width="30" height="145" class="chart-bar-rect" data-val="$59,200" data-label="APR" />
+                                    <rect x="430" y="30" width="30" height="160" class="chart-bar-rect" data-val="$74,500" data-label="MAY" />
+                                    <rect x="530" y="50" width="30" height="140" class="chart-bar-rect" data-val="$68,100" data-label="JUN" />
+                                    <rect x="630" y="20" width="30" height="170" class="chart-bar-rect" data-val="$89,400" data-label="JUL" />
+                                </g>
+
+                                <!-- Line Path Group -->
+                                <g id="chartLineGroup">
+                                    <path d="M45,160 L145,120 L245,140 L345,70 L445,40 L545,75 L645,25" class="chart-line-path" id="mainChartPath" />
+                                    <!-- Interactive Nodes -->
+                                    <circle cx="45" cy="160" r="5" class="chart-node" data-val="$28,400" data-label="JAN" />
+                                    <circle cx="145" cy="120" r="5" class="chart-node" data-val="$42,100" data-label="FEB" />
+                                    <circle cx="245" cy="140" r="5" class="chart-node" data-val="$35,800" data-label="MAR" />
+                                    <circle cx="345" cy="70" r="5" class="chart-node" data-val="$59,200" data-label="APR" />
+                                    <circle cx="445" cy="40" r="5" class="chart-node" data-val="$74,500" data-label="MAY" />
+                                    <circle cx="545" cy="75" r="5" class="chart-node" data-val="$68,100" data-label="JUN" />
+                                    <circle cx="645" cy="25" r="5" class="chart-node" data-val="$89,400" data-label="JUL" />
+                                </g>
+
+                                <!-- X Axis Labels -->
+                                <text x="45" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">JAN</text>
+                                <text x="145" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">FEB</text>
+                                <text x="245" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">MAR</text>
+                                <text x="345" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">APR</text>
+                                <text x="445" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">MAY</text>
+                                <text x="545" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">JUN</text>
+                                <text x="645" y="220" font-family="var(--font-mono)" font-size="11" fill="var(--text-main)" text-anchor="middle" font-weight="bold">JUL</text>
+                            </svg>
+
+                            <!-- Hover Tooltip -->
+                            <div class="brutal-tooltip" id="chartTooltip">
+                                <span id="tooltipLabel">JAN</span>: <span id="tooltipVal">$28,400</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONVERSION FUNNEL CHART -->
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div class="chart-title-group">
+                                <h3>CONVERSION FUNNEL</h3>
+                                <p>USER ACQUISITION STAGES</p>
+                            </div>
+                        </div>
+
+                        <div class="funnel-container">
+                            <div class="funnel-stage">
+                                <div class="funnel-label">
+                                    <span>1. TOTAL IMPRESSIONS</span>
+                                    <span>248,900</span>
+                                </div>
+                                <div class="funnel-bar-outer">
+                                    <div class="funnel-bar-inner w-100"></div>
+                                </div>
+                            </div>
+
+                            <div class="funnel-stage">
+                                <div class="funnel-label">
+                                    <span>2. SITE VISITORS</span>
+                                    <span>94,200 (37.8%)</span>
+                                </div>
+                                <div class="funnel-bar-outer">
+                                    <div class="funnel-bar-inner w-70"></div>
+                                </div>
+                            </div>
+
+                            <div class="funnel-stage">
+                                <div class="funnel-label">
+                                    <span>3. FREE SIGNUPS</span>
+                                    <span>18,450 (19.5%)</span>
+                                </div>
+                                <div class="funnel-bar-outer">
+                                    <div class="funnel-bar-inner w-45"></div>
+                                </div>
+                            </div>
+
+                            <div class="funnel-stage">
+                                <div class="funnel-label">
+                                    <span>4. PAID SUBSCRIBERS</span>
+                                    <span>4,892 (26.5%)</span>
+                                </div>
+                                <div class="funnel-bar-outer">
+                                    <div class="funnel-bar-inner w-28"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM TABLE WIDGET -->
+                <div class="table-card">
+                    <div class="chart-card-header">
+                        <div class="chart-title-group">
+                            <h3>RECENT TRANSACTION AUDIT LOG</h3>
+                            <p>REAL-TIME SUBSCRIPTION BILLING & EVENT STREAM</p>
+                        </div>
+                        <button class="btn-brutal btn-secondary" onclick="triggerToast('AUDIT LOG EXPORTED (.CSV)')">
+                            EXPORT CSV
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="brutal-table">
+                            <thead>
+                                <tr>
+                                    <th>TX_ID</th>
+                                    <th>CUSTOMER / ENTITY</th>
+                                    <th>PLAN TYPE</th>
+                                    <th>AMOUNT</th>
+                                    <th>STATUS</th>
+                                    <th>TIMESTAMP</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#TX-9041</td>
+                                    <td>ACME CORP (ENTERPRISE)</td>
+                                    <td>ANNUAL SCALE</td>
+                                    <td>$12,400.00</td>
+                                    <td><span class="status-pill status-success">COMPLETED</span></td>
+                                    <td>2026-08-03 23:41:12</td>
+                                    <td><button class="btn-brutal btn-mini" onclick="triggerToast('INVOICE PDF GENERATED')">INVOICE</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TX-9040</td>
+                                    <td>CYBERDYNE SYSTEMS</td>
+                                    <td>PRO TIER</td>
+                                    <td>$890.00</td>
+                                    <td><span class="status-pill status-success">COMPLETED</span></td>
+                                    <td>2026-08-03 22:15:04</td>
+                                    <td><button class="btn-brutal btn-mini" onclick="triggerToast('INVOICE PDF GENERATED')">INVOICE</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TX-9039</td>
+                                    <td>WEYLAND-YUTANI LTD</td>
+                                    <td>CUSTOM CLUSTER</td>
+                                    <td>$4,500.00</td>
+                                    <td><span class="status-pill status-pending">PENDING</span></td>
+                                    <td>2026-08-03 21:04:55</td>
+                                    <td><button class="btn-brutal btn-mini" onclick="triggerToast('PAYMENT RETRY INITIATED')">RETRY</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#TX-9038</td>
+                                    <td>TYRELL LABS</td>
+                                    <td>STARTER LITE</td>
+                                    <td>$149.00</td>
+                                    <td><span class="status-pill status-failed">FAILED</span></td>
+                                    <td>2026-08-03 19:30:11</td>
+                                    <td><button class="btn-brutal btn-mini" onclick="triggerToast('DISPATCHED FLAGGED NOTICE')">FLAG</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- MODAL SLIDE-OVER POPUP ("+ NEW PROJECT") -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3 class="font-head modal-title">+ INITIALIZE NEW PROJECT</h3>
+                <button class="modal-close-btn" onclick="closeModal()" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>PROJECT IDENTIFIER / NAME</label>
+                    <input type="text" class="brutal-input" placeholder="e.g. PROJECT_NEBULA_V2" id="projNameInput" />
+                </div>
+
+                <div class="form-group">
+                    <label>INFRASTRUCTURE CLUSTER</label>
+                    <select class="brutal-select">
+                        <option>AWS US-EAST-1 (VIRGINIA)</option>
+                        <option>EU-CENTRAL-1 (FRANKFURT)</option>
+                        <option>AP-NORTHEAST-1 (TOKYO)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ALLOCATED MONTHLY BUDGET ($)</label>
+                    <input type="number" class="brutal-input" value="5000" />
+                </div>
+
+                <div class="form-group">
+                    <label>PROJECT DESCRIPTION / SCOPE</label>
+                    <textarea class="brutal-textarea" rows="4" placeholder="Enter brutalist architectural requirements..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-brutal btn-secondary" onclick="closeModal()">ABORT</button>
+                <button class="btn-brutal" onclick="submitProject()">DEPLOY PROJECT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script src="../shared/js/dashboard-kit.js"></script>
+<!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="../shared/js/count-up.js"></script>
+<script src="assets/brutalism/01-controls.js"></script>
+<script src="assets/brutalism/02-metrics.js"></script>
+<script src="assets/brutalism/03-workspace.js"></script>
+<script src="assets/brutalism/04-feedback-and-startup.js"></script>
+
+<!-- Draggable Theme Switcher Script -->
+<script src="../shared/js/draggable-switcher.js"></script>
+
+</body>
+</html>

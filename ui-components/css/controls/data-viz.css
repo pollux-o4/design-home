@@ -1,0 +1,401 @@
+.mock-card[data-viz] {
+  --viz-1: var(--ui-action);
+  --viz-2: #7cb8ff;
+  --viz-3: #b9d7ff;
+}
+
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.viz-axis {
+  stroke: var(--ui-border, var(--ui-secondary));
+  stroke-width: 1;
+}
+
+.viz-grid-line {
+  stroke: var(--ui-border, var(--ui-secondary));
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.35;
+}
+
+.viz-axis-label {
+  font-size: 10px;
+  fill: var(--ui-secondary);
+  text-anchor: middle;
+}
+
+.viz-bar-val {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--ui-text);
+  text-anchor: middle;
+  transition: y 0.3s ease;
+}
+
+.viz-bar {
+  fill: var(--viz-1);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition:
+    y 0.3s ease,
+    height 0.3s ease;
+  animation: viz-grow 0.45s ease;
+}
+
+.viz-hatch-bg {
+  fill: var(--viz-2);
+}
+
+.viz-hatch-line {
+  stroke: var(--viz-1);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+.viz-stack {
+  transition: opacity 0.2s ease;
+}
+
+.viz-stack.is-primary {
+  fill: var(--viz-1);
+}
+
+.viz-stack.is-soft {
+  fill: url(#viz-hatch);
+}
+
+.viz-stack.is-hidden {
+  display: none;
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.viz-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border, var(--ui-secondary));
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.viz-legend-btn[aria-pressed="false"] {
+  opacity: 0.5;
+}
+
+.viz-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.viz-swatch.is-primary {
+  background: var(--viz-1);
+}
+
+.viz-swatch.is-soft {
+  background: var(--viz-2);
+}
+
+.viz-swatch.is-soft.is-hatched {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--viz-2),
+    var(--viz-2) 2px,
+    var(--viz-1) 2px,
+    var(--viz-1) 3.5px
+  );
+}
+
+.viz-swatch.is-muted {
+  background: var(--viz-3);
+}
+
+.viz-heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.viz-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background: color-mix(in srgb, var(--viz-1) 15%, var(--ui-bg));
+  cursor: pointer;
+}
+
+.viz-cell[data-level="2"] {
+  background: color-mix(in srgb, var(--viz-1) 35%, var(--ui-bg));
+}
+
+.viz-cell[data-level="3"] {
+  background: color-mix(in srgb, var(--viz-1) 65%, var(--ui-bg));
+}
+
+.viz-cell[data-level="4"] {
+  background: var(--viz-1);
+}
+
+.viz-cell.is-selected {
+  border-color: var(--ui-text);
+  transform: scale(1.08);
+}
+
+.viz-heat-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--ui-secondary);
+}
+
+.viz-heat-scale {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.viz-heat-scale i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--viz-1) 15%, var(--ui-bg));
+}
+
+.viz-heat-scale i[data-level="2"] {
+  background: color-mix(in srgb, var(--viz-1) 35%, var(--ui-bg));
+}
+
+.viz-heat-scale i[data-level="3"] {
+  background: color-mix(in srgb, var(--viz-1) 65%, var(--ui-bg));
+}
+
+.viz-heat-scale i[data-level="4"] {
+  background: var(--viz-1);
+}
+
+.viz-detail,
+.viz-summary {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ui-secondary);
+}
+
+.viz-line-wrap {
+  position: relative;
+}
+
+.viz-tooltip {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ui-text);
+  color: var(--ui-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.viz-grad-top {
+  stop-color: var(--viz-1);
+  stop-opacity: 0.25;
+}
+
+.viz-grad-bottom {
+  stop-color: var(--viz-1);
+  stop-opacity: 0;
+}
+
+.viz-area {
+  fill: url(#viz-area-grad);
+}
+
+.viz-line {
+  fill: none;
+  stroke: var(--viz-1);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 280;
+  stroke-dashoffset: 0;
+  animation: viz-draw 0.65s ease;
+}
+
+.viz-line.is-draw {
+  animation: viz-draw 0.55s ease;
+}
+
+.viz-point {
+  fill: var(--ui-bg);
+  stroke: var(--viz-1);
+  stroke-width: 2.5;
+  cursor: pointer;
+  transition:
+    r 0.16s ease,
+    fill 0.16s ease;
+}
+
+.viz-point:focus-visible,
+.viz-point:hover {
+  fill: var(--viz-1);
+  r: 7;
+}
+
+.viz-spark-row,
+.viz-kpi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.viz-spark-svg {
+  width: 140px;
+  height: 40px;
+}
+
+.viz-delta,
+.viz-kpi-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #12b886 16%, var(--ui-bg));
+  color: #12b886;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.viz-kpi-val {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--ui-text);
+}
+
+.viz-donut-wrap,
+.viz-gauge-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.viz-ring-svg {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.viz-ring-bg,
+.viz-gauge-bg {
+  fill: none;
+  stroke: var(--ui-border, var(--ui-secondary));
+  stroke-width: 12;
+  opacity: 0.35;
+}
+
+.viz-ring-seg {
+  fill: none;
+  stroke-width: 11;
+  opacity: 0.35;
+  transition:
+    opacity 0.25s ease,
+    stroke-width 0.25s ease;
+}
+
+.viz-ring-seg.is-c1 {
+  stroke: var(--viz-1);
+}
+
+.viz-ring-seg.is-c2 {
+  stroke: var(--viz-2);
+}
+
+.viz-ring-seg.is-c3 {
+  stroke: var(--viz-3);
+}
+
+.viz-ring-seg.is-active {
+  opacity: 1;
+  stroke-width: 15;
+}
+
+.viz-ring-arc,
+.viz-gauge-arc {
+  fill: none;
+  stroke: var(--viz-1);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.viz-ring-center {
+  position: absolute;
+  font-size: 0.875rem;
+  color: var(--ui-text);
+  text-align: center;
+}
+
+.viz-gauge-svg {
+  width: 160px;
+  height: 96px;
+}
+
+.viz-gauge-val {
+  position: absolute;
+  bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ui-text);
+}
+
+.viz-slider {
+  width: 100%;
+  accent-color: var(--viz-1);
+}
+
+@keyframes viz-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes viz-draw {
+  from {
+    stroke-dashoffset: 280;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz-bar,
+  .viz-line,
+  .viz-line.is-draw {
+    animation: none;
+  }
+  .viz-bar,
+  .viz-bar-val,
+  .viz-stack,
+  .viz-point,
+  .viz-ring-seg,
+  .viz-ring-arc,
+  .viz-gauge-arc {
+    transition: none;
+  }
+}

@@ -5,10 +5,8 @@ const root = process.cwd();
 const ignoredDirectories = new Set([
   ".git",
   ".legacy-review",
-  ".design-compare",
   "dist",
   "node_modules",
-  "design-compare",
   "impeccable",
   "mengto-skills",
 ]);
@@ -50,52 +48,25 @@ async function browserScriptEntries(directory, excludedDirectories = ignoredDire
   return [...entries];
 }
 
-const rootBrowserEntries = await browserScriptEntries(
-  root,
-  new Set([...ignoredDirectories, "design-compare"]),
-);
+const rootBrowserEntries = await browserScriptEntries(root);
 
 export default {
   workspaces: {
     ".": {
       entry: [
         ...rootBrowserEntries,
-        // The cross-workspace browser import is not connected through the root HTML graph.
-        "shared/js/clipboard.js",
-        // Browser tests load this public module through an absolute site URL.
-        "shared/js/design-system-audit.js",
         "tests/**/*.test.mjs",
+        "catalog/tests/**/*.test.js",
+        "catalog/scripts/*.mjs",
         "scripts/quality/*.mjs",
       ],
       project: [
         "**/*.{js,mjs,cjs}",
         "!impeccable/**",
         "!mengto-skills/**",
-        "!design-compare/src/**",
-        "!design-compare/tests/**",
-        "!design-compare/scripts/**",
-        "!design-compare/demo/**",
-        "!design-compare/hub/api.js",
-        "!design-compare/hub/server.js",
         "!design-library/data/**",
-        "!design-compare/dist/**",
-        "!design-compare/.design-compare/**",
       ],
-      ignoreUnresolved: [
-        "/shared/js/design-system-audit.js",
-        "/ui-components/js/canvas-renderer.js",
-      ],
-    },
-    "design-compare": {
-      entry: ["tests/**/*.test.js"],
-      project: ["**/*.{js,mjs,cjs}", "!hub/web/**", "!dist/**", "!.design-compare/**"],
-      ignoreExportsUsedInFile: true,
-      // These modules are preserved as documented imports for downstream consumers.
-      ignoreIssues: {
-        "src/application.js": ["exports"],
-        "src/capture/index.js": ["exports"],
-        "src/catalog/index.js": ["exports"],
-      },
+      ignoreUnresolved: ["/ui-components/js/canvas-renderer.js"],
     },
   },
 };

@@ -8,7 +8,7 @@
 
 기본 컨트롤은 네이티브 input·select·details·dialog·popover를 사용합니다. 공통 선택 동작은 탭·분할 선택·메뉴의 본문과 접근성 상태를 갱신합니다. 순서 변경은 드래그·위아래 버튼·Alt와 방향키를 지원합니다. 파일 선택은 서버 전송 없이 시연하며 재시도는 실패 후 성공하는 고정 시나리오입니다.
 
-라이브러리의 분류와 설명은 `design-compare/library/documents/`에서 관리합니다. 등록 후 `design-compare`의 `build:library`로 정적 데이터와 Chromium 미리보기를 갱신합니다. 동작·문서 연결·반응형 검증은 `tests/component-behavior.test.mjs`, 모션과 난이도 전환 검증은 `tests/motion-behavior.test.mjs`에 있습니다.
+라이브러리의 분류와 설명은 `design-home-library/documents/`에서 관리합니다. 등록 후 루트에서 `pnpm build:library`로 정적 데이터와 Chromium 미리보기를 갱신합니다. 동작·문서 연결·반응형 검증은 `tests/component-behavior.test.mjs`, 모션과 난이도 전환 검증은 `tests/motion-behavior.test.mjs`에 있습니다.
 
 학습 분류는 `js/pattern-topics/`의 카테고리별 정의가 소유하고 `js/pattern-taxonomy.js`가 등록된 샘플에 연결합니다. 컴포넌트·레이아웃과 내비게이션·인터랙션·상태와 피드백·모션과 애니메이션·접근성의 여섯 분야에서 같은 원본 샘플을 ID로 연결합니다. 소스 모듈의 파일 분류와 학습용 탐색 분류를 별도로 유지하며 샘플 자체는 복제하지 않습니다.
 

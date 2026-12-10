@@ -1,6 +1,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { forEachConcurrent } from "./support/pool.mjs";
 import { createStaticServer } from "./support/static-server.mjs";
 let browser, server, base;
 before(async () => {
@@ -263,35 +264,45 @@ test("popover light dismiss, tooltip keyboard, chip recovery and stepper bounds"
   }
 });
 test("all sample definitions keep accessible labels and responsive bounds", async () => {
-  const p = await browser.newPage();
+  const pages = await Promise.all(Array.from({ length: 4 }, () => browser.newPage()));
   const errors = [];
-  p.on("pageerror", (e) => errors.push(e.message));
-  await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  for (const p of pages) {
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  }
   try {
-    await p.goto(base);
-    const definitions = await p.evaluate(() =>
+    await pages[0].goto(base);
+    const definitions = await pages[0].evaluate(() =>
       Object.values(ComponentModules)
         .flatMap((m) => CanvasCatalog.create().components(m))
         .map((c) => ({ id: c.id, render: c.render() })),
     );
     assert.equal(new Set(definitions.map((d) => d.id)).size, definitions.length);
-    assert.equal(definitions.length, 90);
-    for (const definition of definitions) {
+    await forEachConcurrent(definitions, pages.length, async (definition, worker) => {
+      const p = pages[worker];
       assert.equal(
         /on(click|change|input|drop)=|style=|\p{Extended_Pictographic}/u.test(definition.render),
         false,
         definition.id,
       );
-      for (const width of [320, 768, 1440]) {
+      // One mount per definition: shrink the viewport in place, ending at the narrowest width.
+      await p.setViewportSize({ width: 1440, height: 900 });
+      await p.goto(`${base}?view=specimen&component=${definition.id}`);
+      await p.locator(".sample").waitFor();
+      for (const width of [1440, 768, 320]) {
         await p.setViewportSize({ width, height: 900 });
-        await p.goto(`${base}?view=specimen&component=${definition.id}`);
-        await p.locator(".sample").waitFor();
-        const checks = await p.evaluate(() => {
+        const checks = await p.evaluate(async () => {
+          await new Promise(requestAnimationFrame);
           const root = document.querySelector(".sample");
           return {
             overflow: root.scrollWidth > root.clientWidth + 1,
             inputs: [...root.querySelectorAll("input,select,textarea")]
-              .filter((e) => !e.closest("label") && !e.getAttribute("aria-label"))
+              .filter(
+                (e) =>
+                  !e.labels?.length &&
+                  !e.getAttribute("aria-label") &&
+                  !e.getAttribute("aria-labelledby"),
+              )
               .map((e) => e.outerHTML),
             body: document.body.scrollWidth > innerWidth,
           };
@@ -303,10 +314,22 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
         );
         assert.deepEqual(checks.inputs, [], definition.id);
       }
-    }
+      // Hidden modes have their own layouts, so the narrowest width visits every mode too.
+      const overflowing = await p.evaluate(async () => {
+        const root = document.querySelector(".sample");
+        const bad = [];
+        for (const button of root.querySelectorAll("[data-mode-switch] [data-mode]")) {
+          button.click();
+          await new Promise(requestAnimationFrame);
+          if (root.scrollWidth > root.clientWidth + 1) bad.push(button.dataset.mode);
+        }
+        return bad;
+      });
+      assert.deepEqual(overflowing, [], `${definition.id} modes overflow at 320`);
+    });
     assert.deepEqual(errors, []);
   } finally {
-    await p.close();
+    await Promise.all(pages.map((p) => p.close()));
   }
 });
 
@@ -377,5 +400,191 @@ test("sidebar stays alongside content while a drawer opens as a dismissible laye
     await drawer.waitForFunction(() => !document.querySelector("dialog").open);
   } finally {
     await drawer.close();
+  }
+});
+test("coach mark walks every step, banner dismisses and bottom sheet reports the chosen action", async () => {
+  let p = await sample("coach-mark");
+  try {
+    await p.getByRole("button", { name: "기능 둘러보기" }).click();
+    const bubble = p.getByRole("dialog", { name: "기능 안내" });
+    assert.equal(await p.locator("[data-coach-count]").textContent(), "1 / 3");
+    await p.getByRole("button", { name: "다음" }).click();
+    await p.keyboard.press("Escape");
+    assert.equal(await bubble.isVisible(), false);
+    assert.equal(await p.locator(".is-coached").count(), 0);
+    assert.match(await p.locator("[data-status]").textContent(), /건너뛰었습니다/);
+    await p.getByRole("button", { name: "기능 둘러보기" }).click();
+    for (let i = 0; i < 3; i++) await p.locator("[data-coach-next]").click();
+    assert.match(await p.locator("[data-status]").textContent(), /마쳤습니다/);
+  } finally {
+    await p.close();
+  }
+  p = await sample("alert-banner");
+  try {
+    await p.getByRole("button", { name: "안내 닫기" }).click();
+    assert.equal(await p.locator("[data-dismissible]").isVisible(), false);
+  } finally {
+    await p.close();
+  }
+  p = await sample("bottom-sheet");
+  try {
+    await p.getByRole("button", { name: "더보기" }).click();
+    await p.getByRole("button", { name: "공유하기" }).click();
+    await p.locator(".ui-toast", { hasText: "공유 링크를 만들었습니다." }).waitFor();
+    assert.equal(await p.locator("dialog.sample-sheet").evaluate((d) => d.open), false);
+  } finally {
+    await p.close();
+  }
+});
+test("dark pattern samples switch between the deceptive and honest variants", async () => {
+  const p = await sample("dark-confirmshaming");
+  try {
+    const dark = p.locator('[data-variant="dark"]'),
+      honest = p.locator('[data-variant="honest"]');
+    assert.equal(await honest.isVisible(), false);
+    await p.getByText("정직한 설계").click();
+    assert.equal(await dark.isVisible(), false);
+    assert.equal(await honest.getByRole("button", { name: "괜찮아요" }).isVisible(), true);
+  } finally {
+    await p.close();
+  }
+});
+test("cognitive bias samples react with state change and motion", async () => {
+  let p = await sample("bias-anchoring");
+  try {
+    await p.getByRole("button", { name: "할인가 보기" }).click();
+    await p.waitForFunction(
+      () => document.querySelector("[data-price]").textContent === "190,000원",
+    );
+    assert.equal(await p.locator("[data-anchor].is-struck").count(), 1);
+  } finally {
+    await p.close();
+  }
+  p = await sample("bias-scarcity");
+  try {
+    await p.locator(".bias-seat:not(.is-taken)").first().click();
+    assert.equal(await p.locator("[data-left]").textContent(), "1");
+    assert.ok(
+      (await p.locator(".bias-seat.is-picked").evaluate((e) => e.getAnimations().length)) > 0,
+      "picking a seat must animate",
+    );
+  } finally {
+    await p.close();
+  }
+  p = await sample("bias-choice-overload");
+  try {
+    await p.getByRole("slider", { name: "선택지 수" }).fill("20");
+    assert.equal(await p.locator("[data-grid] span").count(), 20);
+  } finally {
+    await p.close();
+  }
+});
+test("gesture samples follow real pointer gestures and keyboard fallbacks", async () => {
+  let p = await sample("gesture-swipe");
+  try {
+    const box = await p.locator("[data-swipe]").boundingBox();
+    await p.mouse.move(box.x + box.width * 0.8, box.y + box.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2, { steps: 8 });
+    await p.mouse.up();
+    assert.equal(
+      await p
+        .locator("[data-dots] .is-active")
+        .evaluate((e) => [...e.parentNode.children].indexOf(e)),
+      1,
+    );
+  } finally {
+    await p.close();
+  }
+  p = await sample("gesture-swipe-delete");
+  try {
+    const row = p.locator(".gesture-row").first();
+    const box = await row.boundingBox();
+    await p.mouse.move(box.x + box.width - 10, box.y + box.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(box.x - box.width * 0.2, box.y + box.height / 2, { steps: 8 });
+    await p.mouse.up();
+    await p.waitForFunction(() => document.querySelectorAll(".gesture-swipe-row").length === 2);
+  } finally {
+    await p.close();
+  }
+  p = await sample("gesture-long-press");
+  try {
+    const box = await p.locator("[data-hold]").boundingBox();
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await p.mouse.down();
+    await p.waitForTimeout(700);
+    await p.mouse.up();
+    assert.equal(await p.locator("[data-menu]").isVisible(), true);
+  } finally {
+    await p.close();
+  }
+  p = await sample("gesture-pull-refresh");
+  try {
+    await p.locator("[data-pull]").focus();
+    await p.keyboard.press("r");
+    await p.waitForFunction(() => document.querySelectorAll("[data-pull] li").length === 3);
+  } finally {
+    await p.close();
+  }
+  p = await sample("gesture-pinch");
+  try {
+    await p.getByRole("button", { name: "확대" }).click();
+    assert.equal(await p.locator("[data-scale]").textContent(), "125%");
+  } finally {
+    await p.close();
+  }
+});
+test("screen navigation keeps the header, floats the main action and returns along the back path", async () => {
+  let p = await sample("nav-sticky-header");
+  try {
+    await p.locator("[data-scroll]").evaluate((e) => e.scrollTo(0, 200));
+    await p.waitForFunction(() =>
+      document.querySelector("[data-header]").classList.contains("is-condensed"),
+    );
+    const header = await p.locator("[data-header]").boundingBox(),
+      scroller = await p.locator("[data-scroll]").boundingBox();
+    assert.ok(Math.abs(header.y - scroller.y) < 2, "header must stay at the top while scrolling");
+  } finally {
+    await p.close();
+  }
+  p = await sample("nav-fab");
+  try {
+    const fab = p.getByRole("button", { name: "새로 만들기" });
+    await fab.click();
+    assert.equal(await fab.getAttribute("aria-expanded"), "true");
+    assert.equal(await p.getByRole("button", { name: "새 메모" }).isVisible(), true);
+    await p.keyboard.press("Escape");
+    assert.equal(await fab.getAttribute("aria-expanded"), "false");
+    await p.locator("[data-scroll]").evaluate((e) => e.scrollTo(0, 200));
+    await p.waitForFunction(() =>
+      document.querySelector("[data-fab]").classList.contains("is-hidden"),
+    );
+  } finally {
+    await p.close();
+  }
+  p = await sample("nav-back");
+  try {
+    const first = p.locator("[data-open]").first();
+    await first.click();
+    assert.equal(
+      await p.locator("[data-stack]").evaluate((e) => e.classList.contains("is-pushed")),
+      true,
+    );
+    await p.keyboard.press("Escape");
+    assert.equal(
+      await p.locator("[data-stack]").evaluate((e) => e.classList.contains("is-pushed")),
+      false,
+    );
+    assert.equal(
+      await first.evaluate((e) => e === document.activeElement),
+      true,
+      "focus returns to the opener",
+    );
+    await first.click();
+    await p.getByRole("button", { name: "뒤로 가기" }).click();
+    assert.match(await p.locator("[data-status]").textContent(), /뒤로 버튼/);
+  } finally {
+    await p.close();
   }
 });

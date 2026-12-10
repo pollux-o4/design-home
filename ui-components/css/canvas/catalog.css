@@ -63,11 +63,14 @@
 }
 .component-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 12px;
   justify-content: space-between;
 }
+/* The text keeps a readable measure; on narrow cards the links wrap below it instead. */
 .component-card-header > div {
+  flex: 1 1 14rem;
   min-width: 0;
 }
 .component-title {
@@ -98,6 +101,17 @@
   border: 0;
   background: var(--ui-bg);
   color: var(--ui-blue);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.component-guide {
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: var(--ui-info-soft);
+  color: var(--ui-blue);
+  font-weight: 600;
   padding: 8px 12px;
   border-radius: 20px;
   font-size: 12px;

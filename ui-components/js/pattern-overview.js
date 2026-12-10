@@ -2,14 +2,23 @@ import { routeHref } from "./pattern-route.js";
 export function createOverview(topics, view) {
   const grid = document.createElement("div");
   grid.className = "pattern-overview";
+  let section;
   for (const [index, topic] of topics.entries()) {
+    // A heading opens each section; purpose topics have none and stay one flat grid.
+    if (topic.section && topic.section.id !== section?.id) {
+      section = topic.section;
+      const heading = document.createElement("h2");
+      heading.className = "pattern-section-title";
+      heading.textContent = section.title;
+      grid.append(heading);
+    }
     const link = document.createElement("a");
     link.className = "pattern-topic-card";
     link.href = routeHref({ category: topic.id, view });
     const number = document.createElement("span");
     number.className = "pattern-topic-number";
     number.textContent = String(index + 1).padStart(2, "0");
-    const title = document.createElement("h2");
+    const title = document.createElement(topic.section ? "h3" : "h2");
     title.textContent = topic.title;
     const term = document.createElement("p");
     term.className = "pattern-topic-term";

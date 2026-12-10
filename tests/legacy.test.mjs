@@ -1,3 +1,4 @@
+import { topics } from "../ui-components/js/pattern-taxonomy.js";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createStaticServer } from "./support/static-server.mjs";
@@ -30,13 +31,40 @@ test("all legacy trend pages load extracted assets without runtime or local asse
     });
     await page.goto(`${base}/trend-style/${file}`);
     if (file !== "index.html") {
-      assert.equal(await page.locator(".drag-handle-hint").count(), 1, file);
+      // Only a floating (fixed) theme switcher gets a drag handle; in-flow switchers get none.
+      const strayHandles = await page.$$eval(
+        ".drag-handle-hint",
+        (hints) =>
+          hints.length > 1 ||
+          hints.some(
+            (hint) =>
+              getComputedStyle(hint.parentElement).position !== "fixed" ||
+              !hint.parentElement.matches(":has([data-theme-switcher]), [data-theme-switcher]"),
+          ),
+      );
+      assert.equal(strayHandles, false, file);
       assert.equal(await page.locator("style").count(), 0, file);
       const themeControls = page
         .locator(".drag-handle-hint")
         .locator("..")
         .locator("button, input[type=radio]");
       if (await themeControls.count()) await themeControls.last().click({ force: true });
+      const shared = page.locator("[data-theme-switcher] [data-theme-value]");
+      if (await shared.count()) {
+        const expected = await shared.last().getAttribute("data-theme-value");
+        await shared.last().click({ force: true });
+        const target =
+          (await page.locator("[data-theme-switcher]").getAttribute("data-theme-switcher")) ===
+          "html"
+            ? "html"
+            : "body";
+        assert.equal(await page.locator(target).getAttribute("data-theme"), expected, file);
+        assert.equal(
+          await page.locator('[data-theme-value][aria-pressed="true"]').count(),
+          1,
+          file,
+        );
+      }
     }
     assert.deepEqual(errors, [], file);
     await page.close();
@@ -54,7 +82,7 @@ test("canvas registry supplies render counts, uniform description search and saf
   );
   assert.equal(await page.locator(".component-card").count(), 0);
   assert.ok(expected > (await page.locator(".component-card").count()));
-  assert.equal(await page.locator(".layer-item").count(), 6);
+  assert.equal(await page.locator(".layer-item").count(), topics.length);
   await page.locator("#search-input").fill("GNB");
   assert.ok((await page.locator(".component-card").count()) > 0);
   assert.ok((await page.locator(".component-card").count()) < expected);

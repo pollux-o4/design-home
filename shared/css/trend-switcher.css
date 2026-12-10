@@ -1,0 +1,52 @@
+/* Theme switcher shared by trend pages; each page only sets the --vs-* tokens.
+   It sits in normal flow as the first row of the page, so it never covers page controls. */
+.version-switcher {
+  position: relative;
+  z-index: 20;
+  width: fit-content;
+  margin: 8px 16px 8px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--vs-border, color-mix(in srgb, currentColor 18%, transparent));
+  background: var(--vs-surface, Canvas);
+  color: var(--vs-ink, CanvasText);
+  backdrop-filter: blur(10px);
+}
+
+.vs-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+.version-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.version-btn.active {
+  background: var(--vs-accent, currentColor);
+  color: var(--vs-on-accent, Canvas);
+}
+
+/* Small screens: keep one scrollable row instead of wrapping into a tall block. */
+@media (max-width: 600px) {
+  .version-switcher {
+    margin-inline: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: calc(100vw - 24px);
+  }
+}

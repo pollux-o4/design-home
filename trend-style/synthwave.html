@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+  <title>Synthwave — Retro Horizon</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/synthwave/synthwave.css">
+</head>
+<body data-theme="sunset">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Synthwave palette">
+    <span class="vs-label">Tape</span>
+    <button class="version-btn" data-theme-value="sunset">Sunset</button>
+    <button class="version-btn" data-theme-value="laser">Laser</button>
+    <button class="version-btn" data-theme-value="nightrun">Nightrun</button>
+  </div>
+
+  <header class="sw-nav">
+    <a class="sw-brand" href="#poster">OUTRUN <span>108.4 FM</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#poster" aria-current="page">Horizon</a></li>
+        <li><a href="#deck">Cassette</a></li>
+        <li><a href="#request">Request</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sw-poster" id="poster" aria-labelledby="sw-title">
+      <div class="sw-stars" aria-hidden="true"></div>
+
+      <div class="sw-meta-tl">
+        <span>SIDE A // 1984</span>
+        <span>CHROME TYPE II</span>
+      </div>
+      <div class="sw-meta-tr">
+        <span>COASTAL HIGHWAY</span>
+        <span>MIDNIGHT BROADCAST</span>
+      </div>
+
+      <div class="sw-horizon-stage">
+        <svg class="sw-sun-svg" viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <linearGradient id="sw-sun-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--sun-top)" />
+              <stop offset="55%" stop-color="var(--sun-mid)" />
+              <stop offset="100%" stop-color="var(--sun-bot)" />
+            </linearGradient>
+            <mask id="sw-sun-stripes">
+              <rect width="320" height="320" fill="#fff" />
+              <rect x="0" y="168" width="320" height="8" fill="#000" />
+              <rect x="0" y="190" width="320" height="11" fill="#000" />
+              <rect x="0" y="214" width="320" height="14" fill="#000" />
+              <rect x="0" y="240" width="320" height="18" fill="#000" />
+              <rect x="0" y="270" width="320" height="22" fill="#000" />
+            </mask>
+          </defs>
+          <circle cx="160" cy="160" r="142" fill="url(#sw-sun-grad)" mask="url(#sw-sun-stripes)" />
+        </svg>
+
+        <h1 class="sw-numerals" id="sw-title">
+          <span class="sw-chrome" data-text="84">84</span>
+          <span class="sw-sub">NIGHTDRIVE</span>
+        </h1>
+
+        <svg class="sw-skyline" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 180 V128 H38 V92 H76 V136 H110 V64 H158 V118 H196 V42 H246 V108 H292 V74 H340 V132 H392 V28 H448 V110 H494 V68 H544 V126 H598 V48 H652 V114 H706 V82 H758 V138 H812 V34 H868 V104 H922 V62 H976 V120 H1030 V50 H1088 V112 H1142 V84 H1200 V180 Z" fill="var(--skyline)" />
+          <g fill="var(--accent)" opacity="0.55">
+            <rect x="122" y="76" width="8" height="12" /><rect x="136" y="76" width="8" height="12" />
+            <rect x="208" y="56" width="10" height="14" /><rect x="224" y="56" width="10" height="14" />
+            <rect x="406" y="44" width="10" height="14" /><rect x="424" y="44" width="10" height="14" />
+            <rect x="614" y="64" width="10" height="14" /><rect x="826" y="50" width="10" height="14" />
+            <rect x="1044" y="66" width="10" height="14" /><rect x="1062" y="66" width="10" height="14" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="sw-grid-floor" aria-hidden="true">
+        <div class="sw-grid-plane"></div>
+      </div>
+
+      <div class="sw-band">
+        <p>ANALOG POLYSYNTH &middot; GATED SNARE &middot; COASTAL TRANSMISSION</p>
+      </div>
+    </section>
+
+    <section class="sw-ui" id="deck" aria-label="Cassette deck and request">
+      <article class="sw-card">
+        <p class="sw-kicker">TAPE DECK // A-84</p>
+        <h2>Chrome Type II</h2>
+        <p class="sw-note">Dual-oscillator brass leads, chorus bassline, and midnight highway reverb.</p>
+        <button class="sw-btn" id="sw-play" type="button">Engage Tape</button>
+        <p class="sw-status" id="sw-status" role="status" aria-live="polite">STANDBY · 108.4 FM</p>
+      </article>
+
+      <form class="sw-form" id="request" aria-labelledby="sw-req-h">
+        <h2 id="sw-req-h">Nightrun Track Request</h2>
+        <label for="sw-track">Track Title</label>
+        <input id="sw-track" name="track" placeholder="Midnight Pacific" required>
+        <label for="sw-bpm">Tempo</label>
+        <select id="sw-bpm" name="bpm">
+          <option>108 BPM · Cruising</option>
+          <option>124 BPM · Turbo</option>
+        </select>
+        <button class="sw-btn" type="submit">Queue Broadcast</button>
+        <p class="sw-status" id="sw-req-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="sw-foot">
+    <p>OUTRUN 108.4 FM &middot; RETRO HORIZON POSTER</p>
+  </footer>
+
+<script src="../shared/js/theme-switcher.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+  <script src="assets/synthwave/synthwave.js"></script>
+</body>
+</html>

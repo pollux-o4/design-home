@@ -3,6 +3,7 @@ export default {
   title: "레이아웃·내비게이션",
   term: "Layout & Navigation",
   desc: "화면의 구조와 이동 경로를 설계합니다.",
+  descEn: "Design screen structure and paths through content.",
   groups: [
     {
       id: "structure",
@@ -30,6 +31,7 @@ export default {
         "pagination",
         "infinite-scroll",
         "navigation-bottom-bar",
+        "nav-back",
         "motion-page-slide",
         "motion-flip",
         "motion-shared-element",
@@ -38,8 +40,20 @@ export default {
     {
       id: "adaptive",
       title: "반응형과 고정 영역",
-      desc: "좁은 화면의 탐색과 스크롤 중 유지할 조작.",
-      ids: ["drawer", "layout-adaptive-sidebar", "layout-sticky-panel"],
+      desc: "좁은 화면의 탐색과 스크롤 중 유지할 헤더·조작·플로팅 버튼.",
+      ids: [
+        "drawer",
+        "layout-adaptive-sidebar",
+        "layout-sticky-panel",
+        "nav-sticky-header",
+        "nav-fab",
+      ],
+    },
+    {
+      id: "surfaces",
+      title: "첫 화면과 앱 밖 화면",
+      desc: "웹 첫 화면의 구성과 위젯·알림처럼 앱을 열지 않아도 보이는 화면.",
+      ids: ["web-hero", "outside-app"],
     },
   ],
 };

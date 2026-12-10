@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+  <title>Editorial Design — Horizon Quarterly</title>
+    <link rel="stylesheet" href="../shared/css/trend-controls.css">
+    <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/editorial-design/editorial-design.css">
+</head>
+<body data-theme="terracotta">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Issue palette">
+    <span class="vs-label">Issue</span>
+    <button class="version-btn" data-theme-value="terracotta">Rust</button>
+    <button class="version-btn" data-theme-value="cobalt">Cobalt</button>
+    <button class="version-btn" data-theme-value="ink">Noir</button>
+  </div>
+
+  <main class="mag-page">
+    <header class="mag-head">
+      <h1 class="masthead">NORTHBOUND</h1>
+      <p class="lead">
+        Mornings on open water begin with a single stroke and no map.
+        Our crew logged four hundred kilometres to learn what stillness costs.
+      </p>
+    </header>
+
+    <section class="mag-spread" aria-label="Editorial illustration">
+      <div class="ocean-panel">
+        <svg class="vessel" viewBox="0 0 220 360" aria-hidden="true">
+          <path d="M110 12 C148 80, 152 260, 110 348 C68 260, 72 80, 110 12 Z" fill="#c96f3b" stroke="#2d190e" stroke-width="4"/>
+          <path d="M110 28 C134 90, 136 250, 110 330 C84 250, 86 90, 110 28 Z" fill="#5e2f16"/>
+          <line x1="84" y1="120" x2="136" y2="120" stroke="#e4b384" stroke-width="5"/>
+          <line x1="82" y1="230" x2="138" y2="230" stroke="#e4b384" stroke-width="5"/>
+          <line x1="20" y1="168" x2="200" y2="168" stroke="#e4b384" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="110" cy="166" r="14" fill="#f3e9dc"/>
+        </svg>
+      </div>
+    </section>
+
+    <footer class="mag-foot">
+      <span>VOL. 25 · FEATURE ESSAY</span>
+      <button class="issue-btn" type="button" id="flip-alignment">Flip Caption</button>
+    </footer>
+  </main>
+
+<script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/editorial-design/editorial-design.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

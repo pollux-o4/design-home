@@ -1,6 +1,3 @@
-packages:
-  - design-compare
-
 # Build scripts are reviewed explicitly; current tools ship prebuilt binaries.
 allowBuilds:
   lefthook: false

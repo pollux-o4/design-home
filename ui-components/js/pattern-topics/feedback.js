@@ -3,12 +3,14 @@ export default {
   title: "상태·피드백",
   term: "State & Feedback",
   desc: "진행 상황과 결과, 다음 행동을 명확하게 알려줍니다.",
+  descEn: "Communicate progress, outcomes, and next steps.",
   groups: [
     {
       id: "progress",
       title: "진행과 복구",
       desc: "기다림·빈 상태·오류와 재시도.",
       ids: [
+        "screen-states",
         "skeleton-ui",
         "spinner",
         "progress-bar",
@@ -20,13 +22,17 @@ export default {
     },
     {
       id: "messages",
-      title: "알림과 정보",
-      desc: "성공·안내·실행 취소와 짧은 상태.",
+      title: "알림과 피드백",
+      desc: "토스트·스낵바·배너·모달·바텀시트·인라인 오류·툴팁·코치마크·배지.",
       ids: [
         "toast",
         "snackbar",
         "alert-banner",
+        "alert",
+        "bottom-sheet",
+        "form-validation",
         "tooltip",
+        "coach-mark",
         "badge",
         "avatar",
         "motion-counter",

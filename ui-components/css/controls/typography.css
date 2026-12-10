@@ -1,0 +1,283 @@
+[data-typo] {
+  --font-serif-stack: ui-serif, Georgia, "Noto Serif KR", serif;
+  --font-sans-stack: system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-mono-stack: ui-monospace, monospace;
+}
+
+.typo-control {
+  display: grid;
+  gap: 6px;
+}
+
+.typo-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-secondary);
+}
+
+.typo-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--ui-action);
+}
+
+/* 1. type-scale */
+.typo-ladder {
+  --type-body: 13px;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.typo-ladder > * {
+  margin: 0;
+  line-height: 1.25;
+  color: var(--ui-text);
+}
+
+.typo-h1 {
+  font-size: calc(
+    var(--type-body) *
+    var(--ratio, 1.125) *
+    var(--ratio, 1.125) *
+    var(--ratio, 1.125) *
+    var(--ratio, 1.125)
+  );
+  font-weight: 700;
+}
+
+.typo-h2 {
+  font-size: calc(
+    var(--type-body) *
+    var(--ratio, 1.125) *
+    var(--ratio, 1.125) *
+    var(--ratio, 1.125)
+  );
+  font-weight: 700;
+}
+
+.typo-h3 {
+  font-size: calc(var(--type-body) * var(--ratio, 1.125) * var(--ratio, 1.125));
+  font-weight: 600;
+}
+
+.typo-h4 {
+  font-size: calc(var(--type-body) * var(--ratio, 1.125));
+  font-weight: 600;
+}
+
+.typo-body {
+  font-size: var(--type-body);
+  color: var(--ui-secondary);
+}
+
+/* 2. type-hierarchy */
+.typo-news {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.typo-news > * {
+  margin: 0;
+}
+
+[data-mode="flat"] .typo-news-meta,
+[data-mode="flat"] .typo-news-title,
+[data-mode="flat"] .typo-news-desc {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ui-text);
+}
+
+[data-mode="structured"] .typo-news-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ui-secondary);
+}
+
+[data-mode="structured"] .typo-news-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ui-text);
+}
+
+[data-mode="structured"] .typo-news-desc {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ui-secondary);
+}
+
+/* 3. type-measure */
+.typo-measure-text {
+  margin: 0;
+  width: 100%;
+  max-width: min(var(--measure, 60ch), 100%);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ui-text);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+/* 4. type-line-height */
+.typo-lh-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: var(--lh, 1.5);
+  color: var(--ui-text);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+/* 5. type-pairing */
+.typo-pair {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.typo-pair-heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ui-text);
+}
+
+.typo-pair-body {
+  margin: 0;
+  font-family: var(--font-sans-stack);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ui-secondary);
+}
+
+[data-mode="serif-sans"] .typo-pair-heading {
+  font-family: var(--font-serif-stack);
+}
+
+[data-mode="sans"] .typo-pair-heading {
+  font-family: var(--font-sans-stack);
+}
+
+[data-mode="mono-sans"] .typo-pair-heading {
+  font-family: var(--font-mono-stack);
+}
+
+/* 6. type-tracking */
+.typo-track-text {
+  margin: 0;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking, 0.06em);
+  color: var(--ui-text);
+}
+
+/* 7. type-korean */
+.typo-korean-text {
+  margin: 0;
+  max-width: 190px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ui-text);
+}
+
+[data-mode="keep-all"] .typo-korean-text {
+  word-break: keep-all;
+}
+
+[data-mode="normal"] .typo-korean-text {
+  word-break: normal;
+}
+
+[data-mode="break-all"] .typo-korean-text {
+  word-break: break-all;
+}
+
+/* 8. type-wrap */
+.typo-wrap-heading {
+  margin: 0;
+  max-width: 240px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ui-text);
+}
+
+[data-mode="auto"] .typo-wrap-heading {
+  text-wrap: auto;
+}
+
+[data-mode="balance"] .typo-wrap-heading {
+  text-wrap: balance;
+}
+
+[data-mode="pretty"] .typo-wrap-heading {
+  text-wrap: pretty;
+}
+
+/* 9. type-fluid */
+.typo-fluid-box {
+  container-type: inline-size;
+  width: var(--fluid-w, 320px);
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.typo-fluid-text {
+  margin: 0;
+  font-size: clamp(1rem, 4cqi + 0.5rem, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ui-text);
+}
+/* The scale ratio is the selected mode itself; modeSwitch mirrors it on the sample root. */
+.sample[data-mode="1.125"] {
+  --ratio: 1.125;
+}
+.sample[data-mode="1.25"] {
+  --ratio: 1.25;
+}
+.sample[data-mode="1.333"] {
+  --ratio: 1.333;
+}
+.sample[data-mode="1.5"] {
+  --ratio: 1.5;
+}
+.typo-wrap-heading {
+  word-break: keep-all;
+}

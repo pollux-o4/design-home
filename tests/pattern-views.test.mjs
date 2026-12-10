@@ -47,13 +47,16 @@ test("view switcher preserves search and restores deep links with native keyboar
     assert.ok(await page.getByRole("radio", { name: "UX 관점" }).isChecked());
     await page.screenshot({ path: "/tmp/pattern-purpose-desktop.png" });
     await page.getByRole("radio", { name: "UI 관점" }).check();
-    assert.equal(await page.locator(".layer-item").count(), 6);
+    assert.equal(await page.locator(".layer-item").count(), topics.length);
     await page.goBack();
     assert.ok(await page.locator("[data-sample-id=motion-shared-element]").isVisible());
     await page.locator(".pattern-breadcrumb a").click();
     assert.ok(page.url().includes("view=purpose"));
     await page.locator("#search-input").fill("Fitts");
-    assert.equal(await page.locator(".pattern-topic-card h2").textContent(), "인지·행동 법칙");
+    assert.equal(
+      await page.locator(".pattern-topic-card :is(h2, h3)").textContent(),
+      "인지·행동 법칙",
+    );
     await page.locator("#search-input").fill("accordion");
     await page.getByRole("radio", { name: "UI 관점" }).check();
     assert.equal(await page.locator("#search-input").inputValue(), "accordion");

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+    <title>SaaS Performance & Analytics Dashboard - Material Design 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/css/trend-controls.css">
+    <link rel="stylesheet" href="assets/material-design/styles.css">
+</head>
+<body data-theme="v1">
+
+    <!-- Top-Right Version Switcher -->
+    <div class="version-switcher" data-theme-switcher>
+        <span class="switcher-title">M3 Style</span>
+        <button class="theme-btn active md-ripple" data-theme-value="v1" title="V1: Material You Light">1</button>
+        <button class="theme-btn md-ripple" data-theme-value="v2" title="V2: Material You Dark">2</button>
+        <button class="theme-btn md-ripple" data-theme-value="v3" title="V3: High-Contrast Blue">3</button>
+        <button class="theme-btn md-ripple" data-theme-value="v4" title="V4: Monochromatic Eco">4</button>
+        <button class="theme-btn md-ripple" data-theme-value="v5" title="V5: Outlined Modern Teal">5</button>
+        <button class="theme-btn md-ripple" data-theme-value="v6" title="V6: Cyber Sunset Dark">6</button>
+    </div>
+
+    <!-- Sidebar Accordion -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            </div>
+            <div>
+                <div class="brand-title">Nexus Analytics</div>
+                <div class="brand-subtitle">Material Design 3 Engine</div>
+            </div>
+        </div>
+
+        <nav class="nav-section">
+            <!-- Accordion 1: Analytics -->
+            <div class="nav-item open">
+                <div class="nav-header active md-ripple" onclick="toggleAccordion(this)">
+                    <div class="nav-header-left">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-2.33 4.67-3.53 7-3.53s7 1.2 7 3.53V19z"/></svg>
+                        <span>Analytics</span>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="nav-sub">
+                    <a href="#" class="nav-sub-item active">Overview Performance</a>
+                    <a href="#" class="nav-sub-item">Realtime Traffic</a>
+                    <a href="#" class="nav-sub-item">Conversion Funnels</a>
+                </div>
+            </div>
+
+            <!-- Accordion 2: Reports -->
+            <div class="nav-item">
+                <div class="nav-header md-ripple" onclick="toggleAccordion(this)">
+                    <div class="nav-header-left">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                        <span>Reports</span>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="nav-sub">
+                    <a href="#" class="nav-sub-item">Revenue Breakdown</a>
+                    <a href="#" class="nav-sub-item">Cohort Retention</a>
+                    <a href="#" class="nav-sub-item">Export PDF / CSV</a>
+                </div>
+            </div>
+
+            <!-- Accordion 3: Team -->
+            <div class="nav-item">
+                <div class="nav-header md-ripple" onclick="toggleAccordion(this)">
+                    <div class="nav-header-left">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        <span>Team Management</span>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="nav-sub">
+                    <a href="#" class="nav-sub-item">Members & Roles</a>
+                    <a href="#" class="nav-sub-item">Audit Activity Log</a>
+                </div>
+            </div>
+
+            <!-- Accordion 4: Settings -->
+            <div class="nav-item">
+                <div class="nav-header md-ripple" onclick="toggleAccordion(this)">
+                    <div class="nav-header-left">
+                        <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                        <span>System Settings</span>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+                <div class="nav-sub">
+                    <a href="#" class="nav-sub-item">API Tokens</a>
+                    <a href="#" class="nav-sub-item">Billing & Plan</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Sync Widget -->
+        <div class="sidebar-widget">
+            <div class="sync-row">
+                <span class="sync-label">Live Data Stream</span>
+                <label class="md-switch">
+                    <input type="checkbox" id="liveSyncToggle" checked onchange="handleSyncToggle(this)">
+                    <span class="switch-slider"></span>
+                </label>
+            </div>
+            <div class="sync-row">
+                <span style="font-size: 11px; color: var(--md-sys-color-on-surface-variant);">Status</span>
+                <span class="badge-pulse" id="syncStatusBadge">
+                    <span class="dot-pulse"></span> SYNCED
+                </span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <main class="main-wrapper">
+        <!-- Top App Bar / Header -->
+        <header class="header">
+            <div class="search-bar">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" placeholder="Search metrics, reports, queries...">
+            </div>
+
+            <div class="header-actions">
+                <!-- Date Selector Dropdown -->
+                <div class="dropdown" id="dateDropdown">
+                    <button class="dropdown-btn md-ripple" onclick="toggleDropdown('dateDropdown')">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                        <span id="selectedDateLabel">This Month</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-option" onclick="selectDate('Today')">Today</div>
+                        <div class="dropdown-option" onclick="selectDate('This Week')">This Week</div>
+                        <div class="dropdown-option" onclick="selectDate('This Month')">This Month</div>
+                        <div class="dropdown-option" onclick="selectDate('This Year')">This Year</div>
+                    </div>
+                </div>
+
+                <!-- Profile Switcher Dropdown -->
+                <div class="dropdown" id="profileDropdown">
+                    <button class="profile-btn md-ripple" onclick="toggleDropdown('profileDropdown')">
+                        <div class="avatar">AM</div>
+                        <div class="profile-info">
+                            <span class="profile-name">Alex Morgan</span>
+                            <span class="profile-role">Lead Architect</span>
+                        </div>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-option">View Account</div>
+                        <div class="dropdown-option">Workspace Config</div>
+                        <div class="dropdown-option" style="color: var(--md-sys-color-primary);">Sign Out</div>
+                    </div>
+                </div>
+
+                <button class="btn-primary md-ripple" onclick="openModal()">
+                    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    <span>+ New Project</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content Container -->
+        <div class="content-container">
+            <div class="top-row">
+                <div>
+                    <h1 class="page-title">Executive SaaS Dashboard</h1>
+                    <p class="page-desc">Realtime financial metrics, subscriber acquisition & system health.</p>
+                </div>
+
+                <!-- Data Tabs -->
+                <div class="tabs-wrapper">
+                    <button class="tab-btn active md-ripple" onclick="switchDataTab(this, 'daily')">Daily</button>
+                    <button class="tab-btn md-ripple" onclick="switchDataTab(this, 'weekly')">Weekly</button>
+                    <button class="tab-btn md-ripple" onclick="switchDataTab(this, 'monthly')">Monthly</button>
+                </div>
+            </div>
+
+            <!-- Draggable KPI Grid -->
+            <div class="grid-container" id="kpiGrid">
+                <!-- Card 1 -->
+                <div class="widget-card md-ripple" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)" ondragend="dragEnd(event)">
+                    <div class="widget-header">
+                        <span class="widget-title">Gross Revenue</span>
+                        <div class="widget-icon">
+                            <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="valRevenue" data-target="128450">$0</div>
+                    <div class="metric-footer">
+                        <span class="badge-trend badge-up">↑ +14.2%</span>
+                        <span class="trend-text">vs previous period</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="widget-card md-ripple" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)" ondragend="dragEnd(event)">
+                    <div class="widget-header">
+                        <span class="widget-title">Active Subscribers</span>
+                        <div class="widget-icon">
+                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="valUsers" data-target="42890">0</div>
+                    <div class="metric-footer">
+                        <span class="badge-trend badge-up">↑ +8.7%</span>
+                        <span class="trend-text">growth rate</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="widget-card md-ripple" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)" ondragend="dragEnd(event)">
+                    <div class="widget-header">
+                        <span class="widget-title">Conversion Rate</span>
+                        <div class="widget-icon">
+                            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="valConv" data-target="3.84">0%</div>
+                    <div class="metric-footer">
+                        <span class="badge-trend badge-up">↑ +1.2%</span>
+                        <span class="trend-text">funnel optimization</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="widget-card md-ripple" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)" ondragend="dragEnd(event)">
+                    <div class="widget-header">
+                        <span class="widget-title">Avg Session Time</span>
+                        <div class="widget-icon">
+                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                        </div>
+                    </div>
+                    <div class="metric-value" id="valTime" data-target="4.32">0m</div>
+                    <div class="metric-footer">
+                        <span class="badge-trend badge-down">↓ -0.4%</span>
+                        <span class="trend-text">engagement duration</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic SVG Charts Section -->
+            <div class="charts-row">
+                <!-- Line Chart Card -->
+                <div class="chart-card" id="mainChartCard">
+                    <div class="chart-header">
+                        <div class="chart-title-area">
+                            <h3>Revenue & Active Users Trajectory</h3>
+                            <p>Real-time comparative performance telemetry</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; font-size: 12px; font-weight: 600;">
+                            <span style="color: var(--md-sys-color-primary);">● Revenue ($)</span>
+                            <span style="color: var(--md-sys-color-tertiary);">-- Active Users</span>
+                        </div>
+                    </div>
+                    <div class="svg-container">
+                        <svg class="svg-chart" viewBox="0 0 700 260" preserveAspectRatio="none">
+                            <!-- Grid Lines -->
+                            <line x1="0" y1="50" x2="700" y2="50" stroke="var(--md-sys-color-outline-variant)" stroke-dasharray="3 3" opacity="0.4"/>
+                            <line x1="0" y1="120" x2="700" y2="120" stroke="var(--md-sys-color-outline-variant)" stroke-dasharray="3 3" opacity="0.4"/>
+                            <line x1="0" y1="190" x2="700" y2="190" stroke="var(--md-sys-color-outline-variant)" stroke-dasharray="3 3" opacity="0.4"/>
+                            <line x1="0" y1="240" x2="700" y2="240" stroke="var(--md-sys-color-outline-variant)"/>
+
+                            <!-- Dynamic Paths -->
+                            <path class="chart-path-revenue" id="revenuePath" d="M 20 200 Q 150 140, 300 160 T 550 80 T 680 40"></path>
+                            <path class="chart-path-users" id="usersPath" d="M 20 220 Q 150 190, 300 180 T 550 120 T 680 90"></path>
+
+                            <!-- Interactive Points -->
+                            <g id="chartPointsGroup">
+                                <circle class="chart-point" cx="20" cy="200" data-val="$18,400 / 4,200 users" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"></circle>
+                                <circle class="chart-point" cx="150" cy="140" data-val="$42,100 / 12,500 users" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"></circle>
+                                <circle class="chart-point" cx="300" cy="160" data-val="$38,900 / 16,800 users" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"></circle>
+                                <circle class="chart-point" cx="450" cy="100" data-val="$84,200 / 28,400 users" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"></circle>
+                                <circle class="chart-point" cx="550" cy="80" data-val="$105,600 / 35,100 users" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"></circle>
+                                <circle class="chart-point" cx="680" cy="40" data-val="$128,450 / 42,890 users" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"></circle>
+                            </g>
+                        </svg>
+                        <div class="chart-tooltip" id="chartTooltip"></div>
+                    </div>
+                </div>
+
+                <!-- Bar Chart Card -->
+                <div class="chart-card" id="barChartCard">
+                    <div class="chart-header">
+                        <div class="chart-title-area">
+                            <h3>Acquisition Channels</h3>
+                            <p>Traffic volume by source</p>
+                        </div>
+                    </div>
+                    <div class="svg-container">
+                        <svg class="svg-chart" viewBox="0 0 320 240">
+                            <!-- Bars -->
+                            <rect class="chart-bar" x="20" y="60" width="36" height="170" data-val="Direct: 42%" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"/>
+                            <rect class="chart-bar" x="80" y="30" width="36" height="200" data-val="Organic Search: 68%" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"/>
+                            <rect class="chart-bar" x="140" y="100" width="36" height="130" data-val="Referral: 34%" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"/>
+                            <rect class="chart-bar" x="200" y="80" width="36" height="150" data-val="Social Media: 48%" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"/>
+                            <rect class="chart-bar" x="260" y="140" width="36" height="90" data-val="Email Campaigns: 22%" onmousemove="showTooltip(event)" onmouseout="hideTooltip()"/>
+
+                            <!-- Labels -->
+                            <text x="38" y="248" font-size="10" fill="var(--md-sys-color-on-surface-variant)" text-anchor="middle">Dir</text>
+                            <text x="98" y="248" font-size="10" fill="var(--md-sys-color-on-surface-variant)" text-anchor="middle">Org</text>
+                            <text x="158" y="248" font-size="10" fill="var(--md-sys-color-on-surface-variant)" text-anchor="middle">Ref</text>
+                            <text x="218" y="248" font-size="10" fill="var(--md-sys-color-on-surface-variant)" text-anchor="middle">Soc</text>
+                            <text x="278" y="248" font-size="10" fill="var(--md-sys-color-on-surface-variant)" text-anchor="middle">Eml</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="activity-card" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)" ondragend="dragEnd(event)">
+                <div class="chart-header">
+                    <div class="chart-title-area">
+                        <h3>Recent Financial Transactions</h3>
+                        <p>Real-time billing activity log</p>
+                    </div>
+                    <button class="btn-text md-ripple">View All Transactions</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Client / Organization</th>
+                                <th>Plan Tier</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TX-94821</td>
+                                <td>Acme Software Corp</td>
+                                <td>Enterprise Plan</td>
+                                <td>$4,800.00</td>
+                                <td>Today, 14:32</td>
+                                <td><span class="chip chip-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TX-94820</td>
+                                <td>Starlight Dynamics</td>
+                                <td>Pro Monthly</td>
+                                <td>$299.00</td>
+                                <td>Today, 13:10</td>
+                                <td><span class="chip chip-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TX-94819</td>
+                                <td>Hyperion Labs LLC</td>
+                                <td>Custom Tier</td>
+                                <td>$12,500.00</td>
+                                <td>Yesterday</td>
+                                <td><span class="chip chip-pending">In Escrow</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TX-94818</td>
+                                <td>Nexus Systems</td>
+                                <td>Growth Plan</td>
+                                <td>$899.00</td>
+                                <td>Yesterday</td>
+                                <td><span class="chip chip-success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Action Button (FAB) -->
+    <button class="fab-main md-ripple" onclick="openModal()" title="Quick Add Project">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+    </button>
+
+    <!-- Modal Popup "+ New Project" -->
+    <div class="modal-overlay" id="projectModal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Analytics Project</h3>
+                <button class="btn-close md-ripple" onclick="closeModal()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-input" placeholder="e.g. Q4 Growth Funnel" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-select">
+                        <option>Financial Performance</option>
+                        <option>User Acquisition & Funnels</option>
+                        <option>API Infrastructure Telemetry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Target Revenue Goal ($)</label>
+                    <input type="number" class="form-input" placeholder="250000">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-text md-ripple" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary md-ripple">Launch Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions Engine -->
+    <script src="../shared/js/dashboard-kit.js"></script>
+<!-- Page runtime composition: classic globals, ordered feature initialization. -->
+<script src="../shared/js/theme-switcher.js"></script>
+<script src="../shared/js/count-up.js"></script>
+<script src="assets/material-design/01-controls.js"></script>
+<script src="assets/material-design/02-metrics.js"></script>
+<script src="assets/material-design/03-workspace.js"></script>
+<script src="assets/material-design/04-modal-and-startup.js"></script>
+
+<!-- Draggable Theme Switcher Script -->
+<script src="../shared/js/draggable-switcher.js"></script>
+
+</body>
+</html>

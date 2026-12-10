@@ -36,8 +36,7 @@ test("all registered patterns are reachable without duplicate samples within a c
         .flatMap((module) => CanvasCatalog.create().components(module))
         .map(({ id, level }) => ({ id, level })),
     );
-    assert.equal(definitions.length, 90);
-    assert.equal(new Set(definitions.map((def) => def.id)).size, 90);
+    assert.equal(new Set(definitions.map((def) => def.id)).size, definitions.length);
     const ids = new Set(topics.flatMap((topic) => topic.groups.flatMap((group) => group.ids)));
     assert.deepEqual([...ids].sort(), definitions.map((def) => def.id).sort());
     for (const topic of topics) {

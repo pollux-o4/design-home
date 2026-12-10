@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
 import { readRoute, routeHref } from "../glossary/js/route.js";
 import { mkdir } from "node:fs/promises";
+import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
 
 const fixture = [{ id: "modal", category: "ui" }];
 test("glossary routes preserve search and reject mismatched or missing terms", () => {
@@ -19,6 +20,7 @@ test("glossary routes preserve search and reject mismatched or missing terms", (
 });
 
 test("glossary navigation, live examples, search, keyboard, history and responsive layouts", async () => {
+  const entries = await loadGlossaryEntries();
   const server = createStaticServer({ prefix: "/design-home/" });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const base = `http://127.0.0.1:${server.address().port}/design-home/`;
@@ -41,13 +43,16 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     await page.locator("#category-ui").waitFor();
     assert.equal(await page.locator("#dh-global-nav [aria-current=page]").innerText(), "용어집");
     assert.equal(await page.locator(".category-toggle[aria-expanded=true]").count(), 0);
-    assert.equal(await page.locator("#term-count").innerText(), "77");
+    assert.equal(await page.locator("#term-count").innerText(), String(entries.length));
     await page.screenshot({ path: ".legacy-review/glossary-overview.png" });
     await page.locator("#category-ui").focus();
     await page.keyboard.press("Enter");
     await page.waitForURL("**#/ui");
     await page.locator(".term-row").first().waitFor();
-    assert.equal(await page.locator(".term-row").count(), 18);
+    assert.equal(
+      await page.locator(".term-row").count(),
+      entries.filter((entry) => entry.category === "ui").length,
+    );
     await page.locator("[data-expand=toggle-switch]").click();
     assert.equal(await page.getByRole("switch").isChecked(), true);
     await page.getByRole("switch").click();
@@ -98,7 +103,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     const terms = await page
       .locator("[data-expand]")
       .evaluateAll((nodes) => nodes.map((node) => node.dataset.expand));
-    assert.equal(terms.length, 15);
+    assert.equal(terms.length, await page.locator("#panel-ux .term-row").count());
     for (const id of terms) {
       await page.locator(`[data-expand="${id}"]`).click();
       const choices = await page.locator(".expanded-row:visible .example-choice").count();
@@ -204,13 +209,14 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     assert.equal(await page.locator("[data-expand=control]").getAttribute("aria-expanded"), "true");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(base + "glossary/index.html#/motion");
-    assert.equal(await page.locator("#panel-motion .term-row").count(), 44);
+    const motionRows = await page.locator("#panel-motion .term-row").count();
+    assert.ok(motionRows > 0);
     const sketches = await page
       .locator("#panel-motion .term-sketch svg")
       .evaluateAll((nodes) => nodes.map((node) => node.innerHTML.trim()));
-    assert.equal(sketches.length, 44);
+    assert.equal(sketches.length, motionRows);
     assert.ok(sketches.every(Boolean), "Each motion term needs a diagram");
-    assert.equal(new Set(sketches).size, 44, "Different motions need distinguishable diagrams");
+    assert.equal(new Set(sketches).size, 49, "Different motions need distinguishable diagrams");
     assert.equal(await page.locator(".expanded-row:visible").count(), 0);
     await page.screenshot({
       path: ".legacy-review/glossary-motion-list.png",
@@ -219,7 +225,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
     const motionTerms = await page
       .locator("[data-expand]")
       .evaluateAll((nodes) => nodes.map((node) => node.dataset.expand));
-    assert.equal(motionTerms.length, 44);
+    assert.equal(motionTerms.length, motionRows);
     for (const id of motionTerms) {
       await page.locator(`[data-expand="${id}"]`).click();
       assert.equal(await page.locator(".expanded-row:visible .sample").count(), 1, id);

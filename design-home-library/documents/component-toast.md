@@ -5,7 +5,7 @@
   "title": "작업 결과 토스트",
   "summary": "작업 결과를 짧게 알리는 피드백",
   "kind": "component",
-  "category": "popups-and-layers",
+  "category": "notifications-and-feedback",
   "keywords": ["토스트", "알림", "완료", "성공", "toast"],
   "useCases": ["토스트", "알림"],
   "sourcePath": "ui-components/index.html",

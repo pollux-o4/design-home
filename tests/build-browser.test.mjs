@@ -36,9 +36,9 @@ test("built learning pages load, preserve interactions, and resolve under a depl
     "ui-components/index.html",
     "glossary/index.html",
     "libraries/index.html",
-    "design-library/index.html#/trends",
+    "design-library/index.html#/trends/glassmorphism",
     "trend-style/index.html",
-    "trend-style/8_aurora_ui.html",
+    "trend-style/aurora-ui.html",
   ];
 
   for (const target of [
@@ -83,14 +83,16 @@ test("built learning pages load, preserve interactions, and resolve under a depl
             "true",
           );
         }
-        if (route === "design-library/index.html#/trends") {
-          assert.ok((await page.locator(".design-card").count()) > 0);
-          await page.locator("#query").fill("glass");
-          await page.locator(".design-card").first().waitFor();
-          assert.ok((await page.locator(".design-card").count()) > 0);
+        if (route === "design-library/index.html#/trends/glassmorphism") {
+          await page.locator("#back").waitFor();
+          assert.match(
+            await page.locator("#back").getAttribute("href"),
+            /trend-style\/glassmorphism\.html$/,
+          );
         }
-        if (route === "trend-style/8_aurora_ui.html") {
-          assert.equal(await page.locator(".drag-handle-hint").count(), 1);
+        if (route === "trend-style/aurora-ui.html") {
+          // Shared runtime scripts resolve under the deployment prefix.
+          assert.equal(await page.evaluate(() => typeof window.dhDashboard?.dragAfter), "function");
         }
       }
     } finally {

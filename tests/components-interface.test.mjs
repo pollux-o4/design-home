@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import { forEachConcurrent } from "./support/pool.mjs";
 import { createStaticServer } from "./support/static-server.mjs";
 
 test("component browsing, full sample bounds, search recovery and official references", async () => {
@@ -8,15 +9,19 @@ test("component browsing, full sample bounds, search recovery and official refer
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const browser = await chromium.launch({ headless: true });
   try {
-    const page = await browser.newPage();
     const errors = [];
-    page.on("pageerror", (e) => errors.push(e.message));
-    await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
     const url = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-    for (const width of [320, 390, 768, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
+    const open = async (width) => {
+      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
       await page.goto(url);
       await page.locator(".pattern-topic-card").first().waitFor();
+      return page;
+    };
+    // Widths are independent layouts, so each sweeps every category on its own page.
+    await forEachConcurrent([320, 390, 768, 1440], 4, async (width) => {
+      const page = await open(width);
       const categories = page.locator(".category-button");
       for (let i = 0; i < (await categories.count()); i++) {
         await categories.nth(i).click();
@@ -39,7 +44,12 @@ test("component browsing, full sample bounds, search recovery and official refer
         assert.ok(bounds.view <= bounds.client + 1, JSON.stringify(bounds));
         assert.ok(bounds.cards, `sample overflow at ${width}, category ${i}`);
       }
-    }
+      await page.close();
+    });
+    const page = await open(1440);
+    // Cards render lazily; open the first group so references and terms exist.
+    await page.locator(".category-button").first().click();
+    await page.locator("#canvas-grid .pattern-summary").first().click();
     await page.locator("#search-input").fill("Accordion");
     assert.equal(await page.locator(".component-title").textContent(), "접이식 영역");
     assert.equal(await page.locator(".component-term").textContent(), "Accordion");
@@ -72,7 +82,7 @@ test("component browsing, full sample bounds, search recovery and official refer
     assert.equal(await reference.getAttribute("target"), "_blank");
     assert.match(
       await reference.getAttribute("href"),
-      /^https:\/\/(developer\.mozilla\.org|developer\.apple\.com|www\.w3\.org)\//,
+      /^https:\/\/(developer\.mozilla\.org|developer\.apple\.com|www\.w3\.org|www\.deceptive\.design)\//,
     );
     assert.equal(await page.locator("#code-modal-overlay").count(), 0);
     assert.ok(

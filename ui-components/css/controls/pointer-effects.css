@@ -1,0 +1,608 @@
+/* Pointer & hover effects: 3x3 grid of interactive tiles, responsive down to 320px. */
+.pe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+@container (max-width: 640px) {
+  .pe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 400px) {
+  .pe-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  overflow: hidden;
+  outline: none;
+  transition: border-color 180ms ease;
+}
+.pe-card:hover,
+.pe-card:focus-visible,
+.pe-card:focus-within {
+  border-color: var(--ui-action);
+}
+.pe-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-action);
+}
+
+.pe-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: 14px;
+  background: var(--ui-bg);
+  overflow: hidden;
+}
+.pe-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--ui-line);
+}
+.pe-meta strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+.pe-meta small {
+  font-size: 11px;
+  color: var(--ui-secondary);
+}
+
+/* 1. Hover lift */
+.pe-lift-box {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface);
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.pe-lift:hover .pe-lift-box,
+.pe-lift:focus-visible .pe-lift-box {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px -8px var(--ui-action);
+}
+
+/* 2. Magnetic button */
+.pe-mag-btn {
+  display: inline-grid;
+  place-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ui-action);
+  color: var(--ui-surface);
+  font-size: 12px;
+  font-weight: 700;
+  transform: translate(var(--x, 0px), var(--y, 0px));
+  transition: transform 160ms ease-out;
+}
+.pe-magnetic:focus-visible .pe-mag-btn {
+  transform: translate(0, -3px) scale(1.04);
+}
+
+/* 3. Cursor label */
+.pe-label-stage {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  background: var(--ui-info-soft);
+}
+.pe-cursor-tag {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%) scale(0.85);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ui-action);
+  color: var(--ui-surface);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.pe-cursorLabel:hover .pe-cursor-tag,
+.pe-cursorLabel:focus-visible .pe-cursor-tag {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 4. Spotlight */
+.pe-spot-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-line);
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+}
+.pe-spot-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    90px circle at var(--x, 50%) var(--y, 50%),
+    var(--ui-info-soft),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.pe-spotlight:hover .pe-spot-stage::before,
+.pe-spotlight:focus-visible .pe-spot-stage::before {
+  opacity: 1;
+}
+
+/* 5. Follower cursor */
+.pe-follow-stage {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  border: 1px dashed var(--ui-line);
+}
+.pe-follow-dot {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-action);
+  background: var(--ui-info-soft);
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0.45;
+  pointer-events: none;
+  transition:
+    left 120ms ease-out,
+    top 120ms ease-out,
+    transform 150ms ease,
+    opacity 150ms ease;
+}
+.pe-follower:hover .pe-follow-dot,
+.pe-follower:focus-visible .pe-follow-dot {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 6. Hover preview */
+.pe-preview-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.pe-preview-trigger {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pe-preview-pop {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ui-action);
+  color: var(--ui-surface);
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+.pe-hoverPreview:hover .pe-preview-pop,
+.pe-hoverPreview:focus-visible .pe-preview-pop {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 7. Tooltip */
+.pe-tip-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.pe-tip-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ui-info-soft);
+  color: var(--ui-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pe-tip-bubble {
+  position: absolute;
+  top: calc(100% + 6px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ui-text);
+  color: var(--ui-surface);
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+.pe-tooltip:hover .pe-tip-bubble,
+.pe-tooltip:focus-visible .pe-tip-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 8. Grab cursor */
+.pe-grab-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-line);
+}
+.pe-grab-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--x, 50%);
+  border-radius: 999px;
+  background: var(--ui-action);
+}
+.pe-grab-thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--x, 50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-action);
+  background: var(--ui-surface);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  outline: none;
+}
+.pe-grab[data-grabbing="true"] .pe-grab-thumb {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+.pe-grab-thumb:focus-visible {
+  box-shadow: 0 0 0 3px var(--ui-info-soft);
+}
+
+/* 9. Underline hover */
+.pe-underline-text {
+  position: relative;
+  padding-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pe-underline-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ui-action);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+.pe-underline:hover .pe-underline-text::after,
+.pe-underline:focus-visible .pe-underline-text::after {
+  transform: scaleX(1);
+}
+
+/* Shared CSS art shapes */
+.pe-art-one,
+.pe-art-two,
+.pe-art-grid {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+/* A small landscape (sun, two hills, sky) so zoom and swap have a subject to show. */
+.pe-art-one {
+  background:
+    radial-gradient(circle at 72% 30%, var(--ui-warning) 0 9%, transparent 10%),
+    radial-gradient(ellipse 60% 45% at 25% 100%, var(--ui-action) 0 98%, transparent 100%),
+    radial-gradient(ellipse 70% 38% at 80% 100%, var(--ui-blue) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--ui-info-soft), var(--ui-surface));
+}
+/* The swapped image is the same place at night: moon, darker sky, green hills. */
+.pe-art-two {
+  background:
+    radial-gradient(circle at 28% 28%, var(--ui-text) 0 7%, transparent 8%),
+    radial-gradient(ellipse 60% 45% at 25% 100%, var(--ui-success) 0 98%, transparent 100%),
+    radial-gradient(ellipse 70% 38% at 80% 100%, var(--ui-success-soft) 0 98%, transparent 100%),
+    linear-gradient(180deg, var(--ui-bg), var(--ui-soft));
+}
+.pe-art-grid {
+  background:
+    repeating-linear-gradient(90deg, var(--ui-line) 0 1px, transparent 1px 16px),
+    linear-gradient(135deg, var(--ui-info-soft), var(--ui-surface));
+}
+
+/* 10. Image zoom */
+.pe-zoom-frame {
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pe-zoom-frame .pe-art-one {
+  transition: transform 240ms ease;
+}
+.pe-zoom:hover .pe-zoom-frame .pe-art-one,
+.pe-zoom:focus-visible .pe-zoom-frame .pe-art-one {
+  transform: scale(1.15);
+}
+
+/* 11. Image swap */
+.pe-swap-frame {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pe-swap-frame .pe-art-two {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.pe-swap:hover .pe-swap-frame .pe-art-two,
+.pe-swap:focus-visible .pe-swap-frame .pe-art-two {
+  opacity: 1;
+}
+
+/* 12. Tilt card */
+.pe-tilt .pe-preview {
+  perspective: 420px;
+}
+.pe-tilt-card {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 64px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ui-info-soft), var(--ui-action));
+  color: var(--ui-surface);
+  font-size: 14px;
+  font-weight: 800;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 140ms ease-out;
+}
+.pe-tilt:focus-visible .pe-tilt-card {
+  transform: rotateX(6deg) rotateY(-8deg);
+}
+
+/* 13. Overlay reveal */
+.pe-overlay-frame {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pe-overlay-scrim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ui-text);
+  color: var(--ui-surface);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.pe-overlay:hover .pe-overlay-scrim,
+.pe-overlay:focus-visible .pe-overlay-scrim {
+  opacity: 0.88;
+}
+
+/* 14. Fill button */
+.pe-fill-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-action);
+  color: var(--ui-action);
+  font-size: 12px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.pe-fill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ui-action);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+.pe-fill-btn span {
+  position: relative;
+  z-index: 1;
+  transition: color 220ms ease;
+}
+.pe-fill:hover .pe-fill-btn::before,
+.pe-fill:focus-visible .pe-fill-btn::before {
+  transform: scaleX(1);
+}
+.pe-fill:hover .pe-fill-btn span,
+.pe-fill:focus-visible .pe-fill-btn span {
+  color: var(--ui-surface);
+}
+
+/* 15. Icon slide */
+.pe-slide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ui-info-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+.pe-arrow {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms ease;
+}
+.pe-iconSlide:hover .pe-arrow,
+.pe-iconSlide:focus-visible .pe-arrow {
+  transform: translateX(5px);
+}
+
+/* 16. Dim others */
+.pe-dim-group {
+  display: flex;
+  gap: 8px;
+}
+.pe-dim-chip {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-surface);
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease;
+}
+.pe-dimOthers:hover .pe-dim-chip:not(.is-focus),
+.pe-dimOthers:focus-visible .pe-dim-chip:not(.is-focus) {
+  opacity: 0.35;
+}
+.pe-dimOthers:hover .pe-dim-chip.is-focus,
+.pe-dimOthers:focus-visible .pe-dim-chip.is-focus {
+  border-color: var(--ui-action);
+}
+
+/* 17. Magnifier lens */
+.pe-mag-frame {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pe-mag-lens {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-action);
+  background: radial-gradient(circle, transparent 40%, var(--ui-info-soft));
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.pe-magnifier:hover .pe-mag-lens,
+.pe-magnifier:focus-visible .pe-mag-lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* 18. Row hover */
+.pe-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.pe-row {
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--ui-secondary);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.pe-rowHover:hover .pe-row.is-active,
+.pe-rowHover:focus-visible .pe-row.is-active {
+  background: var(--ui-info-soft);
+  color: var(--ui-text);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pe-card,
+  .pe-lift-box,
+  .pe-mag-btn,
+  .pe-cursor-tag,
+  .pe-spot-stage::before,
+  .pe-follow-dot,
+  .pe-preview-pop,
+  .pe-tip-bubble,
+  .pe-underline-text::after,
+  .pe-zoom-frame .pe-art-one,
+  .pe-swap-frame .pe-art-two,
+  .pe-tilt-card,
+  .pe-overlay-scrim,
+  .pe-fill-btn::before,
+  .pe-fill-btn span,
+  .pe-arrow,
+  .pe-dim-chip,
+  .pe-mag-lens,
+  .pe-row {
+    transition: none;
+  }
+  .pe-magnetic .pe-mag-btn,
+  .pe-magnetic:focus-visible .pe-mag-btn,
+  .pe-tilt .pe-tilt-card,
+  .pe-tilt:focus-visible .pe-tilt-card {
+    transform: none;
+  }
+}

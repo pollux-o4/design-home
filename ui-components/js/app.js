@@ -5,6 +5,8 @@ import { createPatternTree } from "./pattern-tree.js";
 import { createRenderer } from "./canvas-renderer.js";
 import { createPatternNavigation } from "./pattern-navigation.js";
 import { createPatternViewport } from "./pattern-viewport.js";
+import { decorateSampleGuides } from "./sample-guides.js";
+import { loadGuideIndex } from "../../catalog/web/guide-index.js";
 window.showToast = notify;
 window.triggerInfiniteScroll = () => command("infinite-scroll", "next");
 window.resetInfiniteScroll = () => command("infinite-scroll", "reset");
@@ -72,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   navigation.start();
+  loadGuideIndex("../").then((guides) => decorateSampleGuides(canvasGrid, guides));
   document.addEventListener("dh:language-change", () => {
     const english = document.documentElement.lang === "en";
     search.placeholder = english ? "Search patterns · /" : "패턴 검색 · /";

@@ -2,10 +2,12 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createStaticServer } from "./support/static-server.mjs";
 import { chromium } from "playwright";
-import { createHubServer } from "../design-compare/hub/server.js";
+import { createCatalogServer } from "../catalog/server.js";
+import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
+const minimalStyles = trendStyles.filter(({ moods }) => moods.includes("minimal")).length;
 let browser, local, staticServer, bases;
 before(async () => {
-  local = createHubServer();
+  local = createCatalogServer();
   staticServer = createStaticServer();
   await Promise.all(
     [local, staticServer].map(
@@ -22,7 +24,7 @@ after(async () => {
   );
 });
 for (const mode of [0, 1])
-  test(`${mode ? "static" : "local"}: style selection → detail, search recovery, keyboard, history, clipboard, responsive`, async () => {
+  test(`${mode ? "static" : "local"}: guide deep link, clipboard, history back to the Study item, responsive`, async () => {
     const base = bases[mode];
     const context = await browser.newContext({
       viewport: { width: 1440, height: 1000 },
@@ -38,46 +40,21 @@ for (const mode of [0, 1])
     await page.route("https://**/*", (route) => route.abort());
     try {
       await page.goto(`${base}/index.html`);
-      assert.equal(await page.locator(".hub-grid .hub-card").count(), 4);
+      assert.equal(await page.locator(".hub-grid .hub-card").count(), 5);
       await page.goto(`${base}/design-library/#/trends/glassmorphism`);
       await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       await page.locator("#copy-link").click();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
-      await page.locator("#show-guide").click();
       assert.equal(await page.locator("#guide-panel").isVisible(), true);
+      await page.locator("#show-preview").click();
       await page.reload();
-      await page.locator("#guide-panel").waitFor();
-      await page.locator("#back").click();
-      await page.locator(".design-card").first().waitFor();
-      await page.locator("#query").fill("우주선엔진");
-      await page.getByRole("button", { name: "전체 디자인 보기", exact: true }).waitFor();
-      await page.getByRole("button", { name: "전체 디자인 보기", exact: true }).click();
-      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 15);
-      assert.equal(await page.locator("#query").inputValue(), "");
-      await page.locator("#query").fill("미니멀");
-      await page.waitForFunction(
-        () =>
-          document.querySelector("main").getAttribute("aria-busy") === "false" &&
-          location.hash.includes("q="),
-      );
-      await page.locator("#clear-search").click();
-      await page.waitForFunction(() => document.querySelectorAll(".design-card").length === 15);
-      const card = page.locator(".design-card").nth(7),
-        id = await card.getAttribute("data-id");
-      await card.scrollIntoViewIfNeeded();
-      const scroll = await page.evaluate(() => scrollY);
-      await card.focus();
-      await page.keyboard.press("Enter");
-      await page.locator("#title").waitFor();
-      await page.goBack();
-      await page.waitForFunction((id) => document.activeElement?.dataset.id === id, id);
-      assert.ok(Math.abs((await page.evaluate(() => scrollY)) - scroll) < 10);
+      await page.locator("#preview-panel").waitFor();
       for (const width of [320, 390, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         assert.equal(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           true,
-          `library overflow ${width}`,
+          `guide overflow ${width}`,
         );
         await page.goto(`${base}/index.html`);
         assert.equal(
@@ -90,12 +67,10 @@ for (const mode of [0, 1])
           await page.evaluate(() => /\p{Emoji_Presentation}/u.test(document.body.innerText)),
           false,
         );
-        await page.goto(`${base}/design-library/#/trends`);
-        await page.locator(".design-card").first().waitFor();
+        await page.goto(`${base}/design-library/#/trends/glassmorphism?view=preview`);
+        await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       }
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.locator(".design-card").first().click();
-      await page.locator("#title").waitFor();
       assert.equal(
         await page
           .locator("#preview")
@@ -105,8 +80,9 @@ for (const mode of [0, 1])
       await page.locator("#mobile").click();
       assert.equal(await page.locator("#preview").evaluate((node) => node.clientWidth), 390);
       await page.locator("#back").click();
-      await page.locator(".design-card").nth(1).click();
-      await page.locator("#title").waitFor();
+      await page.waitForURL(/trend-style\/glassmorphism\.html$/);
+      await page.goBack();
+      await page.locator("#title").filter({ hasText: "글래스모피즘" }).waitFor();
       await page.waitForFunction(
         () => document.querySelector("main").getAttribute("aria-busy") === "false",
       );
@@ -121,7 +97,7 @@ for (const mode of [0, 1])
     }
   });
 
-test("home routes to four learning areas and keeps project review separate", async () => {
+test("home routes to five learning areas and has no separate library entry", async () => {
   const page = await browser.newPage();
   try {
     await page.goto(`${bases[0]}/index.html`);
@@ -138,9 +114,10 @@ test("home routes to four learning areas and keeps project review separate", asy
         "./ui-components/index.html",
         "./glossary/index.html",
         "./libraries/index.html",
+        "./higgsfield-insights/index.html",
       ],
     );
-    assert.equal(await page.locator('.library-invitation a[href="./design-library/"]').count(), 1);
+    assert.equal(await page.locator('a[href*="design-library"]').count(), 0);
     await page.locator("#dh-lang-en").click();
     assert.match(await page.locator(".hub-grid").innerText(), /Glossary/);
     await page.locator("#dh-lang-ko").click();
@@ -172,7 +149,11 @@ test("trend collection continues the home shell across mobile and desktop", asyn
     };
     const home = await shell();
     await page.locator(".hub-card").first().click();
-    assert.equal(await page.locator(".grid .card").count(), 15);
+    await page
+      .locator(".grid .card")
+      .nth(trendStyles.length - 1)
+      .waitFor();
+    assert.equal(await page.locator(".grid .card").count(), trendStyles.length);
     assert.deepEqual(await shell(), home);
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -187,10 +168,10 @@ test("trend collection continues the home shell across mobile and desktop", asyn
       await image.evaluate((node) => node.decode());
     }
     await page.locator("#dh-lang-en").click();
-    assert.match(await page.locator(".hero-title").innerText(), /Fifteen possibilities/);
+    assert.match(await page.locator(".hero-title").innerText(), /Thirty-five possibilities/);
     assert.match(await page.locator(".card-desc").first().innerText(), /real-world objects/);
     await page.locator("#dh-lang-ko").click();
-    assert.match(await page.locator(".hero-title").innerText(), /열다섯 가지/);
+    assert.match(await page.locator(".hero-title").innerText(), /서른다섯 가지/);
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(
       await page
@@ -199,9 +180,9 @@ test("trend collection continues the home shell across mobile and desktop", asyn
         .evaluate((node) => getComputedStyle(node).transitionDuration),
       "0s",
     );
-    await page.locator(".card").first().focus();
+    await page.locator(".card .card-link").first().focus();
     await page.keyboard.press("Enter");
-    await page.waitForURL("**/1_skeuomorphism.html");
+    await page.waitForURL("**/skeuomorphism.html");
     assert.deepEqual(failures, []);
   } finally {
     await page.close();
@@ -232,10 +213,13 @@ test("spotlight rotates, pauses, and mood filters work within the collection", a
     await page.waitForTimeout(5200);
     assert.equal(await active.innerText(), "Claymorphism");
     await page.locator('[data-mood="minimal"]').click();
-    assert.equal(await page.locator(".grid .card:visible").count(), 3);
-    assert.equal(await page.locator(".collection-count").innerText(), "3 / 15");
+    assert.equal(await page.locator(".grid .card:visible").count(), minimalStyles);
+    assert.equal(
+      await page.locator(".collection-count").innerText(),
+      `${minimalStyles} / ${trendStyles.length}`,
+    );
     await page.locator('[data-mood="all"]').click();
-    assert.equal(await page.locator(".grid .card:visible").count(), 15);
+    assert.equal(await page.locator(".grid .card:visible").count(), trendStyles.length);
     await page.emulateMedia({ reducedMotion: "reduce" });
     assert.equal(await page.locator(".carousel-play").getAttribute("aria-pressed"), "true");
     for (const width of [320, 390, 768, 1440]) {
@@ -265,11 +249,11 @@ test("collection search combines with mood and recovers from empty results", asy
     await page.locator('[data-mood="all"]').click();
     assert.equal(await page.locator(".grid .card:visible").count(), 1);
     await search.fill("미니멀");
-    assert.equal(await page.locator(".grid .card:visible").count(), 3);
+    assert.equal(await page.locator(".grid .card:visible").count(), minimalStyles);
     await page.locator("#style-search-clear").click();
     assert.equal(await search.inputValue(), "");
     assert.equal(await search.evaluate((node) => node === document.activeElement), true);
-    assert.equal(await page.locator(".grid .card:visible").count(), 15);
+    assert.equal(await page.locator(".grid .card:visible").count(), trendStyles.length);
     assert.equal(await page.locator(".collection-empty").isVisible(), false);
     await page.setViewportSize({ width: 320, height: 800 });
     assert.equal(

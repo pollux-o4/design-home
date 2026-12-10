@@ -1,5 +1,6 @@
 import { announce } from "./lifecycle.js";
 import { createMotionController } from "./motion-controller.js";
+import { flip } from "./motion-presets.js";
 
 export function motionEasing(root, scope) {
   const motion = createMotionController(root, scope);
@@ -63,22 +64,7 @@ export function motionFlip(root, scope) {
   const grid = root.querySelector("[data-flip-grid]");
   scope.on(root.querySelector("[data-reorder]"), "click", () => {
     motion.cancel();
-    const items = [...grid.children];
-    const before = items.map((item) => item.getBoundingClientRect());
-    grid.append(grid.firstElementChild);
-    items.forEach((item, index) => {
-      const after = item.getBoundingClientRect();
-      motion.play(
-        item,
-        [
-          {
-            transform: `translate(${before[index].left - after.left}px, ${before[index].top - after.top}px)`,
-          },
-          { transform: "translate(0, 0)" },
-        ],
-        { duration: 650 },
-      );
-    });
+    flip(motion, grid.children, () => grid.append(grid.firstElementChild), { duration: 650 });
     announce(root, `첫 번째 카드가 ${grid.firstElementChild.textContent.trim()}로 바뀌었습니다.`);
   });
 }
@@ -119,6 +105,7 @@ export function motionSharedElement(root, scope) {
   const art = root.querySelector("[data-shared-art]");
   const detail = root.querySelector("[data-detail]");
   const open = root.querySelector("[data-open]");
+  const collapsedLabel = open.textContent;
   const close = root.querySelector("[data-close]");
   let expanded = false;
   let revision = 0;
@@ -129,23 +116,20 @@ export function motionSharedElement(root, scope) {
     if (expanded === next) return;
     const turn = ++revision;
     motion.cancel();
-    const before = art.getBoundingClientRect();
     expanded = next;
-    if (!next && detail.contains(document.activeElement)) open.focus();
-    stage.classList.toggle("is-expanded", next);
-    detail.hidden = !next;
-    open.setAttribute("aria-expanded", String(next));
-    open.textContent = next ? "카드로 돌아가기" : "자세히 보기";
-    const after = art.getBoundingClientRect();
-    const transform = `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width}, ${before.height / after.height})`;
+    const radius = (first) => ({ borderRadius: first === next ? "20px" : "12px" });
     await Promise.all([
-      motion.play(
-        art,
-        [
-          { transform, borderRadius: next ? "20px" : "12px" },
-          { transform: "none", borderRadius: next ? "12px" : "20px" },
-        ],
-        { duration: 650 },
+      flip(
+        motion,
+        [art],
+        () => {
+          if (!next && detail.contains(document.activeElement)) open.focus();
+          stage.classList.toggle("is-expanded", next);
+          detail.hidden = !next;
+          open.setAttribute("aria-expanded", String(next));
+          open.textContent = next ? open.dataset.labelExpanded : collapsedLabel;
+        },
+        { duration: 650, extra: radius },
       ),
       next
         ? motion.play(

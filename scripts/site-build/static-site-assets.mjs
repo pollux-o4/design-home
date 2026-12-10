@@ -1,13 +1,14 @@
-import { lstat, readdir, readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 
 const publicExtensions = new Set([".css", ".js", ".json", ".md", ".png", ".svg"]);
 const publicTrees = [
   "assets",
+  "higgsfield-insights",
   "design-home-library",
+  "catalog/web",
+  "catalog/src",
   "design-library",
-  "design-compare/hub/web",
-  "design-compare/src/library",
   "glossary",
   "libraries",
   "shared",
@@ -22,12 +23,12 @@ async function visitDirectory(root, directory, files, { htmlOnly = false } = {})
   for (const entry of entries) {
     if (entry.name.startsWith(".")) continue;
     const absolutePath = join(directory, entry.name);
-    const metadata = await lstat(absolutePath);
-    if (metadata.isSymbolicLink()) continue;
+    // Dirent types avoid a second stat that races with atomic temp-file writers.
+    if (entry.isSymbolicLink()) continue;
 
-    if (metadata.isDirectory()) {
+    if (entry.isDirectory()) {
       await visitDirectory(root, absolutePath, files, { htmlOnly });
-    } else if (metadata.isFile()) {
+    } else if (entry.isFile()) {
       if (htmlOnly !== entry.name.endsWith(".html")) continue;
       if (!htmlOnly && !publicExtensions.has(entry.name.slice(entry.name.lastIndexOf("."))))
         continue;

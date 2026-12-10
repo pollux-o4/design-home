@@ -94,6 +94,36 @@ const patterns = [
     "Adaptive Status Island",
     "작은 상태 표시가 조작 영역으로 확장됩니다.",
   ],
+  [
+    "motion-typewriter",
+    "타자기 효과",
+    "Typewriter",
+    "글자를 한 글자씩 차례로 입력하듯 드러냅니다.",
+  ],
+  [
+    "motion-scroll-snap",
+    "스크롤 스냅",
+    "Scroll Snap",
+    "스크롤이 멈출 때 가장 가까운 항목에 맞춰 정렬합니다.",
+  ],
+  [
+    "motion-sticky-shrink",
+    "축소되는 고정 헤더",
+    "Shrinking Sticky Header",
+    "스크롤에 따라 상단 헤더가 얇게 줄어들며 고정됩니다.",
+  ],
+  [
+    "motion-success-check",
+    "완료 체크",
+    "Success Checkmark",
+    "작업 완료 순간에 체크 표시가 선명하게 그려집니다.",
+  ],
+  [
+    "bottom-sheet",
+    "바텀 시트 등장",
+    "Bottom Sheet Rise",
+    "화면 아래에서 보조 패널이 부드럽게 올라옵니다.",
+  ],
 ];
 const patternVisuals = {
   "motion-easing": "easing",
@@ -116,6 +146,11 @@ const patternVisuals = {
   "motion-success-burst": "confetti",
   "morph-action": "morph-action",
   "morph-island": "morph-island",
+  "motion-typewriter": "typewriter",
+  "motion-scroll-snap": "scroll-snap",
+  "motion-sticky-shrink": "sticky-shrink",
+  "motion-success-check": "success-check",
+  "bottom-sheet": "sheet-rise",
 };
 
 export function createPatternMotionEntries(catalog) {

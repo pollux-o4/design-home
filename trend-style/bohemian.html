@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../shared/js/page-transitions.js"></script>
+  <title>Bohemian — Botanical Market</title>
+  <link rel="stylesheet" href="../shared/css/trend-controls.css">
+  <link rel="stylesheet" href="../shared/css/trend-switcher.css">
+  <link rel="stylesheet" href="assets/bohemian/bohemian.css">
+</head>
+<body data-theme="meadow">
+  <div class="version-switcher" data-theme-switcher role="toolbar" aria-label="Botanical palette">
+    <span class="vs-label">Print</span>
+    <button type="button" class="version-btn" data-theme-value="meadow">Meadow</button>
+    <button type="button" class="version-btn" data-theme-value="terracotta">Clay</button>
+    <button type="button" class="version-btn" data-theme-value="indigo">Indigo</button>
+  </div>
+
+  <main class="boho-poster">
+    <header class="boho-top">
+      <span>STALL NO. 28</span>
+      <span>OPEN AIR · 08:00–14:00</span>
+      <span>HAND-CUT PRINT</span>
+    </header>
+
+    <section class="boho-sheet" aria-labelledby="boho-title">
+      <div class="cutout-field" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice">
+          <!-- Matisse-like dense paper cutout botanicals -->
+          <path d="M-20 520 C40 340, 170 280, 240 380 C180 480, 90 560, -20 520 Z" fill="var(--leaf)"/>
+          <path d="M110 640 C150 470, 260 410, 320 490 C280 570, 190 640, 110 640 Z" fill="var(--ochre)"/>
+          <path d="M740 -20 C840 10, 920 110, 880 230 C780 180, 720 90, 740 -20 Z" fill="var(--leaf)"/>
+          <path d="M840 360 C920 310, 980 390, 960 520 C870 500, 810 430, 840 360 Z" fill="var(--petal)"/>
+          <path d="M380 40 C430 -10, 520 20, 510 110 C440 120, 370 90, 380 40 Z" fill="var(--sun)"/>
+
+          <!-- Cutout stems & fronds -->
+          <g fill="var(--leaf)" opacity="0.9">
+            <path d="M260 120 Q300 220 280 340 Q250 240 260 120 Z"/>
+            <path d="M275 180 Q210 150 180 190 Q230 210 275 180 Z"/>
+            <path d="M280 235 Q340 205 370 245 Q320 265 280 235 Z"/>
+            <path d="M680 210 Q640 330 660 470 Q700 350 680 210 Z"/>
+            <path d="M675 270 Q745 245 780 285 Q725 305 675 270 Z"/>
+            <path d="M665 340 Q600 320 575 365 Q625 380 665 340 Z"/>
+          </g>
+
+          <!-- Cutout blooms -->
+          <g fill="var(--petal)">
+            <ellipse cx="165" cy="140" rx="46" ry="34" transform="rotate(-18 165 140)"/>
+            <ellipse cx="220" cy="165" rx="42" ry="32" transform="rotate(24 220 165)"/>
+            <ellipse cx="185" cy="215" rx="44" ry="34" transform="rotate(-8 185 215)"/>
+            <ellipse cx="128" cy="190" rx="40" ry="30" transform="rotate(32 128 190)"/>
+          </g>
+          <circle cx="176" cy="178" r="28" fill="var(--sun)"/>
+
+          <g fill="var(--ochre)">
+            <ellipse cx="760" cy="480" rx="44" ry="32" transform="rotate(14 760 480)"/>
+            <ellipse cx="815" cy="515" rx="40" ry="30" transform="rotate(-22 815 515)"/>
+            <ellipse cx="775" cy="560" rx="44" ry="32" transform="rotate(8 775 560)"/>
+            <ellipse cx="718" cy="528" rx="40" ry="30" transform="rotate(-28 718 528)"/>
+          </g>
+          <circle cx="768" cy="522" r="25" fill="var(--paper)"/>
+
+          <!-- Sun rays -->
+          <g stroke="var(--sun)" stroke-width="14" stroke-linecap="round">
+            <line x1="520" y1="590" x2="610" y2="500"/>
+            <line x1="560" y1="600" x2="645" y2="530"/>
+            <line x1="480" y1="595" x2="570" y2="480"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="boho-title-wrap">
+        <p class="boho-kicker">NO. 28 · BOTANICAL MARKET</p>
+        <h1 id="boho-title">BOTANICA</h1>
+        <p class="boho-lead">Warm earthy paper cutouts, sun-baked clay, and hand-inked market bills.</p>
+      </div>
+    </section>
+
+    <footer class="boho-sub">
+      <span>sunday market</span>
+      <button class="boho-btn" type="button" id="swap-season">Season: 1987</button>
+    </footer>
+  </main>
+
+<script src="../shared/js/theme-switcher.js"></script>
+  <script src="assets/bohemian/bohemian.js"></script>
+  <script src="../shared/js/draggable-switcher.js"></script>
+</body>
+</html>

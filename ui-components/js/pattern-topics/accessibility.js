@@ -3,6 +3,7 @@ export default {
   title: "접근성",
   term: "Accessibility",
   desc: "같은 패턴을 키보드·포커스·레이블 관점으로 확인합니다.",
+  descEn: "Explore patterns through keyboard, focus, and labels.",
   groups: [
     {
       id: "keyboard",
@@ -32,8 +33,8 @@ export default {
     {
       id: "visual",
       title: "읽기와 시각적 표현",
-      desc: "글자 200% 확대와 실제 색 대비를 확인합니다.",
-      ids: ["a11y-text-scale", "a11y-contrast"],
+      desc: "글자 확대, 색 대비, 다크 모드 색 체계를 확인합니다.",
+      ids: ["a11y-text-scale", "a11y-contrast", "a11y-color-scheme"],
     },
   ],
 };

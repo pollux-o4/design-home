@@ -24,4 +24,10 @@ yarn-error.log*
 .legacy-review/
 
 # Local Design Compare captures and invocation evidence
-.design-compare/
+
+# Claude Code personal settings
+.claude/settings.local.json
+.shots/
+
+# init-rules common rules (symlink)
+.init_rules

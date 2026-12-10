@@ -12,8 +12,7 @@
   letter-spacing: 0.12em;
   margin-bottom: 12px;
 }
-.section-heading h2,
-.library-invitation h2 {
+.section-heading h2 {
   font-size: 28px;
   letter-spacing: -0.045em;
   line-height: 1.25;
@@ -126,6 +125,39 @@
   margin-left: 20px;
   border-radius: 99px;
 }
+.learning-art--higgsfield-insights {
+  position: relative;
+  color: #f5f1ff;
+  background: linear-gradient(145deg, #261e45, #51408a 58%, #a05fb4);
+}
+.learning-art--higgsfield-insights span {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  font: 600 10px / 1 var(--font-mono);
+  opacity: 0.76;
+}
+.learning-art--higgsfield-insights i {
+  position: absolute;
+  width: 32px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 12%);
+}
+.learning-art--higgsfield-insights i:first-of-type {
+  transform: translateX(-13px) rotate(-12deg);
+}
+.learning-art--higgsfield-insights i:last-of-type {
+  transform: translateX(13px) rotate(12deg);
+}
+.learning-art--higgsfield-insights b {
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  font: 700 8px / 1 var(--font-mono);
+  letter-spacing: 0.1em;
+}
 .learning-art--glossary {
   display: flex;
   justify-content: center;
@@ -185,24 +217,6 @@
 .home-page:not(.trends-page) .hub-card:hover .card-action .ui-icon {
   transform: translateX(3px);
 }
-.library-invitation {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-  margin-top: 64px;
-  padding-top: 36px;
-  border-top: 1px solid var(--ui-border);
-}
-.library-invitation p:last-child {
-  color: var(--ui-secondary);
-  font-size: 14px;
-  line-height: 1.65;
-  margin-top: 12px;
-}
-.library-invitation > a {
-  flex-shrink: 0;
-}
 @media (max-width: 900px) {
   .hub-card {
     padding: 22px;
@@ -240,15 +254,7 @@
     font-size: 13px;
     margin: 8px 0 14px;
   }
-  .library-invitation {
-    align-items: start;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 40px;
-    padding-top: 28px;
-  }
-  .section-heading h2,
-  .library-invitation h2 {
+  .section-heading h2 {
     font-size: 24px;
   }
 }

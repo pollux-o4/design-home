@@ -246,3 +246,317 @@
   white-space: nowrap;
   border: 0;
 }
+
+.expressive-typewriter {
+  align-items: flex-start;
+  padding: 24px;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--ui-surface) 92%, var(--ui-action));
+  color: var(--ui-text);
+}
+.typewriter-line {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 550;
+  word-break: keep-all;
+}
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--ui-action);
+  animation: typewriter-blink 0.9s steps(2, start) infinite;
+}
+@keyframes typewriter-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.expressive-snap {
+  padding: 20px 12px;
+  box-sizing: border-box;
+  gap: 14px;
+  background: var(--ui-surface);
+}
+.snap-track {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 12px;
+  box-sizing: border-box;
+}
+.snap-track::-webkit-scrollbar {
+  display: none;
+}
+.snap-card {
+  flex: 0 0 76%;
+  min-width: 0;
+  height: 132px;
+  scroll-snap-align: center;
+  border-radius: 12px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-soft);
+  color: var(--ui-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.snap-card strong {
+  font-size: 22px;
+  color: var(--ui-action);
+}
+.snap-card span {
+  font-size: 13px;
+  color: var(--ui-secondary);
+}
+.snap-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.snap-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ui-line);
+  background: var(--ui-soft);
+  cursor: pointer;
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
+}
+.snap-dot[aria-current="true"] {
+  width: 24px;
+  background: var(--ui-action);
+  border-color: var(--ui-action);
+}
+
+.expressive-shrink {
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--ui-surface);
+}
+.shrink-scroller {
+  width: 100%;
+  max-width: 100%;
+  height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-soft);
+  color: var(--ui-text);
+  box-sizing: border-box;
+}
+.shrink-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 72px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-line);
+  transition:
+    height 0.22s ease,
+    padding 0.22s ease;
+}
+.shrink-title {
+  font-size: 16px;
+  line-height: 1.25;
+  transition: font-size 0.22s ease;
+}
+.shrink-subtitle {
+  font-size: 12px;
+  color: var(--ui-secondary);
+  transition:
+    opacity 0.18s ease,
+    height 0.18s ease;
+}
+.shrink-header.is-shrunk {
+  height: 44px;
+  padding: 8px 14px;
+}
+.shrink-header.is-shrunk .shrink-title {
+  font-size: 14px;
+}
+.shrink-header.is-shrunk .shrink-subtitle {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  margin: 0;
+}
+.shrink-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 14px;
+}
+.shrink-list li {
+  padding: 12px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.shrink-list li:last-child {
+  border-bottom: 0;
+}
+
+.expressive-check {
+  background: var(--ui-surface);
+}
+.check-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 132px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ui-action);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    width 0.28s ease,
+    background-color 0.25s ease;
+}
+.check-button[data-state="loading"],
+.check-button[data-state="done"] {
+  width: 44px;
+  padding: 0;
+}
+.check-button[data-state="done"] {
+  background: var(--ui-success);
+}
+.check-label {
+  white-space: nowrap;
+}
+.check-button[data-state="loading"] .check-label,
+.check-button[data-state="done"] .check-label {
+  display: none;
+}
+.check-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, var(--ui-surface) 35%, transparent);
+  border-top-color: var(--ui-surface);
+  border-radius: 50%;
+  animation: check-spin 0.7s linear infinite;
+}
+.check-button[data-state="loading"] .check-spinner {
+  display: block;
+}
+@keyframes check-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.check-icon {
+  display: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ui-surface);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.check-icon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.check-button[data-state="done"] .check-icon {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-caret,
+  .check-spinner {
+    animation: none;
+  }
+  .check-button {
+    transition: none;
+  }
+  .check-button[data-state="loading"],
+  .check-button[data-state="done"] {
+    width: 132px;
+    padding: 0 18px;
+  }
+  .shrink-header,
+  .shrink-title,
+  .shrink-subtitle,
+  .snap-dot {
+    transition: none;
+  }
+}
+
+.expressive-scale {
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--ui-surface);
+}
+.scale-scroller {
+  width: 100%;
+  max-width: 100%;
+  height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-soft);
+  color: var(--ui-text);
+}
+.scale-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.scale-card strong {
+  font-size: 16px;
+}
+.scale-card span {
+  font-size: 13px;
+  color: var(--ui-secondary);
+}
+.scale-card.is-in {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scale-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

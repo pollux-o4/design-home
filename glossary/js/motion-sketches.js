@@ -78,4 +78,14 @@ export const motionSketches = {
     '<rect x="9" y="12" width="32" height="20" rx="10" opacity=".4"/><path d="M48 22h17m-5-5 5 5-5 5"/><rect x="73" y="12" width="34" height="20" rx="10"/><path d="m83 22 4 4 9-9" stroke="white"/>',
   "morph-island":
     '<rect x="8" y="16" width="27" height="12" rx="6"/><path d="M41 22h18m-5-5 5 5-5 5"/><rect x="67" y="8" width="43" height="28" rx="14" opacity=".65"/><circle cx="83" cy="22" r="4"/>',
+  typewriter:
+    '<path d="M12 16h26m-26 12h48" stroke-width="3"/><path d="M66 13v18" stroke-width="2.5"/><path d="M74 28h28" opacity=".25" stroke-width="3"/>',
+  "scroll-snap":
+    '<rect x="8" y="10" width="24" height="24" rx="4" opacity=".28"/><rect x="44" y="7" width="30" height="30" rx="5"/><rect x="86" y="10" width="24" height="24" rx="4" opacity=".28"/><path d="M59 4v3m0 30v3"/>',
+  "sticky-shrink":
+    '<rect x="10" y="6" width="44" height="14" rx="3"/><path d="M10 25h44m-44 7h32" opacity=".3"/><path d="M59 22h10m-3-3 3 3-3 3"/><rect x="74" y="6" width="34" height="7" rx="2"/><path d="M74 18h34m-34 7h28m-28 7h22" opacity=".3"/>',
+  "success-check":
+    '<circle cx="59" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m50 22 6 6 12-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  "sheet-rise":
+    '<rect x="14" y="6" width="90" height="32" rx="5" opacity=".18"/><path d="M14 23a5 5 0 0 1 5-5h80a5 5 0 0 1 5 5v15H14z"/><path d="M48 23h22" stroke="white" stroke-width="2" opacity=".65"/><path d="M59 14V8m-4 4 4-4 4 4"/>',
 };
