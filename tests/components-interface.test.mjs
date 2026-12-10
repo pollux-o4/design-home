@@ -10,7 +10,6 @@ test("component browsing, full sample bounds, search recovery and official refer
     const open = async (width) => {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       page.on("pageerror", (e) => errors.push(e.message));
-      await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
       await page.goto(url);
       await page.locator(".pattern-topic-card").first().waitFor();
       return page;
@@ -22,8 +21,13 @@ test("component browsing, full sample bounds, search recovery and official refer
       for (let i = 0; i < (await categories.count()); i++) {
         await categories.nth(i).click();
         assert.equal(await page.locator(".pattern-topic-header").count(), 1);
-        for (const group of await page.locator("#canvas-grid .pattern-summary").all())
-          await group.click();
+        // This sweep checks layout, so it opens groups directly; real clicks are covered below.
+        await page.evaluate(async () => {
+          for (const group of document.querySelectorAll("#canvas-grid .pattern-summary"))
+            group.click();
+          for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
+        });
+        await page.locator(".component-body").first().waitFor();
         const bounds = await page.evaluate(() => {
           const view = document.querySelector("main");
           return {

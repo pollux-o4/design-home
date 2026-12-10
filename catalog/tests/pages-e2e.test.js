@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { forEachConcurrent } from "../../tests/support/pool.mjs";
 import { withSite } from "../../tests/support/site.mjs";
 import { createStaticServer } from "../../tests/support/static-server.mjs";
 import { mkdir } from "node:fs/promises";
@@ -10,20 +11,21 @@ test("Pages under a prefix: Study card → guide → preview deep link → every
     async ({ browser, origin }) => {
       const root = resolve(".");
       const base = `${origin}/design-home/`;
-      const page = await browser.newPage();
+      // One context: pages share the HTTP cache and the error listeners.
+      const context = await browser.newContext();
+      const page = await context.newPage();
       page.setDefaultTimeout(5000);
       const errors = [],
         failures = [],
         apiRequests = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      page.on("response", (response) => {
+      context.on("weberror", (error) => errors.push(error.error().message));
+      context.on("response", (response) => {
         if (response.url().startsWith(base) && response.status() >= 400)
           failures.push(response.url());
       });
-      page.on("request", (request) => {
+      context.on("request", (request) => {
         if (new URL(request.url()).pathname.includes("/api/")) apiRequests.push(request.url());
       });
-      await page.route("https://**/*", (route) => route.abort());
       await page.goto(base);
       await page.locator("#dh-study-toggle").click();
       await page.locator('#dh-study-panel a[href$="trend-style/index.html"]').click();
@@ -70,13 +72,16 @@ test("Pages under a prefix: Study card → guide → preview deep link → every
       const catalog = await (
         await page.request.get(`${base}design-library/data/catalog.json`)
       ).json();
-      for (const design of catalog.designs) {
-        await page.goto(
+      const tabs = await Promise.all(Array.from({ length: 4 }, () => context.newPage()));
+      await forEachConcurrent(catalog.designs, tabs.length, async (design, worker) => {
+        const tab = tabs[worker];
+        tab.setDefaultTimeout(10000);
+        await tab.goto(
           `${base}design-library/#/${design.kind === "component" ? "components" : "trends"}/${design.id}?view=preview`,
         );
-        await page.locator("#title").filter({ hasText: design.title }).waitFor();
-        await page.frameLocator("#preview").locator("body").waitFor();
-      }
+        await tab.locator("#title").filter({ hasText: design.title }).waitFor();
+        await tab.frameLocator("#preview").locator("body").waitFor();
+      });
       await page.goto(`${base}design-library/#/trends?q=우주선엔진`);
       await page.waitForURL(/trend-style\/index\.html$/);
       await page.goto(`${base}design-library/#/trends/unknown`);
