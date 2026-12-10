@@ -62,14 +62,15 @@ export function createDisclosure({ id, title, subtitle, onToggle }) {
       },
     );
     const current = animation;
+    // Settle on finish or on any cancel (dispose, re-render) so the panel never stays visible while closed.
     current.finished
+      .catch(() => {})
       .then(() => {
         if (animation === current) {
           panel.hidden = !open;
           animation = null;
         }
-      })
-      .catch(() => {});
+      });
   }
   return {
     element,
