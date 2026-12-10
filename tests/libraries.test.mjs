@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { withSite } from "./support/site.mjs";
 import { libraries } from "../libraries/js/catalog.js";
 import { readRoute, routeUrl } from "../libraries/js/route.js";
 
@@ -15,17 +14,14 @@ test("library routes validate category and comparison IDs", () => {
   assert.deepEqual(readRoute(routeUrl(state)), state);
 });
 
-test("Libraries supports exclusive categories, search, comparison and responsive navigation", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
-  try {
+test("Libraries supports exclusive categories, search, comparison and responsive navigation", () =>
+  withSite(async ({ browser, origin }) => {
     const page = await browser.newPage({
         viewport: { width: 1440, height: 1000 },
       }),
       errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`http://127.0.0.1:${server.address().port}/libraries/index.html`);
+    await page.goto(`${origin}/libraries/index.html`);
     assert.equal(await page.locator(".pattern-summary[aria-expanded=true]").count(), 0);
     assert.equal(
       await page
@@ -43,7 +39,8 @@ test("Libraries supports exclusive categories, search, comparison and responsive
       assert.equal(await example.getAttribute("target"), "_blank");
       assert.ok(item.examples.startsWith("https://"));
     }
-    await page.route("https://motion.dev/examples", (route) =>
+    // Context scope: page.route misses the first request of a popup.
+    await page.context().route("https://motion.dev/examples", (route) =>
       route.fulfill({
         contentType: "text/html",
         body: "<h1>Official examples destination</h1>",
@@ -131,8 +128,4 @@ test("Libraries supports exclusive categories, search, comparison and responsive
     await page.locator("#summary-library-kits").click();
     assert.equal(await page.locator("#panel-library-headless").isVisible(), false);
     assert.deepEqual(errors, []);
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

@@ -1,8 +1,7 @@
 // Dashboard trend pages share shared/js/dashboard-kit.js; this pins what users can do on each.
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
 
 const pages = {
   skeuomorphism: {
@@ -55,31 +54,20 @@ const pages = {
   "isometric-ui": { drag: "#kpiGrid .kpi-card" },
 };
 
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  base = `http://127.0.0.1:${server.address().port}/trend-style/`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((r) => server.close(r));
-});
+const site = useSite();
 
 const hasClass = (locator, name) => locator.evaluate((e, n) => e.classList.contains(n), name);
 const itemClasses = (header) => header.evaluate((e) => e.parentElement.className);
 
 for (const [name, c] of Object.entries(pages)) {
   test(`${name} dashboard controls respond to the user`, async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const page = await site.browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await page.clock.install();
     try {
-      await page.goto(`${base}${name}.html`);
-      await page.clock.runFor(5000);
+      await page.goto(`${site.origin}/trend-style/${name}.html`);
+      await page.clock.fastForward(5000);
 
       if (c.accordion) {
         const header = page.locator(c.accordion).nth(1);

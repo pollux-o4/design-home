@@ -1,18 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
 import { sections, topics } from "../ui-components/js/pattern-taxonomy.js";
+const site = useSite();
 test("Patterns starts at the top and exclusively opens categories and subtopics, shortcuts and history", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
+  const p = await site.browser.newPage();
   try {
-    const p = await browser.newPage();
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
-    const base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
+    const base = `${site.origin}/ui-components/index.html`;
     for (const width of [390, 1440]) {
       await p.setViewportSize({ width, height: 1000 });
       await p.goto(base);
@@ -71,21 +67,14 @@ test("Patterns starts at the top and exclusively opens categories and subtopics,
     }
     assert.deepEqual(errors, []);
   } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
+    await p.close();
   }
 });
 
 test("subtopic folds preserve sample state and reduced motion skips animations", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
+  const p = await site.browser.newPage();
   try {
-    const p = await browser.newPage();
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-    await p.goto(
-      `http://127.0.0.1:${server.address().port}/ui-components/index.html#/components/selection`,
-    );
+    await p.goto(`${site.origin}/ui-components/index.html#/components/selection`);
     const checkbox = p.locator("[data-sample-id=checkbox] input").first();
     await checkbox.uncheck();
     await p.locator("#summary-content-components-inputs").click();
@@ -99,7 +88,6 @@ test("subtopic folds preserve sample state and reduced motion skips animations",
       0,
     );
   } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
+    await p.close();
   }
 });

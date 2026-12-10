@@ -1,15 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { withSite } from "./support/site.mjs";
 
-test("page gradient follows the pointer while title sparkles pause offscreen and respect reduced motion", async () => {
-  const server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const browser = await chromium.launch();
-  try {
+test("page gradient follows the pointer while title sparkles pause offscreen and respect reduced motion", () =>
+  withSite(async ({ browser, origin }) => {
     const page = await browser.newPage();
-    await page.goto(`http://127.0.0.1:${server.address().port}`);
+    await page.goto(origin);
     const scene = page.locator(".hero");
     const background = page.locator(".hero-atmosphere");
     await page.waitForFunction(() => document.body.classList.contains("is-motion-running"));
@@ -20,7 +16,12 @@ test("page gradient follows the pointer while title sparkles pause offscreen and
       .locator(".atmosphere-bloom")
       .first()
       .evaluate((element) => getComputedStyle(element).transform);
-    await page.waitForTimeout(5200);
+    await page.waitForFunction(
+      (before) =>
+        getComputedStyle(document.querySelector(".hero-atmosphere .atmosphere-bloom")).transform !==
+        before,
+      initial,
+    );
     assert.notEqual(
       await background
         .locator(".atmosphere-bloom")
@@ -97,8 +98,4 @@ test("page gradient follows the pointer while title sparkles pause offscreen and
       await page.locator(".hero-title").evaluate((element) => getComputedStyle(element).textAlign),
       "center",
     );
-  } finally {
-    await browser.close();
-    await new Promise((resolve) => server.close(resolve));
-  }
-});
+  }));

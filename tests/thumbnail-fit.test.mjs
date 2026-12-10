@@ -1,19 +1,9 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { useSite } from "./support/site.mjs";
 import { createCatalogServer } from "../catalog/server.js";
 
-let server, browser, base;
-before(async () => {
-  server = createCatalogServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  base = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-});
+const site = useSite({ createServer: createCatalogServer });
 
 async function assertFittedImage(page, image, width) {
   await image.scrollIntoViewIfNeeded();
@@ -58,9 +48,9 @@ async function assertFittedImage(page, image, width) {
 }
 
 test("every study trend thumbnail preserves the whole source without enlarging small captures", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   try {
-    await page.goto(`${base}/trend-style/index.html`);
+    await page.goto(`${site.origin}/trend-style/index.html`);
     await page.locator(".card-art img").first().waitFor();
     for (const width of [390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -74,9 +64,9 @@ test("every study trend thumbnail preserves the whole source without enlarging s
 });
 
 test("home previews preserve the entire artwork inside their frame", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   try {
-    await page.goto(`${base}/index.html`);
+    await page.goto(`${site.origin}/index.html`);
     for (const width of [390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       for (const image of await page.locator("#stage-image, .card-art img").all()) {

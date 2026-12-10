@@ -3,26 +3,25 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
+import { launch, listen, withSite } from "./support/site.mjs";
 import { createCatalogServer } from "../catalog/server.js";
 
 let servers, bases;
 before(async () => {
-  servers = [createStaticServer({ prefix: "/design-home/" }), createCatalogServer()];
-  await Promise.all(
-    servers.map((server) => new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))),
-  );
-  bases = servers.map(
-    (server, i) => `http://127.0.0.1:${server.address().port}/${i ? "" : "design-home/"}`,
-  );
+  servers = await Promise.all([
+    listen(createStaticServer({ prefix: "/design-home/" })),
+    listen(createCatalogServer()),
+  ]);
+  bases = servers.map((server, i) => `${server.origin}/${i ? "" : "design-home/"}`);
   await mkdir(".legacy-review/navigation", { recursive: true });
 });
 after(async () => {
-  await Promise.all(servers.map((server) => new Promise((resolve) => server.close(resolve))));
+  await Promise.all(servers.map((server) => server.close()));
 });
 
 for (const [name, engine] of Object.entries({ chromium, webkit })) {
   test(`${name}: disclosure keyboard, dismissal, localization, links and workspace return`, async () => {
-    const browser = await engine.launch();
+    const browser = await launch(engine);
     const page = await browser.newPage({
       viewport: { width: 1440, height: 1000 },
     });
@@ -33,7 +32,6 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
       if (bases.some((base) => response.url().startsWith(base)) && response.status() >= 400)
         errors.push(`${response.status()} ${response.url()}`);
     });
-    await page.route("https://**/*", (route) => route.abort());
     page.setDefaultTimeout(7000);
     try {
       for (const base of bases) {
@@ -122,7 +120,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.locator("#dh-study-toggle").click();
         await page.getByRole("link", { name: "Trend Styles", exact: true }).click();
         await page.waitForURL("**/trend-style/index.html");
-        await page.goto(`${bases[0]}design-library/#/trends/glassmorphism`);
+        // A light destination: software rendering of blur-heavy styles stalls frames right after goBack.
+        await page.goto(`${bases[0]}design-library/#/trends/flat-design`);
         await page.locator("#detail:not([hidden]) #title").waitFor();
         assert.equal(
           await page
@@ -136,7 +135,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         }));
         assert.ok(headers.app >= headers.global);
         await page.locator("#back").click();
-        await page.waitForURL("**/trend-style/glassmorphism.html");
+        await page.waitForURL("**/trend-style/flat-design.html");
         await page.goBack();
         await page.locator("#back").waitFor();
         assert.equal(await page.locator("#dh-study-panel").isVisible(), false);
@@ -160,14 +159,13 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
   });
 
   test(`${name}: touch, reflow, short viewport, focus and visual bounds`, async () => {
-    const browser = await engine.launch();
+    const browser = await launch(engine);
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
     });
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
-    await page.route("https://**/*", (route) => route.abort());
     try {
       for (const route of [
         "",
@@ -260,13 +258,11 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
   });
 }
 
-test("theme preference follows the system and persists explicit choices", async () => {
-  const browser = await chromium.launch();
-  const context = await browser.newContext({ colorScheme: "dark" });
-  const page = await context.newPage();
-  page.setDefaultTimeout(7000);
-  await page.route("https://**/*", (route) => route.abort());
-  try {
+test("theme preference follows the system and persists explicit choices", () =>
+  withSite(async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme: "dark" });
+    const page = await context.newPage();
+    page.setDefaultTimeout(7000);
     await page.goto(bases[0]);
     await page.locator("#dh-theme-toggle").waitFor();
     assert.equal(await page.locator("html").getAttribute("data-theme"), null);
@@ -308,17 +304,13 @@ test("theme preference follows the system and persists explicit choices", async 
     await page.locator('[data-theme-choice="dark"]').click();
     await page.emulateMedia({ colorScheme: "light" });
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
-  } finally {
-    await browser.close();
-  }
-});
+  }));
 
-test("ux_001: cancelled document transitions settle without unhandled rejections", async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  try {
+test("ux_001: cancelled document transitions settle without unhandled rejections", () =>
+  withSite(async ({ browser }) => {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(bases[0]);
     await page.evaluate(async () => {
       for (const type of ["pageswap", "pagereveal"]) {
@@ -370,7 +362,4 @@ test("ux_001: cancelled document transitions settle without unhandled rejections
     );
     await page.getByRole("button", { name: "Design Study", exact: true }).click();
     assert.equal(await page.locator("#dh-study-panel").isVisible(), true);
-  } finally {
-    await browser.close();
-  }
-});
+  }));

@@ -1,48 +1,57 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
 import { forEachConcurrent } from "./support/pool.mjs";
-import { createStaticServer } from "./support/static-server.mjs";
+import { withSite } from "./support/site.mjs";
 
-test("component browsing, full sample bounds, search recovery and official references", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch({ headless: true });
-  try {
+test("component browsing, full sample bounds, search recovery and official references", () =>
+  withSite(async ({ browser, origin }) => {
     const errors = [];
-    const url = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-    const open = async (width) => {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const url = `${origin}/ui-components/index.html`;
+    const open = async (width, options = {}) => {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, ...options });
       page.on("pageerror", (e) => errors.push(e.message));
-      await page.route("https://fonts.googleapis.com/**", (route) => route.abort());
       await page.goto(url);
       await page.locator(".pattern-topic-card").first().waitFor();
       return page;
     };
     // Widths are independent layouts, so each sweeps every category on its own page.
     await forEachConcurrent([320, 390, 768, 1440], 4, async (width) => {
-      const page = await open(width);
+      // Reduced motion settles each single-open panel synchronously, so no closing panel is measured.
+      const page = await open(width, { reducedMotion: "reduce" });
       const categories = page.locator(".category-button");
       for (let i = 0; i < (await categories.count()); i++) {
         await categories.nth(i).click();
         assert.equal(await page.locator(".pattern-topic-header").count(), 1);
-        for (const group of await page.locator("#canvas-grid .pattern-summary").all())
-          await group.click();
+        // This sweep checks layout, so it opens groups directly; real clicks are covered below.
         const bounds = await page.evaluate(() => {
           const view = document.querySelector("main");
+          const overflow = [];
+          let measured = 0;
+          for (const group of document.querySelectorAll("#canvas-grid .pattern-summary")) {
+            group.click();
+            for (const e of document.querySelectorAll(
+              ".pattern-panel:not([hidden]) .component-body",
+            )) {
+              measured++;
+              if (e.scrollWidth > e.clientWidth + 1)
+                overflow.push(
+                  `${e.closest(".component-card")?.querySelector("[data-sample-id]")?.dataset.sampleId}:${e.scrollWidth}>${e.clientWidth}`,
+                );
+            }
+          }
           return {
             page: document.body.scrollWidth,
             width: innerWidth,
             view: view.scrollWidth,
             client: view.clientWidth,
-            cards: [...document.querySelectorAll(".component-body")].every(
-              (e) => e.scrollWidth <= e.clientWidth + 1,
-            ),
+            measured,
+            overflow,
           };
         });
+        assert.ok(bounds.measured > 0, `no samples measured at ${width}, category ${i}`);
         assert.ok(bounds.page <= bounds.width, JSON.stringify(bounds));
         assert.ok(bounds.view <= bounds.client + 1, JSON.stringify(bounds));
-        assert.ok(bounds.cards, `sample overflow at ${width}, category ${i}`);
+        assert.deepEqual(bounds.overflow, [], `sample overflow at ${width}, category ${i}`);
       }
       await page.close();
     });
@@ -101,8 +110,4 @@ test("component browsing, full sample bounds, search recovery and official refer
     await toggle.click();
     assert.notEqual(await input.isChecked(), before);
     assert.deepEqual(errors, []);
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

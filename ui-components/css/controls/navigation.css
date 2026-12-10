@@ -8,6 +8,7 @@
   background: var(--ui-surface);
 }
 .sample-nav .ui-segmented {
+  flex-wrap: wrap;
   width: 100%;
 }
 .sample-breadcrumb {

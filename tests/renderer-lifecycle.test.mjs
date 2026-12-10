@@ -1,24 +1,13 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
 
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  base = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-});
+const site = useSite();
 
 test("renderer reports teardown failures and mounts the replacement content", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   try {
-    await page.goto(`${base}/ui-components/index.html`);
+    await page.goto(`${site.origin}/ui-components/index.html`);
     const result = await page.evaluate(async () => {
       const { createRenderer } = await import("/ui-components/js/canvas-renderer.js");
       const canvasGrid = document.createElement("div");

@@ -1,7 +1,6 @@
 name: CI
 
-# PR만 검사한다. dev는 최신 상태와 ci-ok를 요구하므로 dev 끝은 항상 검사된 트리이고,
-# dev→main 릴리스 PR은 같은 트리라 다시 검사하지 않는다(ADR-0007).
+# PR만 검사한다. dev는 직접 푸시를 허용하므로 dev→main 릴리스 PR이 전체 검사와 출시 버전 확인을 함께 한다(ADR-0008).
 on:
   pull_request:
   workflow_dispatch:
@@ -15,7 +14,6 @@ concurrency:
 
 jobs:
   check:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'dev') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -56,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,9 +64,9 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Browser tests ${{ matrix.shard }}/3
+      - name: Browser tests ${{ matrix.shard }}/5
         env:
-          TEST_SHARD: ${{ matrix.shard }}/3
+          TEST_SHARD: ${{ matrix.shard }}/5
         run: node scripts/quality/test.mjs
       - name: Preserve browser failure evidence
         if: failure()
@@ -81,10 +79,22 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
+  release-plan:
+    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'dev' && github.base_ref == 'main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release version
+        run: node scripts/release/plan.mjs
+
   # Single required check: passes when every job passed or was skipped on purpose.
   ci-ok:
-    needs: [check, browser]
-    # Always reports, so rulesets never see a skipped required check (release PRs pass here).
+    needs: [check, browser, release-plan]
+    # Always reports, so rulesets never see a skipped required check.
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:

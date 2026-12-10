@@ -22,6 +22,8 @@ export function createStaticServer({ prefix = "/" } = {}) {
       if (!file.startsWith(resolve(root) + sep)) throw new Error("Outside root");
       const data = await readFile(file);
       response.setHeader("content-type", contentTypes[extname(file)] ?? "application/octet-stream");
+      // Files are fixed during a run; repeated navigations in one page reuse them.
+      response.setHeader("cache-control", "max-age=3600");
       response.end(data);
     } catch {
       response.writeHead(404).end();

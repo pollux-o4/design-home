@@ -1,18 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-test("state morphing supports completion, cancellation, expansion, controls, reduced motion and navigation cleanup", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
-  try {
+import { withSite } from "./support/site.mjs";
+test("state morphing supports completion, cancellation, expansion, controls, reduced motion and navigation cleanup", () =>
+  withSite(async ({ browser, origin }) => {
     const page = await browser.newPage({
         viewport: { width: 1440, height: 1000 },
       }),
       errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    const base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
+    const base = `${origin}/ui-components/index.html`;
     await page.goto(base + "#/motion/adaptive");
     await page.locator("[data-morph-action]").click();
     await page.locator("[data-action-cancel]").click();
@@ -51,8 +47,4 @@ test("state morphing supports completion, cancellation, expansion, controls, red
     await page.waitForTimeout(1500);
     assert.equal(await page.locator("[data-morph-action]").count(), 0);
     assert.deepEqual(errors, []);
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

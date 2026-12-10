@@ -1,6 +1,6 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { launch } from "./support/site.mjs";
 import { build, preview } from "vite";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -22,7 +22,7 @@ before(async () => {
     logLevel: "error",
     build: { outDir: prefixOutput, emptyOutDir: true },
   });
-  browser = await chromium.launch({ headless: true });
+  browser = await launch();
 });
 
 after(async () => {
@@ -55,7 +55,6 @@ test("built learning pages load, preserve interactions, and resolve under a depl
     });
     const base = `http://127.0.0.1:${server.httpServer.address().port}${target.base}`;
     const page = await browser.newPage();
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
     page.on("pageerror", (error) =>
       browserErrors.push(`${target.name} pageerror ${page.url()}: ${error.message}`),
     );
