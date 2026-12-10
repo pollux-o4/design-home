@@ -14,7 +14,7 @@ test("glossary language controls translate lists, detail and examples and persis
     assert.match(await page.title(), /Glossary/);
     assert.doesNotMatch(await page.title(), /[가-힣]/);
     assert.doesNotMatch(await page.locator("#list-view").innerText(), /[가-힣]/);
-    await page.locator("[data-expand=glossary-motion-success-burst]").click();
+    await page.locator("[data-expand=motion-success-burst]").click();
     assert.doesNotMatch(
       await page.locator(".example").filter({ visible: true }).innerText(),
       /[가-힣]/,

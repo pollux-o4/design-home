@@ -3,7 +3,7 @@ const items = [
   ["slide", "슬라이드", "Slide", "형태를 유지한 채 방향을 따라 이동합니다.", "slide"],
   ["scale", "스케일", "Scale", "크기를 바꿔 등장이나 중요도를 표현합니다.", "scale"],
   ["rotate", "회전", "Rotate", "축을 중심으로 돌며 방향 또는 변화를 보여줍니다.", "rotate"],
-  ["flip", "플립", "Flip", "카드 면을 뒤집어 앞뒤 상태를 전환합니다.", "flip"],
+  ["card-flip", "플립", "Flip", "카드 면을 뒤집어 앞뒤 상태를 전환합니다.", "flip"],
   ["wipe", "와이프", "Wipe", "한쪽에서 다른 장면을 밀어 넣습니다.", "wipe"],
   [
     "mask-reveal",
