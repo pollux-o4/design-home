@@ -13,7 +13,6 @@ export function useSampleHarness(path = "/ui-components/index.html") {
   };
   async function page(run, url = state.base, options = {}) {
     const p = await state.browser.newPage(options);
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     try {
       await p.goto(url);
       return await run(p);

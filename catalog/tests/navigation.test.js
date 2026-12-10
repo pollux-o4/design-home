@@ -12,7 +12,6 @@ test("design study owns entry: guides open from Study cards, return to the item 
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.route("https://**/*", (route) => route.abort());
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
       await page.goto(base);
       assert.equal(await page.locator('a[href*="design-library"]').count(), 0);

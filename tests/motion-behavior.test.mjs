@@ -6,7 +6,6 @@ const site = useSite();
 const base = () => `${site.origin}/ui-components/index.html`;
 async function pageAt(suffix = "") {
   const page = await site.browser.newPage({ viewport: { width: 390, height: 900 } });
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(base() + suffix);
   await page.locator("#canvas-grid > *").first().waitFor();
   return page;

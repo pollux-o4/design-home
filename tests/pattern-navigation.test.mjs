@@ -6,7 +6,6 @@ const site = useSite();
 test("Patterns starts at the top and exclusively opens categories and subtopics, shortcuts and history", async () => {
   const p = await site.browser.newPage();
   try {
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     const base = `${site.origin}/ui-components/index.html`;
@@ -75,7 +74,6 @@ test("Patterns starts at the top and exclusively opens categories and subtopics,
 test("subtopic folds preserve sample state and reduced motion skips animations", async () => {
   const p = await site.browser.newPage();
   try {
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await p.goto(`${site.origin}/ui-components/index.html#/components/selection`);
     const checkbox = p.locator("[data-sample-id=checkbox] input").first();
     await checkbox.uncheck();

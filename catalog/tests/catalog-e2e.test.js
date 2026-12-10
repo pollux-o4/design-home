@@ -14,7 +14,6 @@ test("local guide runs on the live API: guide first, interactive preview, source
       page.on("request", (request) => {
         if (request.url().includes("/api/")) apiRequests.push(request.url());
       });
-      await page.route("https://**/*", (route) => route.abort());
       await page.goto(`${base}/design-library/#/trends/material-design`);
       await page.locator("#title").filter({ hasText: "머티리얼 디자인" }).waitFor();
       assert.ok(apiRequests.some((url) => url.includes("/api/context?id=material-design")));

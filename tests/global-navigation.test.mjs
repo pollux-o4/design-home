@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 import { createStaticServer } from "./support/static-server.mjs";
-import { listen, withSite } from "./support/site.mjs";
+import { launch, listen, withSite } from "./support/site.mjs";
 import { createCatalogServer } from "../catalog/server.js";
 
 let servers, bases;
@@ -21,7 +21,7 @@ after(async () => {
 
 for (const [name, engine] of Object.entries({ chromium, webkit })) {
   test(`${name}: disclosure keyboard, dismissal, localization, links and workspace return`, async () => {
-    const browser = await engine.launch();
+    const browser = await launch(engine);
     const page = await browser.newPage({
       viewport: { width: 1440, height: 1000 },
     });
@@ -32,7 +32,6 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
       if (bases.some((base) => response.url().startsWith(base)) && response.status() >= 400)
         errors.push(`${response.status()} ${response.url()}`);
     });
-    await page.route("https://**/*", (route) => route.abort());
     page.setDefaultTimeout(7000);
     try {
       for (const base of bases) {
@@ -160,14 +159,13 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
   });
 
   test(`${name}: touch, reflow, short viewport, focus and visual bounds`, async () => {
-    const browser = await engine.launch();
+    const browser = await launch(engine);
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       hasTouch: true,
     });
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
-    await page.route("https://**/*", (route) => route.abort());
     try {
       for (const route of [
         "",
@@ -265,7 +263,6 @@ test("theme preference follows the system and persists explicit choices", () =>
     const context = await browser.newContext({ colorScheme: "dark" });
     const page = await context.newPage();
     page.setDefaultTimeout(7000);
-    await page.route("https://**/*", (route) => route.abort());
     await page.goto(bases[0]);
     await page.locator("#dh-theme-toggle").waitFor();
     assert.equal(await page.locator("html").getAttribute("data-theme"), null);

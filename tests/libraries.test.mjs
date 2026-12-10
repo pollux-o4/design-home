@@ -39,7 +39,8 @@ test("Libraries supports exclusive categories, search, comparison and responsive
       assert.equal(await example.getAttribute("target"), "_blank");
       assert.ok(item.examples.startsWith("https://"));
     }
-    await page.route("https://motion.dev/examples", (route) =>
+    // Context scope: page.route misses the first request of a popup.
+    await page.context().route("https://motion.dev/examples", (route) =>
       route.fulfill({
         contentType: "text/html",
         body: "<h1>Official examples destination</h1>",

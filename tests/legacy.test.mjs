@@ -12,7 +12,6 @@ test("all legacy trend pages load extracted assets without runtime or local asse
     file.endsWith(".html"),
   )) {
     const page = await site.browser.newPage();
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("response", (response) => {
@@ -63,7 +62,6 @@ test("all legacy trend pages load extracted assets without runtime or local asse
 
 test("canvas registry supplies render counts, uniform description search and safe empty results", async () => {
   const page = await site.browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(`${site.origin}/ui-components/index.html`);
   const expected = await page.evaluate(
     () =>
@@ -84,7 +82,6 @@ test("canvas registry supplies render counts, uniform description search and saf
 
 test("language choice updates newly injected navigation and persists across legacy pages", async () => {
   const page = await site.browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(`${site.origin}/index.html`);
   await page.locator("#dh-lang-en").click();
   assert.equal(await page.locator('[data-i18n="nav_trends"]').textContent(), "Trend Styles");
@@ -96,7 +93,6 @@ test("language choice updates newly injected navigation and persists across lega
 
 test("feed reset reuses its catalog markup after load and global preference adapters still work", async () => {
   const page = await site.browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(`${site.origin}/ui-components/index.html`);
   await page.locator('[data-target="layout-navigation"] .category-button').click();
   await page.locator('[data-target="layout-navigation"] [data-group="content"]').click();
@@ -126,7 +122,6 @@ test("feed reset reuses its catalog markup after load and global preference adap
 
 test("feed render lifecycle resets exhausted state and cancels detached pending loads", async () => {
   const page = await site.browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await page.goto(`${site.origin}/ui-components/index.html`);
   await page.locator('[data-target="layout-navigation"] .category-button').click();
   await page.locator('[data-target="layout-navigation"] [data-group="content"]').click();

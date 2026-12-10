@@ -5,7 +5,6 @@ const site = useSite();
 test("collapsed categories create no samples and opening a topic creates both difficulty sections once", async () => {
   const page = await site.browser.newPage();
   try {
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await page.goto(`${site.origin}/ui-components/index.html`);
     await page.locator("[data-target=motion] .category-button").click();
     assert.equal(await page.locator(".sample").count(), 0);
@@ -26,7 +25,6 @@ test("fixed-size text animation does not trigger document-wide scrollbar geometr
   const page = await site.browser.newPage();
   try {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
     await page.addInitScript(() => {
       const rect = Element.prototype.getBoundingClientRect;
       window.scrollGeometryReads = 0;
@@ -57,7 +55,6 @@ test("fixed-size text animation does not trigger document-wide scrollbar geometr
 test("unchanged normalized search preserves sample state instead of remounting it", async () => {
   const page = await site.browser.newPage();
   try {
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await page.goto(`${site.origin}/ui-components/index.html`);
     await page.locator("#search-input").fill("Checkbox");
     const checkbox = page.locator("[data-sample-id=checkbox] input").first();

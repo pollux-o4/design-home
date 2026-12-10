@@ -15,12 +15,20 @@ export async function listen(server) {
   };
 }
 
+/**
+ * Launches an engine that can reach only the local site. A dead proxy blocks external requests without
+ * page.route, which would turn off the HTTP cache and make every navigation refetch every module.
+ */
+export function launch(engine = chromium) {
+  return engine.launch({ proxy: { server: "http://127.0.0.1:9", bypass: "127.0.0.1" } });
+}
+
 /** Opens a site for one test body and always closes it, whether the body passes or throws. */
 export async function withSite(run, { server = createStaticServer(), engine = chromium } = {}) {
   const site = await listen(server);
   let browser;
   try {
-    browser = await engine.launch();
+    browser = await launch(engine);
     return await run({ origin: site.origin, browser });
   } finally {
     await browser?.close();
@@ -35,7 +43,7 @@ export function useSite({ createServer = createStaticServer, engine = chromium }
   before(async () => {
     handle = await listen(createServer());
     site.origin = handle.origin;
-    site.browser = await engine.launch();
+    site.browser = await launch(engine);
   });
   after(async () => {
     await site.browser?.close();

@@ -6,7 +6,6 @@ const site = useSite();
 const base = () => `${site.origin}/ui-components/index.html`;
 async function sample(id) {
   const page = await site.browser.newPage();
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   await page.goto(`${base()}?view=specimen&component=${id}`);
   return page;
 }
@@ -164,7 +163,6 @@ test("navigation changes real content and rerenders with fresh instance state", 
   }
   p = await site.browser.newPage();
   try {
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await p.goto(base());
     await p.locator('[data-target="layout-navigation"] .category-button').click();
     await p.locator('[data-target="layout-navigation"] [data-group="content"]').click();
@@ -258,7 +256,6 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
   const errors = [];
   for (const p of pages) {
     p.on("pageerror", (e) => errors.push(e.message));
-    await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   }
   try {
     await pages[0].goto(base());

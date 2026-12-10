@@ -8,7 +8,6 @@ async function pageAt(id) {
   const page = await site.browser.newPage({
     viewport: { width: 1440, height: 1000 },
   });
-  await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
   await show(page, id);
   return page;
 }
