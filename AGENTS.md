@@ -14,7 +14,7 @@
 | 구조        | `docs/architecture/`             | C1~C3            | `ARCH-` · `C1` · `C3`    |
 | 계약        | `docs/specs/{behavior,quality}/` | 동작·품질        | `MOD-` · `UX-` · `TOOL-` |
 | 선택 이유   | `docs/decisions/<관심사>/`       | ADR              | `--current.md`           |
-| 운영        | `docs/operations/`               | 재사용 절차      | `OPS-`                   |
+| 운영        | `docs/operations/`               | 재사용 절차·출시 | `OPS-`                   |
 | 학습 콘텐츠 | `design-home-library/documents/` | 적용 가이드 원본 | 문서 `id` · `category`   |
 
 - 원본: 구현 값은 코드, 계약은 명세, 선택 이유는 ADR. 상위 문서가 바뀌면 하위 문서의 정합성을 확인한다.
@@ -42,4 +42,5 @@
 
 ## Git
 
-- 흐름: `feat|fix|docs|chore/<주제>` → `dev`(squash) → `main`(merge 커밋, 릴리스·Pages 배포) · ADR-0007 · 기존 사용자 변경을 보존하며 커밋은 관심사별 · 요청 없이 푸시하지 않음
+- 흐름: `feat|fix|docs|chore/<주제>` → `dev`(squash) → `main`(squash 출시 커밋 `release: Design Home <버전>`, Pages·Release) → `main`을 `dev`에 merge · ADR-0008 · 출시 절차 OPS-002
+- 커밋: 기존 사용자 변경을 보존하며 관심사별 · 요청 없이 푸시하지 않음 · 출시 커밋 제목·본문은 사용자 승인 후 사용

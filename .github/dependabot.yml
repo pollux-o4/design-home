@@ -1,5 +1,5 @@
 version: 2
-# 1인 개발: 주 1회 묶음 PR 하나로 브랜치·알림을 줄이고, CI가 갱신을 검증한다(ADR-0007).
+# 1인 개발: 주 1회 묶음 PR 하나로 브랜치·알림을 줄이고, CI가 갱신을 검증한다(ADR-0008).
 updates:
   - package-ecosystem: npm
     target-branch: dev

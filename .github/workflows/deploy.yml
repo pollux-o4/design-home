@@ -1,6 +1,7 @@
 name: Deploy
 
-# main은 dev에서 검사를 마친 릴리스만 받는다(ADR-0007). 같은 잠금 파일로 빌드한 결과물을 Pages에 올린다.
+# dev→main squash 병합이 곧 출시다(ADR-0008): 출시 커밋을 확인하고, 같은 잠금 파일로 빌드한 결과물을 Pages에 올린 뒤
+# package.json 버전 태그로 GitHub Release를 공개한다. Release 본문은 squash 커밋 본문이다(OPS-002).
 on:
   push:
     branches: [main]
@@ -14,7 +15,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    # 수동 재배포는 이미 출시된 버전을 다시 올리므로 출시 확인·공개를 건너뛴다.
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          RELEASE_NOTES_FILE: ${{ runner.temp }}/notes.md
+        run: node scripts/release/plan.mjs --commit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes.md
+          retention-days: 1
+
   build:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.result != 'failure' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -29,6 +55,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -39,3 +66,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  publish:
+    needs: [plan, deploy]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "Design Home $VERSION" --notes-file notes.md
