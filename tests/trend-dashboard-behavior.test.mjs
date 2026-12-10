@@ -64,11 +64,10 @@ for (const [name, c] of Object.entries(pages)) {
     const page = await site.browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
     await page.clock.install();
     try {
       await page.goto(`${site.origin}/trend-style/${name}.html`);
-      await page.clock.runFor(5000);
+      await page.clock.fastForward(5000);
 
       if (c.accordion) {
         const header = page.locator(c.accordion).nth(1);

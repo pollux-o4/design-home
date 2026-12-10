@@ -4,6 +4,10 @@ import { test } from "node:test";
 import { useSampleHarness } from "./support/sample-harness.mjs";
 
 const { open } = useSampleHarness();
+const leaves = async (locator) =>
+  locator.page().waitForFunction((el) => el.hidden, await locator.elementHandle(), {
+    timeout: 2000,
+  });
 const hidden = (locator) => locator.evaluate((el) => el.hidden);
 
 for (const motion of ["no-preference", "reduce"])
@@ -19,14 +23,14 @@ for (const motion of ["no-preference", "reduce"])
           const row = list.locator("[data-open-detail]").nth(i % 3);
           await row.click();
           assert.equal(await hidden(detail), false);
-          await list.evaluate((el) => new Promise((r) => (el.hidden ? r() : setTimeout(r, 800))));
+          await leaves(list);
           assert.equal(await hidden(list), true, `list leaves after ${i}`);
           assert.equal(
             await detail.locator("[data-detail-title]").textContent(),
             await row.getAttribute("data-title"),
           );
           await detail.locator("[data-back]").click();
-          await detail.evaluate((el) => new Promise((r) => (el.hidden ? r() : setTimeout(r, 800))));
+          await leaves(detail);
           assert.equal(await hidden(detail), true);
           assert.equal(await row.evaluate((el) => el === document.activeElement), true);
         }

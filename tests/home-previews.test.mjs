@@ -151,7 +151,13 @@ test("home previews: hover, keyboard dismissal, touch hold/cancel, links and red
     );
     // The learning grid may already be at the document's lower scroll limit.
     await page.mouse.wheel(0, -140);
-    await page.waitForTimeout(100);
+    await page.waitForFunction(
+      () => !document.querySelector(".learning-entry.is-previewing"),
+      null,
+      {
+        timeout: 2000,
+      },
+    );
     assert.equal(
       await page.locator(".learning-entry.is-previewing").count(),
       0,
@@ -237,6 +243,7 @@ test("home previews: hover, keyboard dismissal, touch hold/cancel, links and red
 test("preview slides rotate on dwell, mark the current dot and stop when closed or motion is reduced", async () => {
   const page = await site.browser.newPage({ viewport: { width: 1280, height: 1100 } });
   try {
+    await page.clock.install();
     await page.goto(`${site.origin}/index.html`);
     const entry = page.locator(".learning-entry").first();
     await entry.hover();
@@ -265,13 +272,12 @@ test("preview slides rotate on dwell, mark the current dot and stop when closed 
       { timeout: 5000 },
     );
     await page.mouse.move(0, 0);
-    await page.waitForTimeout(200);
-    await page.waitForTimeout(2800);
+    await page.clock.fastForward(3000);
     assert.equal(await entry.locator(".preview-screen").getAttribute("data-slide"), "0");
     assert.equal(await entry.locator(".preview-screen").isVisible(), false);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await entry.hover();
-    await page.waitForTimeout(2900);
+    await page.clock.fastForward(2900);
     assert.equal(await entry.locator(".preview-screen").getAttribute("data-slide"), "0");
   } finally {
     await page.close();

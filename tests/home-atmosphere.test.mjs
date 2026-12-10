@@ -16,7 +16,12 @@ test("page gradient follows the pointer while title sparkles pause offscreen and
       .locator(".atmosphere-bloom")
       .first()
       .evaluate((element) => getComputedStyle(element).transform);
-    await page.waitForTimeout(5200);
+    await page.waitForFunction(
+      (before) =>
+        getComputedStyle(document.querySelector(".hero-atmosphere .atmosphere-bloom")).transform !==
+        before,
+      initial,
+    );
     assert.notEqual(
       await background
         .locator(".atmosphere-bloom")

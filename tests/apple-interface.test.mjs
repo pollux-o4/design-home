@@ -27,7 +27,6 @@ for (const mode of [0, 1])
       if (response.url().startsWith(base) && response.status() >= 400)
         errors.push(`${response.status()} ${response.url()}`);
     });
-    await page.route("https://**/*", (route) => route.abort());
     try {
       await page.goto(`${base}/index.html`);
       assert.equal(await page.locator(".hub-grid .hub-card").count(), 5);
@@ -184,9 +183,11 @@ test("spotlight rotates, pauses, and mood filters work within the collection", a
     viewport: { width: 1440, height: 1100 },
   });
   try {
+    await page.clock.install();
     await page.goto(`${staticSite.origin}/trend-style/`);
     const active = page.locator("[data-slide]:visible h2");
     assert.equal(await active.innerText(), "Aurora UI");
+    await page.clock.fastForward(5000);
     await page.waitForFunction(
       () => document.querySelector('[data-slide-to="1"]').getAttribute("aria-pressed") === "true",
       { timeout: 8000 },
@@ -196,11 +197,11 @@ test("spotlight rotates, pauses, and mood filters work within the collection", a
     await page.locator('[data-slide-to="2"]').click();
     assert.equal(await active.innerText(), "Claymorphism");
     await page.mouse.move(0, 0);
-    await page.waitForTimeout(5200);
+    await page.clock.fastForward(5200);
     assert.equal(await active.innerText(), "Claymorphism");
     await page.locator('[data-slide-to="3"]').focus();
     assert.equal(await page.locator(".carousel-play").getAttribute("aria-pressed"), "true");
-    await page.waitForTimeout(5200);
+    await page.clock.fastForward(5200);
     assert.equal(await active.innerText(), "Claymorphism");
     await page.locator('[data-mood="minimal"]').click();
     assert.equal(await page.locator(".grid .card:visible").count(), minimalStyles);
