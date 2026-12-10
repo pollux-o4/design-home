@@ -4,13 +4,13 @@
 
 ## 사전 조건
 
-- 저장소 설정: 병합 후 브랜치 자동 삭제 끔. `main` ruleset은 squash만 허용하고, `dev` ruleset은 저장소 관리자 우회를 허용한다(동기화 merge 커밋용).
-- `dev`에 출시할 변경이 모두 squash 병합돼 있고, `main`이 `dev`의 조상이다(`git merge-base --is-ancestor origin/main origin/dev`).
+- 저장소 설정: 병합 후 브랜치 자동 삭제 끔. `main` ruleset은 squash만 허용하고 `ci-ok`를 요구한다. `dev` ruleset은 삭제·강제 푸시만 막는다.
+- `dev`에 출시할 변경이 모두 들어가 있고, `main`이 `dev`의 조상이다(`git merge-base --is-ancestor origin/main origin/dev`).
 
 ## 출시 절차
 
 1. `dev`에서 `package.json`의 `version`을 올리는 커밋을 PR로 병합한다. 화면에 보이는 변경은 minor, 수정은 patch를 올린다.
-2. `dev`→`main` PR을 연다. CI의 `release-plan`이 버전이 아직 출시되지 않았는지 확인한다.
+2. `dev`→`main` PR을 연다. CI가 전체 검사(`check`·`browser`)와 미출시 버전 확인(`release-plan`)을 하고 `ci-ok`로 모은다.
 3. squash 병합 제목은 `release: Design Home <버전>`, 본문은 디자이너가 화면에서 알아챌 변경을 명사형 종결로 한 줄씩 적는다(예: `- 스크롤 모션 패턴 3종 추가`). 개발 도구·CI 변경은 적지 않는다.
 4. `Deploy` 워크플로가 출시 커밋 확인 → Pages 배포 → 태그·Release 공개를 마치는지 확인한다.
 5. 동기화: `git switch dev && git pull && git merge --no-ff origin/main -m "merge: sync main <버전> into dev" && git push`. `main`이 다시 만들어져 계보가 다르면 `-s ours --allow-unrelated-histories`로 코드 변경 없이 잇는다.

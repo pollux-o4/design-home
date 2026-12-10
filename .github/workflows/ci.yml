@@ -1,7 +1,6 @@
 name: CI
 
-# PR만 검사한다. dev는 최신 상태와 ci-ok를 요구하므로 dev 끝은 항상 검사된 트리이고,
-# dev→main 릴리스 PR은 같은 트리라 다시 검사하지 않고 출시 버전만 확인한다(ADR-0008).
+# PR만 검사한다. dev는 직접 푸시를 허용하므로 dev→main 릴리스 PR이 전체 검사와 출시 버전 확인을 함께 한다(ADR-0008).
 on:
   pull_request:
   workflow_dispatch:
@@ -15,7 +14,6 @@ concurrency:
 
 jobs:
   check:
-    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'dev') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -82,7 +80,7 @@ jobs:
           retention-days: 3
 
   release-plan:
-    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'dev' }}
+    if: ${{ github.event_name == 'pull_request' && github.head_ref == 'dev' && github.base_ref == 'main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -96,7 +94,7 @@ jobs:
   # Single required check: passes when every job passed or was skipped on purpose.
   ci-ok:
     needs: [check, browser, release-plan]
-    # Always reports, so rulesets never see a skipped required check (release PRs pass here).
+    # Always reports, so rulesets never see a skipped required check.
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
