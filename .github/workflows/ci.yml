@@ -84,7 +84,8 @@ jobs:
   # Single required check: passes when every job passed or was skipped on purpose.
   ci-ok:
     needs: [check, browser]
-    if: ${{ always() && !(github.event_name == 'pull_request' && github.head_ref == 'dev') }}
+    # Always reports, so rulesets never see a skipped required check (release PRs pass here).
+    if: ${{ always() }}
     runs-on: ubuntu-24.04
     steps:
       - if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
