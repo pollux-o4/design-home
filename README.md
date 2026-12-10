@@ -12,9 +12,9 @@
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://pollux-o4.github.io/design-home/ui-components/index.html"><img src=".github/readme/patterns-light.png" alt="컴포넌트·인터랙션·제스처·접근성 등 분야별로 나뉜 Patterns 화면"></a><br><b>Patterns</b><br>컴포넌트부터 모션까지, 직접 눌러 보는 예시</td>
-<td width="33%" valign="top"><a href="https://pollux-o4.github.io/design-home/glossary/index.html"><img src=".github/readme/glossary-light.png" alt="UI·UX·모션 용어집으로 나뉜 Glossary 화면"></a><br><b>Glossary</b><br>UI·UX·모션 용어를 펼쳐 보고 움직여 보기</td>
-<td width="33%" valign="top"><a href="https://pollux-o4.github.io/design-home/trend-style/index.html"><img src=".github/readme/trends-light.png" alt="하나의 대시보드를 여러 스타일로 보여 주는 디자인 트렌드 화면"></a><br><b>Trends</b><br>같은 화면, 서른다섯 가지 스타일</td>
+<td width="33%" valign="top"><a href="https://pollux-o4.github.io/design-home/ui-components/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/patterns-dark.png"><img src=".github/readme/patterns-light.png" alt="컴포넌트·인터랙션·제스처·접근성 등 분야별로 나뉜 Patterns 화면"></picture></a><br><b>Patterns</b><br>컴포넌트부터 모션까지, 직접 눌러 보는 예시</td>
+<td width="33%" valign="top"><a href="https://pollux-o4.github.io/design-home/glossary/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/glossary-dark.png"><img src=".github/readme/glossary-light.png" alt="UI·UX·모션 용어집으로 나뉜 Glossary 화면"></picture></a><br><b>Glossary</b><br>UI·UX·모션 용어를 펼쳐 보고 움직여 보기</td>
+<td width="33%" valign="top"><a href="https://pollux-o4.github.io/design-home/trend-style/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/trends-dark.png"><img src=".github/readme/trends-light.png" alt="하나의 대시보드를 여러 스타일로 보여 주는 디자인 트렌드 화면"></picture></a><br><b>Trends</b><br>같은 화면, 서른다섯 가지 스타일</td>
 </tr>
 </table>
 
