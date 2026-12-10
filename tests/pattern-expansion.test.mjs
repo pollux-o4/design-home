@@ -1,21 +1,11 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
 import { topics } from "../ui-components/js/pattern-taxonomy.js";
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  browser = await chromium.launch();
-  base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-});
-after(async () => {
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-});
+const site = useSite();
+const base = () => `${site.origin}/ui-components/index.html`;
 async function pageAt(id) {
-  const page = await browser.newPage({
+  const page = await site.browser.newPage({
     viewport: { width: 1440, height: 1000 },
   });
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
@@ -23,7 +13,7 @@ async function pageAt(id) {
   return page;
 }
 async function show(page, id) {
-  await page.goto(id ? `${base}?view=specimen&component=${id}` : base);
+  await page.goto(id ? `${base()}?view=specimen&component=${id}` : base());
   await page.locator("#canvas-grid > *").first().waitFor();
 }
 const action = (page, name) => page.locator(`[data-action="${name}"]`);
@@ -52,7 +42,7 @@ test("all registered patterns are reachable without duplicate samples within a c
           `${topic.id}: missing ${level}`,
         );
     }
-    await page.goto(base + "#/layout-navigation/structure?level=advanced");
+    await page.goto(base() + "#/layout-navigation/structure?level=advanced");
     await page.locator("[data-sample-id=layout-master-detail]").waitFor({ state: "visible" });
     assert.equal(await page.locator("[data-sample-id=layout-dashboard]").isVisible(), true);
     assert.equal(await page.locator("[data-sample-id=layout-grid]").isVisible(), true);
@@ -278,7 +268,7 @@ test("feedback rolls back failure, retries latest edits, updates notifications a
     await page.waitForFunction(() =>
       document.querySelector("[data-status]").textContent.includes("모든 변경"),
     );
-    await page.goto(base + "#/feedback/progress");
+    await page.goto(base() + "#/feedback/progress");
     await action(page, "start").click();
     await page.evaluate(() => {
       window.detachedStatus = document.querySelector(

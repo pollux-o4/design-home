@@ -1,17 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-test("clicking the next content heading follows its position after the previous topic collapses", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
-  try {
+import { withSite } from "./support/site.mjs";
+test("clicking the next content heading follows its position after the previous topic collapses", () =>
+  withSite(async ({ browser, origin }) => {
     for (const width of [1440, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
-      await page.goto(
-        `http://127.0.0.1:${server.address().port}/ui-components/index.html#/motion/expressive`,
-      );
+      await page.goto(`${origin}/ui-components/index.html#/motion/expressive`);
       const next = page.locator("#summary-content-motion-loading");
       await next.scrollIntoViewIfNeeded();
       await next.click();
@@ -43,8 +37,4 @@ test("clicking the next content heading follows its position after the previous 
       });
       await page.close();
     }
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

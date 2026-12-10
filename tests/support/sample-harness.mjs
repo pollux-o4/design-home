@@ -1,20 +1,16 @@
 // Shared Playwright harness for sample contracts: one server and one browser per test file, external requests blocked.
-import { before, after } from "node:test";
-import { chromium } from "playwright";
-import { createStaticServer } from "./static-server.mjs";
+import { useSite } from "./site.mjs";
 
 export function useSampleHarness(path = "/ui-components/index.html") {
-  const state = {};
-  before(async () => {
-    state.server = createStaticServer();
-    await new Promise((r) => state.server.listen(0, "127.0.0.1", r));
-    state.base = `http://127.0.0.1:${state.server.address().port}${path}`;
-    state.browser = await chromium.launch();
-  });
-  after(async () => {
-    await state.browser?.close();
-    await new Promise((r) => state.server.close(r));
-  });
+  const site = useSite();
+  const state = {
+    get base() {
+      return `${site.origin}${path}`;
+    },
+    get browser() {
+      return site.browser;
+    },
+  };
   async function page(run, url = state.base, options = {}) {
     const p = await state.browser.newPage(options);
     await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());

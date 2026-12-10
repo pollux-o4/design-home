@@ -1,28 +1,18 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
 
-let server, browser, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  browser = await chromium.launch();
-  base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-});
-after(async () => {
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-});
+const site = useSite();
+const base = () => `${site.origin}/ui-components/index.html`;
 async function pageAt(suffix = "") {
-  const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  const page = await site.browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-  await page.goto(base + suffix);
+  await page.goto(base() + suffix);
   await page.locator("#canvas-grid > *").first().waitFor();
   return page;
 }
 async function specimen(page, id) {
-  await page.goto(`${base}?view=specimen&component=${id}`);
+  await page.goto(`${base()}?view=specimen&component=${id}`);
   await page.locator(`[data-sample-id=${id}]`).waitFor();
 }
 const running = (page) =>
@@ -83,7 +73,7 @@ test("layout and shared-element transitions change real content, recover focus a
       await page.locator("[data-open]").evaluate((element) => document.activeElement === element),
       true,
     );
-    await page.goto(base + "#/motion/foundations");
+    await page.goto(base() + "#/motion/foundations");
     await page.locator("[data-sample-id=motion-stagger] [data-replay]").click();
     await page.evaluate(() => {
       window.removedSample = document.querySelector('[data-sample-id="motion-stagger"]');

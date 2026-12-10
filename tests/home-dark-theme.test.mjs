@@ -1,17 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
+
+const site = useSite();
 
 test("home learning cards use dark surfaces when the system is dark", async () => {
-  const server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const browser = await chromium.launch();
-  const context = await browser.newContext({ colorScheme: "dark" });
+  const context = await site.browser.newContext({ colorScheme: "dark" });
   const page = await context.newPage();
   try {
-    await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+    await page.goto(`${site.origin}/index.html`);
     const surfaces = await page.evaluate(() => {
       const color = (selector) =>
         getComputedStyle(document.querySelector(selector)).backgroundColor;
@@ -26,21 +24,16 @@ test("home learning cards use dark surfaces when the system is dark", async () =
     });
   } finally {
     await context.close();
-    await browser.close();
-    await new Promise((resolve) => server.close(resolve));
   }
 });
 
 test("core dark-mode entry screens have no color contrast violations", async () => {
   const axe = await readFile(new URL(import.meta.resolve("axe-core/axe.min.js")), "utf8");
-  const server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const browser = await chromium.launch();
-  const context = await browser.newContext({ colorScheme: "dark" });
+  const context = await site.browser.newContext({ colorScheme: "dark" });
   const page = await context.newPage();
   try {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+    await page.goto(`${site.origin}/index.html`);
     await page.addScriptTag({ content: axe });
     await page.locator("#dh-theme-toggle").click();
     assert.deepEqual(
@@ -63,7 +56,7 @@ test("core dark-mode entry screens have no color contrast violations", async () 
       "libraries/index.html",
       "ui-components/index.html",
     ]) {
-      await page.goto(`http://127.0.0.1:${server.address().port}/${path}`);
+      await page.goto(`${site.origin}/${path}`);
       if (path === "index.html") await page.locator("#dh-theme-toggle").click();
       if (path === "glossary/index.html") {
         await page.locator("#category-ui").click();
@@ -89,7 +82,5 @@ test("core dark-mode entry screens have no color contrast violations", async () 
     }
   } finally {
     await context.close();
-    await browser.close();
-    await new Promise((resolve) => server.close(resolve));
   }
 });

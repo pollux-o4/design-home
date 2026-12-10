@@ -1,18 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
-test("every opened topic presents Basic then Advanced without switching or hiding cards", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
-  try {
+import { withSite } from "./support/site.mjs";
+test("every opened topic presents Basic then Advanced without switching or hiding cards", () =>
+  withSite(async ({ browser, origin }) => {
     const page = await browser.newPage({
       viewport: { width: 1440, height: 1000 },
     });
-    await page.goto(
-      `http://127.0.0.1:${server.address().port}/ui-components/index.html#/motion/adaptive?level=advanced`,
-    );
+    await page.goto(`${origin}/ui-components/index.html#/motion/adaptive?level=advanced`);
     const sections = page.locator(".pattern-level-section");
     assert.deepEqual(
       await sections.evaluateAll((nodes) => nodes.map((node) => node.dataset.level)),
@@ -35,8 +29,4 @@ test("every opened topic presents Basic then Advanced without switching or hidin
       await page.locator("#panel-content-motion-expressive .component-card:visible").count(),
       8,
     );
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

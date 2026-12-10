@@ -3,8 +3,7 @@ import assert from "node:assert/strict";
 import principles from "../ui-components/js/pattern-principles.js";
 import { topics } from "../ui-components/js/pattern-taxonomy.js";
 import { readRoute, routeHref } from "../ui-components/js/pattern-route.js";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { withSite } from "./support/site.mjs";
 test("UX principles refer to existing samples without duplicates within a category", () => {
   const originals = new Set(topics.flatMap((topic) => topic.groups.flatMap((group) => group.ids)));
   for (const topic of principles) {
@@ -26,17 +25,14 @@ test("UX principles refer to existing samples without duplicates within a catego
   assert.deepEqual(readRoute(routeHref(state)), state);
   assert.equal(readRoute("#/motion/transitions").view, "kind");
 });
-test("view switcher preserves search and restores deep links with native keyboard navigation", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch();
-  try {
+test("view switcher preserves search and restores deep links with native keyboard navigation", () =>
+  withSite(async ({ browser, origin }) => {
     const page = await browser.newPage({
         viewport: { width: 1440, height: 1000 },
       }),
       errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`http://127.0.0.1:${server.address().port}/ui-components/index.html`);
+    await page.goto(`${origin}/ui-components/index.html`);
     await page.getByRole("radio", { name: "UX 관점" }).check();
     assert.equal(await page.locator(".layer-item").count(), 2);
     await page.locator("[data-target=heuristics] .category-button").click();
@@ -72,8 +68,4 @@ test("view switcher preserves search and restores deep links with native keyboar
     await page.setViewportSize({ width: 390, height: 900 });
     await page.screenshot({ path: "/tmp/pattern-purpose-mobile.png" });
     assert.deepEqual(errors, []);
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

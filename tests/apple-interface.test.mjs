@@ -1,32 +1,22 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createStaticServer } from "./support/static-server.mjs";
-import { chromium } from "playwright";
+import { listen, useSite } from "./support/site.mjs";
 import { createCatalogServer } from "../catalog/server.js";
 import { trendStyles } from "../trend-style/assets/index/trend-registry.js";
 const minimalStyles = trendStyles.filter(({ moods }) => moods.includes("minimal")).length;
-let browser, local, staticServer, bases;
+const site = useSite({ createServer: createCatalogServer });
+let staticSite;
 before(async () => {
-  local = createCatalogServer();
-  staticServer = createStaticServer();
-  await Promise.all(
-    [local, staticServer].map(
-      (server) => new Promise((resolve) => server.listen(0, "127.0.0.1", resolve)),
-    ),
-  );
-  bases = [local, staticServer].map((server) => `http://127.0.0.1:${server.address().port}`);
-  browser = await chromium.launch();
+  staticSite = await listen(createStaticServer());
 });
 after(async () => {
-  await browser.close();
-  await Promise.all(
-    [local, staticServer].map((server) => new Promise((resolve) => server.close(resolve))),
-  );
+  await staticSite?.close();
 });
 for (const mode of [0, 1])
   test(`${mode ? "static" : "local"}: guide deep link, clipboard, history back to the Study item, responsive`, async () => {
-    const base = bases[mode];
-    const context = await browser.newContext({
+    const base = mode ? staticSite.origin : site.origin;
+    const context = await site.browser.newContext({
       viewport: { width: 1440, height: 1000 },
       permissions: ["clipboard-read", "clipboard-write"],
     });
@@ -98,9 +88,9 @@ for (const mode of [0, 1])
   });
 
 test("home routes to five learning areas and has no separate library entry", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   try {
-    await page.goto(`${bases[0]}/index.html`);
+    await page.goto(`${site.origin}/index.html`);
     assert.equal(
       await page.locator(".design-stage, .style-picker, .hero-actions .btn-secondary").count(),
       0,
@@ -131,14 +121,14 @@ test("home routes to five learning areas and has no separate library entry", asy
 });
 
 test("trend collection continues the home shell across mobile and desktop", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   const failures = [];
   page.on("response", (response) => {
-    if (response.url().startsWith(bases[1]) && response.status() >= 400)
+    if (response.url().startsWith(staticSite.origin) && response.status() >= 400)
       failures.push(response.url());
   });
   try {
-    await page.goto(`${bases[1]}/index.html`);
+    await page.goto(`${staticSite.origin}/index.html`);
     const shell = async () => {
       await page.locator("#dh-global-nav").waitFor();
       return page.evaluate(() => ({
@@ -190,11 +180,11 @@ test("trend collection continues the home shell across mobile and desktop", asyn
 });
 
 test("spotlight rotates, pauses, and mood filters work within the collection", async () => {
-  const page = await browser.newPage({
+  const page = await site.browser.newPage({
     viewport: { width: 1440, height: 1100 },
   });
   try {
-    await page.goto(`${bases[1]}/trend-style/`);
+    await page.goto(`${staticSite.origin}/trend-style/`);
     const active = page.locator("[data-slide]:visible h2");
     assert.equal(await active.innerText(), "Aurora UI");
     await page.waitForFunction(
@@ -237,9 +227,9 @@ test("spotlight rotates, pauses, and mood filters work within the collection", a
 });
 
 test("collection search combines with mood and recovers from empty results", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   try {
-    await page.goto(`${bases[1]}/trend-style/`);
+    await page.goto(`${staticSite.origin}/trend-style/`);
     const search = page.locator("#style-search");
     await search.fill("GLASS");
     assert.equal(await page.locator(".grid .card:visible").count(), 1);

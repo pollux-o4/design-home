@@ -1,35 +1,25 @@
 import { topics } from "../ui-components/js/pattern-taxonomy.js";
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
 import { readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
 const root = fileURLToPath(new URL("../", import.meta.url));
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  base = `http://127.0.0.1:${server.address().port}`;
-  browser = await chromium.launch({ headless: true });
-});
-after(async () => {
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-});
+const site = useSite();
 
 test("all legacy trend pages load extracted assets without runtime or local asset failures", async () => {
   for (const file of (await readdir(root + "trend-style")).filter((file) =>
     file.endsWith(".html"),
   )) {
-    const page = await browser.newPage();
+    const page = await site.browser.newPage();
     await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("response", (response) => {
-      if (response.url().startsWith(base) && response.status() >= 400) errors.push(response.url());
+      if (response.url().startsWith(site.origin) && response.status() >= 400)
+        errors.push(response.url());
     });
-    await page.goto(`${base}/trend-style/${file}`);
+    await page.goto(`${site.origin}/trend-style/${file}`);
     if (file !== "index.html") {
       // Only a floating (fixed) theme switcher gets a drag handle; in-flow switchers get none.
       const strayHandles = await page.$$eval(
@@ -72,9 +62,9 @@ test("all legacy trend pages load extracted assets without runtime or local asse
 });
 
 test("canvas registry supplies render counts, uniform description search and safe empty results", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-  await page.goto(`${base}/ui-components/index.html`);
+  await page.goto(`${site.origin}/ui-components/index.html`);
   const expected = await page.evaluate(
     () =>
       Object.values(ComponentModules).flatMap((module) => CanvasCatalog.create().components(module))
@@ -93,21 +83,21 @@ test("canvas registry supplies render counts, uniform description search and saf
 });
 
 test("language choice updates newly injected navigation and persists across legacy pages", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-  await page.goto(`${base}/index.html`);
+  await page.goto(`${site.origin}/index.html`);
   await page.locator("#dh-lang-en").click();
   assert.equal(await page.locator('[data-i18n="nav_trends"]').textContent(), "Trend Styles");
-  await page.goto(`${base}/ui-components/index.html`);
+  await page.goto(`${site.origin}/ui-components/index.html`);
   assert.equal(await page.locator("#dh-lang-en").getAttribute("aria-current"), "true");
   assert.equal(await page.locator('[data-i18n="nav_trends"]').textContent(), "Trend Styles");
   await page.close();
 });
 
 test("feed reset reuses its catalog markup after load and global preference adapters still work", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-  await page.goto(`${base}/ui-components/index.html`);
+  await page.goto(`${site.origin}/ui-components/index.html`);
   await page.locator('[data-target="layout-navigation"] .category-button').click();
   await page.locator('[data-target="layout-navigation"] [data-group="content"]').click();
   const initial = await page.locator("#infinite-scroll-list").innerHTML();
@@ -135,9 +125,9 @@ test("feed reset reuses its catalog markup after load and global preference adap
 });
 
 test("feed render lifecycle resets exhausted state and cancels detached pending loads", async () => {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-  await page.goto(`${base}/ui-components/index.html`);
+  await page.goto(`${site.origin}/ui-components/index.html`);
   await page.locator('[data-target="layout-navigation"] .category-button').click();
   await page.locator('[data-target="layout-navigation"] [data-group="content"]').click();
   for (const count of [6, 8, 10]) {

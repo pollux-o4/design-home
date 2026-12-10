@@ -1,15 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
-import { createStaticServer } from "./support/static-server.mjs";
+import { useSite } from "./support/site.mjs";
+
+const site = useSite();
 
 test("home previews: hover, keyboard dismissal, touch hold/cancel, links and reduced motion", async () => {
-  const server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const browser = await chromium.launch();
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const base = site.origin;
+  const page = await site.browser.newPage();
   try {
-    const page = await browser.newPage();
     await page.setViewportSize({ width: 1280, height: 1100 });
     const previewRequests = [];
     page.on("request", (request) => {
@@ -194,7 +192,7 @@ test("home previews: hover, keyboard dismissal, touch hold/cancel, links and red
       "0s",
     );
 
-    const mobile = await browser.newContext({
+    const mobile = await site.browser.newContext({
       viewport: { width: 390, height: 844 },
       isMobile: true,
       hasTouch: true,
@@ -232,18 +230,14 @@ test("home previews: hover, keyboard dismissal, touch hold/cancel, links and red
     await touch.waitForURL("**/trend-style/index.html");
     await mobile.close();
   } finally {
-    await browser.close();
-    await new Promise((resolve) => server.close(resolve));
+    await page.close();
   }
 });
 
 test("preview slides rotate on dwell, mark the current dot and stop when closed or motion is reduced", async () => {
-  const server = createStaticServer();
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const browser = await chromium.launch();
+  const page = await site.browser.newPage({ viewport: { width: 1280, height: 1100 } });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 1100 } });
-    await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+    await page.goto(`${site.origin}/index.html`);
     const entry = page.locator(".learning-entry").first();
     await entry.hover();
     await page.waitForFunction(() =>
@@ -263,7 +257,7 @@ test("preview slides rotate on dwell, mark the current dot and stop when closed 
     );
     assert.equal(
       await entry.locator(".preview-slide.is-current").getAttribute("src"),
-      `http://127.0.0.1:${server.address().port}/assets/index/previews/glassmorphism.png`,
+      `${site.origin}/assets/index/previews/glassmorphism.png`,
     );
     await page.waitForFunction(
       () => document.querySelector(".preview-screen").dataset.slide === "2",
@@ -280,7 +274,6 @@ test("preview slides rotate on dwell, mark the current dot and stop when closed 
     await page.waitForTimeout(2900);
     assert.equal(await entry.locator(".preview-screen").getAttribute("data-slide"), "0");
   } finally {
-    await browser.close();
-    await new Promise((resolve) => server.close(resolve));
+    await page.close();
   }
 });

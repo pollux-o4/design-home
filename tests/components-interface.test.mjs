@@ -1,16 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
 import { forEachConcurrent } from "./support/pool.mjs";
-import { createStaticServer } from "./support/static-server.mjs";
+import { withSite } from "./support/site.mjs";
 
-test("component browsing, full sample bounds, search recovery and official references", async () => {
-  const server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch({ headless: true });
-  try {
+test("component browsing, full sample bounds, search recovery and official references", () =>
+  withSite(async ({ browser, origin }) => {
     const errors = [];
-    const url = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
+    const url = `${origin}/ui-components/index.html`;
     const open = async (width) => {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       page.on("pageerror", (e) => errors.push(e.message));
@@ -101,8 +97,4 @@ test("component browsing, full sample bounds, search recovery and official refer
     await toggle.click();
     assert.notEqual(await input.isChecked(), before);
     assert.deepEqual(errors, []);
-  } finally {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  }
-});
+  }));

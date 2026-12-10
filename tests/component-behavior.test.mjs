@@ -1,23 +1,13 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
 import { forEachConcurrent } from "./support/pool.mjs";
-import { createStaticServer } from "./support/static-server.mjs";
-let browser, server, base;
-before(async () => {
-  server = createStaticServer();
-  await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  base = `http://127.0.0.1:${server.address().port}/ui-components/index.html`;
-  browser = await chromium.launch();
-});
-after(async () => {
-  await browser.close();
-  await new Promise((r) => server.close(r));
-});
+import { useSite } from "./support/site.mjs";
+const site = useSite();
+const base = () => `${site.origin}/ui-components/index.html`;
 async function sample(id) {
-  const page = await browser.newPage();
+  const page = await site.browser.newPage();
   await page.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-  await page.goto(`${base}?view=specimen&component=${id}`);
+  await page.goto(`${base()}?view=specimen&component=${id}`);
   return page;
 }
 test("reordering supports pointer drag and keyboard movement", async () => {
@@ -172,10 +162,10 @@ test("navigation changes real content and rerenders with fresh instance state", 
   } finally {
     await p.close();
   }
-  p = await browser.newPage();
+  p = await site.browser.newPage();
   try {
     await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
-    await p.goto(base);
+    await p.goto(base());
     await p.locator('[data-target="layout-navigation"] .category-button').click();
     await p.locator('[data-target="layout-navigation"] [data-group="content"]').click();
     const next = p.getByRole("button", { name: "다음 슬라이드" });
@@ -264,14 +254,14 @@ test("popover light dismiss, tooltip keyboard, chip recovery and stepper bounds"
   }
 });
 test("all sample definitions keep accessible labels and responsive bounds", async () => {
-  const pages = await Promise.all(Array.from({ length: 4 }, () => browser.newPage()));
+  const pages = await Promise.all(Array.from({ length: 4 }, () => site.browser.newPage()));
   const errors = [];
   for (const p of pages) {
     p.on("pageerror", (e) => errors.push(e.message));
     await p.route(/https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   }
   try {
-    await pages[0].goto(base);
+    await pages[0].goto(base());
     const definitions = await pages[0].evaluate(() =>
       Object.values(ComponentModules)
         .flatMap((m) => CanvasCatalog.create().components(m))
@@ -287,7 +277,7 @@ test("all sample definitions keep accessible labels and responsive bounds", asyn
       );
       // One mount per definition: shrink the viewport in place, ending at the narrowest width.
       await p.setViewportSize({ width: 1440, height: 900 });
-      await p.goto(`${base}?view=specimen&component=${definition.id}`);
+      await p.goto(`${base()}?view=specimen&component=${definition.id}`);
       await p.locator(".sample").waitFor();
       for (const width of [1440, 768, 320]) {
         await p.setViewportSize({ width, height: 900 });
@@ -344,7 +334,7 @@ test("mobile drawer fits its content and semantic badges retain readable contras
       Math.abs(box.y + box.height - 900) < 2,
       "bottom sheet should be attached to the bottom",
     );
-    await p.goto(`${base}?view=specimen&component=badge`);
+    await p.goto(`${base()}?view=specimen&component=badge`);
     const ratios = await p.locator(".ui-badge").evaluateAll((badges) => {
       const luminance = (rgb) => {
         const values = rgb
