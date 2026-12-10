@@ -43,4 +43,4 @@
 ## Git
 
 - 흐름: `dev` 직접 푸시(큰 작업은 `feat|fix|docs|chore/<주제>` → `dev` squash PR) → `main`(squash 출시 커밋 `release: Design Home <버전>`, Pages·Release) → `main`을 `dev`에 merge · ADR-0008 · 출시 절차 OPS-002
-- 커밋: 기존 사용자 변경을 보존하며 관심사별 · 요청 없이 푸시하지 않음 · 출시 커밋 제목·본문은 사용자 승인 후 사용
+- 커밋: 기존 사용자 변경을 보존하며 관심사별 · 요청 없이 푸시하지 않음 · 출시 PR 제목·본문과 squash 제목·본문은 사용자 승인 후 사용
