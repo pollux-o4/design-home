@@ -122,7 +122,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.locator("#dh-study-toggle").click();
         await page.getByRole("link", { name: "Trend Styles", exact: true }).click();
         await page.waitForURL("**/trend-style/index.html");
-        await page.goto(`${bases[0]}design-library/#/trends/glassmorphism`);
+        // A light destination: software rendering of blur-heavy styles stalls frames right after goBack.
+        await page.goto(`${bases[0]}design-library/#/trends/flat-design`);
         await page.locator("#detail:not([hidden]) #title").waitFor();
         assert.equal(
           await page
@@ -136,7 +137,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         }));
         assert.ok(headers.app >= headers.global);
         await page.locator("#back").click();
-        await page.waitForURL("**/trend-style/glassmorphism.html");
+        await page.waitForURL("**/trend-style/flat-design.html");
         await page.goBack();
         await page.locator("#back").waitFor();
         assert.equal(await page.locator("#dh-study-panel").isVisible(), false);
