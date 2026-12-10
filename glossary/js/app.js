@@ -4,6 +4,9 @@ import { visual } from "./visual.js";
 import { mount } from "../../ui-components/js/samples/runtime.js";
 import { localizeGlossary } from "./localization.js";
 import { renderGlossaryList } from "./list-view.js";
+import { formatTerm, formatTermList } from "./term-clipboard.js";
+import { writeClipboard } from "../../shared/js/clipboard.js";
+import interfaceMessages from "./messages-en.js";
 
 const patterns = window.CanvasCatalog.create(window.ComponentModules);
 const catalog = createGlossarySource(patterns);
@@ -129,8 +132,25 @@ function openInline(entry, row, trigger, initialExample = "") {
   trigger.setAttribute("aria-expanded", "true");
   trigger.querySelector(".try-label").textContent = "접기";
 }
+const copyStatus = document.querySelector("#copy-status");
+const isEnglish = () => document.documentElement.lang === "en";
+const copy = (text, target = copyStatus) =>
+  writeClipboard(text, target, "복사하지 못했어요. 텍스트를 선택해 직접 복사하세요.");
+let visibleEntries = entries;
+document
+  .querySelector("#copy-terms")
+  .addEventListener("click", () =>
+    copy(
+      formatTermList(
+        visibleEntries,
+        categories,
+        isEnglish(),
+        (text) => interfaceMessages[text] ?? text,
+      ),
+    ),
+  );
 function renderList() {
-  renderGlossaryList({
+  visibleEntries = renderGlossaryList({
     state,
     entries,
     categories,
@@ -143,6 +163,7 @@ function renderList() {
     visual,
     navigate,
     onExpand: openInline,
+    onCopy: (entry, target) => copy(formatTerm(entry, isEnglish()), target),
   });
 }
 

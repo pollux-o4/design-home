@@ -22,7 +22,9 @@ function table(items, context) {
     );
     const english = context.el("span", "term-english", entry.term);
     english.lang = "en";
-    name.append(title, english);
+    const copyButton = context.button("복사", "copy-term", () => context.onCopy(entry, copyButton));
+    copyButton.setAttribute("aria-label", `${entry.title} 복사`);
+    name.append(title, english, copyButton);
     const definition = context.el("td", "term-definition", entry.desc);
     const preview = context.el("td", "term-preview");
     const trigger = context.button("", "try-button", () => context.onExpand(entry, row, trigger));
@@ -101,4 +103,5 @@ export function renderGlossaryList(context) {
     );
     container.prepend(notice);
   }
+  return filtered;
 }

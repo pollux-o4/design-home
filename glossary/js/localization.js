@@ -18,6 +18,8 @@ export function localizeGlossary(entries, root) {
   const translate = (source) => {
     const trimmed = source.trim();
     if (exact[trimmed]) return source.replace(trimmed, exact[trimmed]);
+    const copyLabel = /^(.*) 복사$/.exec(trimmed);
+    if (copyLabel && messages[copyLabel[1]]) return `Copy ${messages[copyLabel[1]]}`;
     const example = /^(.*) 예시 체험$/.exec(trimmed);
     if (example && messages[example[1]]) return `${messages[example[1]]} example`;
     const steps = /^이번 달 ([\d,]+) 걸음$/.exec(trimmed);
