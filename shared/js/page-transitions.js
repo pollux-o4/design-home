@@ -3,6 +3,12 @@
   // Cross-document transitions may be skipped by a newer navigation or opt-in change.
   const observeTransition = (event) => {
     if (!event.viewTransition) return;
+    // History traversal keeps the browser's own back/forward behavior and never waits on a snapshot.
+    const activation = event.activation ?? window.navigation?.activation;
+    if (activation?.navigationType === "traverse") {
+      event.viewTransition.skipTransition();
+      return;
+    }
     const report = (error) => {
       if (!["AbortError", "InvalidStateError", "TimeoutError"].includes(error.name))
         console.error(error);
