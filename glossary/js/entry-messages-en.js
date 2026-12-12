@@ -37,5 +37,15 @@ export default {
   "motion-drag-inertia": "Continue moving after release, then slow to a stop.",
   "motion-snap": "Settle into alignment with a nearby anchor point.",
   "motion-rubber-band": "Stretch beyond a boundary, then return to the original position.",
+  "motion-squash-stretch": "Squash on impact and stretch on rebound to show weight and elasticity.",
+  "motion-anticipation": "Pull back slightly before moving to signal the next action.",
+  "motion-follow-through": "Trailing parts keep going a little after the body stops, then settle.",
+  "motion-duration": "The same distance feels heavier or faster depending on how long it takes.",
+  "motion-sequence": "Each motion starts when the previous one ends, creating a reading order.",
+  "motion-motion-path":
+    "Travel along a curved path instead of a straight line for a natural trajectory.",
+  "motion-elevation": "Use lift and shadow to show which layer sits in front.",
+  "motion-focal-point":
+    "Enlarge one element and quiet the rest to decide where the eye lands first.",
   "motion-magnetic": "Gently pull an element toward a nearby pointer.",
 };

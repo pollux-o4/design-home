@@ -1,5 +1,20 @@
 // Each miniature describes the motion, while the interactive example remains the source of behavior.
 export const motionSketches = {
+  squash:
+    '<path d="M7 38h104"/><ellipse cx="20" cy="12" rx="6" ry="8"/><ellipse cx="58" cy="34" rx="12" ry="4"/><ellipse cx="96" cy="16" rx="6" ry="8" opacity=".5"/>',
+  anticipation:
+    '<rect x="14" y="13" width="16" height="18" rx="4" opacity=".35"/><path d="M40 22h-10m4-4-4 4 4 4"/><path d="M46 22h50m-6-6 6 6-6 6"/><rect x="99" y="13" width="14" height="18" rx="4"/>',
+  follow:
+    '<rect x="70" y="8" width="22" height="22" rx="4"/><circle cx="102" cy="34" r="5"/><path d="M10 19h50m-6-6 6 6-6 6"/><path d="M90 34h6" opacity=".4"/>',
+  duration:
+    '<path d="M10 9h30m-30 13h60m-60 13h96" opacity=".35"/><circle cx="40" cy="9" r="4"/><circle cx="70" cy="22" r="4"/><circle cx="106" cy="35" r="4"/>',
+  sequence:
+    '<rect x="10" y="13" width="26" height="18" rx="4"/><path d="M40 22h6"/><rect x="50" y="13" width="26" height="18" rx="4" opacity=".6"/><path d="M80 22h6"/><rect x="90" y="13" width="20" height="18" rx="4" opacity=".3"/>',
+  path: '<path d="M10 36Q59-12 108 36" stroke-dasharray="4 4"/><circle cx="59" cy="12" r="6"/>',
+  elevation:
+    '<rect x="14" y="20" width="36" height="18" rx="4" opacity=".3"/><rect x="66" y="8" width="38" height="20" rx="4"/><rect x="70" y="30" width="30" height="5" rx="2.5" opacity=".2"/>',
+  focal:
+    '<rect x="12" y="15" width="18" height="16" rx="3" opacity=".3"/><rect x="45" y="7" width="28" height="30" rx="5"/><rect x="88" y="15" width="18" height="16" rx="3" opacity=".3"/>',
   fade: '<circle cx="18" cy="22" r="10" opacity=".2"/><circle cx="58" cy="22" r="10" opacity=".55"/><circle cx="98" cy="22" r="10"/>',
   slide:
     '<rect x="7" y="12" width="20" height="20" rx="4" opacity=".3"/><path d="M36 22h42m-7-6 7 6-7 6"/><rect x="89" y="12" width="20" height="20" rx="4"/>',

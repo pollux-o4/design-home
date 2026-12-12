@@ -1388,6 +1388,40 @@ h1 {
   width: 0;
   height: 0;
 }
+.motion-demo-squash .motion-object,
+.motion-demo-bounce .motion-object,
+.motion-demo-path .motion-object {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.motion-demo-squash .motion-object {
+  transform-origin: 50% 100%;
+}
+.motion-demo-follow .motion-objects,
+.motion-demo-duration .motion-objects {
+  flex-direction: column;
+}
+.motion-demo-follow .object-1 {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #7065ae;
+}
+.motion-demo-duration .motion-object {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.motion-demo-sequence .motion-object,
+.motion-demo-focal .motion-object {
+  width: 52px;
+  height: 52px;
+}
+.motion-demo-elevation .motion-object {
+  width: 120px;
+  height: 76px;
+}
 .motion-demo-crossfade .motion-object {
   position: absolute;
   width: 120px;
