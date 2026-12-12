@@ -48,11 +48,15 @@ const rules = [
   ["console-error", 3, (m) => m.errors > 0],
 ];
 
-/** Flags and a gap score for one demo; O(rules). */
+/** Flags and a gap score for one demo; one pass over the rules. */
 export function judgeDemo(metrics) {
-  const flags = rules.filter(([, , test]) => test(metrics)).map(([flag]) => flag);
-  const score = rules
-    .filter(([flag]) => flags.includes(flag))
-    .reduce((sum, [, weight]) => sum + weight, 0);
-  return { flags, score };
+  return rules.reduce(
+    (result, [flag, weight, test]) => {
+      if (!test(metrics)) return result;
+      result.flags.push(flag);
+      result.score += weight;
+      return result;
+    },
+    { flags: [], score: 0 },
+  );
 }

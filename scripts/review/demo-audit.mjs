@@ -7,6 +7,7 @@ import { listen, launch } from "../../tests/support/site.mjs";
 import { createStaticServer } from "../../tests/support/static-server.mjs";
 import { loadGlossaryEntries } from "../glossary/entries.mjs";
 import { judgeDemo } from "./demo-audit-rules.mjs";
+import { rankDemos, renderContactSheet, summarizeDemos } from "./demo-audit-report.mjs";
 
 const out = fileURLToPath(new URL("../../.shots/demo-audit/", import.meta.url));
 const frames = [0, 0.25, 0.5, 0.75, 1];
@@ -142,22 +143,7 @@ for (const entry of entries) {
 await browser.close();
 await site.close();
 
-report.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-await writeFile(join(out, "report.json"), JSON.stringify(report, null, 2));
-const escape = (text) => String(text).replace(/[&<>"]/gu, (c) => `&#${c.charCodeAt(0)};`);
-const card = (item) =>
-  `<article data-score="${item.score}"><h2>${escape(item.title)} <small>${item.id} · ${escape(item.group ?? item.category)}</small></h2><p class="flags">${item.flags.map((flag) => `<b>${flag}</b>`).join(" ") || "ok"} <span>점수 ${item.score} · 글자 ${item.metrics.textChars} · 아이콘 ${item.metrics.icons} · 색 ${item.metrics.colors} · 애니메이션 ${item.metrics.animations} (${Math.round(item.metrics.longestMs)}ms)</span></p><div class="strip">${item.shots.map((shot) => `<img loading="lazy" src="${shot}" alt="">`).join("")}</div></article>`;
-await writeFile(
-  join(out, "index.html"),
-  `<!doctype html><meta charset="utf-8"><title>Demo audit</title><style>body{font:13px system-ui;margin:24px;background:#f4f4f5}article{background:#fff;border-radius:12px;padding:12px 16px;margin:0 0 12px}h2{font-size:15px;margin:0}small{color:#888;font-weight:400}.flags b{background:#fee2e2;color:#991b1b;border-radius:6px;padding:1px 6px;margin-right:4px}.flags span{color:#666}.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.strip img{width:100%;border:1px solid #eee;border-radius:6px}</style><h1>데모 품질 감사 (${report.length})</h1><p>점수 높은 순 · 프레임 0/25/50/75/100%</p>${report.map(card).join("")}`,
-);
-const flagged = report.filter((item) => item.score);
-const counts = Object.entries(
-  Object.groupBy(
-    flagged.flatMap((item) => item.flags),
-    (flag) => flag,
-  ),
-).map(([flag, list]) => `${flag} ${list.length}`);
-console.log(
-  `\n${flagged.length}/${report.length} flagged · ${counts.join(" · ")}\n${join(out, "index.html")}`,
-);
+const ranked = rankDemos(report);
+await writeFile(join(out, "report.json"), JSON.stringify(ranked, null, 2));
+await writeFile(join(out, "index.html"), renderContactSheet(ranked, frames.length));
+console.log(`\n${summarizeDemos(ranked)}\n${join(out, "index.html")}`);

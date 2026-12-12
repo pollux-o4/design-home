@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { runFeature } from "./support/gherkin.mjs";
+import { rankDemos, summarizeDemos } from "../scripts/review/demo-audit-report.mjs";
 import { judgeDemo } from "../scripts/review/demo-audit-rules.mjs";
 
 const base = {
@@ -44,4 +45,16 @@ await runFeature(new URL("./features/demo-audit.feature", import.meta.url), [
     (w, flag) => assert.ok(w.result.flags.includes(flag), w.result.flags.join()),
   ],
   [/^표시가 없다$/u, (w) => assert.deepEqual(w.result.flags, [])],
+  [
+    /^점수 1인 "b" 데모와 점수 4인 "a" 데모와 점수 0인 "c" 데모$/u,
+    (w) =>
+      (w.items = [
+        { id: "b", score: 1, flags: ["sparse"] },
+        { id: "a", score: 4, flags: ["abstract", "sparse"] },
+        { id: "c", score: 0, flags: [] },
+      ]),
+  ],
+  [/^리포트를 정리한다$/u, (w) => (w.ranked = rankDemos(w.items))],
+  [/^순서는 "(.+)"이다$/u, (w, ids) => assert.equal(w.ranked.map((d) => d.id).join(), ids)],
+  [/^요약은 "(.+)"이다$/u, (w, text) => assert.equal(summarizeDemos(w.ranked), text)],
 ]);

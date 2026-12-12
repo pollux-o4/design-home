@@ -15,3 +15,9 @@ Feature: 데모 품질 감사
     Given 움직임이 기대되지만 애니메이션이 0개인 데모 측정값
     When 판정한다
     Then "no-motion" 표시가 붙는다
+
+  Scenario: 리포트는 문제가 큰 데모부터 보여 주고 표시별로 센다
+    Given 점수 1인 "b" 데모와 점수 4인 "a" 데모와 점수 0인 "c" 데모
+    When 리포트를 정리한다
+    Then 순서는 "a,b,c"이다
+    And 요약은 "2/3 flagged · sparse 2 · abstract 1"이다
