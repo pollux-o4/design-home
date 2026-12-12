@@ -244,15 +244,18 @@
   stroke: var(--viz-1);
   stroke-width: 2.5;
   cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
   transition:
-    r 0.16s ease,
+    transform 0.16s ease,
     fill 0.16s ease;
 }
 
 .viz-point:focus-visible,
 .viz-point:hover {
   fill: var(--viz-1);
-  r: 7;
+  /* r 5 → 7 */
+  transform: scale(1.4);
 }
 
 .viz-spark-row,

@@ -1,5 +1,6 @@
 version: 2
-# 1인 개발: 주 1회 묶음 PR 하나로 브랜치·알림을 줄이고, CI가 갱신을 검증한다(ADR-0008).
+# 1인 개발: 주 1회 묶음 PR 하나로 브랜치·알림을 줄이고, CI가 검증·병합한다(ADR-0009).
+# minor-and-patch 묶음 이름은 ci.yml의 dependabot-merge가 병합 대상을 고르는 기준이다.
 updates:
   - package-ecosystem: npm
     target-branch: dev

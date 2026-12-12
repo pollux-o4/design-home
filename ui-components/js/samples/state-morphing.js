@@ -17,7 +17,7 @@ export function morphAction(root, scope) {
     if (sending) action.setAttribute("aria-busy", "true");
     else action.removeAttribute("aria-busy");
     if (phase === "idle") action.style.removeProperty("--morph-progress");
-    else action.style.setProperty("--morph-progress", `${progress}%`);
+    else action.style.setProperty("--morph-progress", String(progress / 100));
     label.textContent = sending
       ? `보내는 중 ${progress}%`
       : phase === "done"

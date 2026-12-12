@@ -30,6 +30,7 @@
 ## 실행·검증
 
 - 환경·실행: mise · `mise run dev`(학습 화면) · `mise run hub`(카탈로그 API 포함) · 1회 세팅: `mise trust && mise install && mise run setup`
+- 용어 조회(에이전트용): `pnpm glossary [검색어] [--category ui|ux|motion] [--json] [--en]`
 - 최소 검증: 경계 변경 `pnpm check` · 화면·모션 변경 관련 Playwright 테스트와 실제 브라우저 조작·수명주기·반응형(UX-001) · 설치·hook·CI·빌드 변경 TOOL-001·OPS-001
 - 완료 전 검사: `pnpm test`
 - 명세 ID ↔ 테스트 이름: 소문자·밑줄 접두어(MOD-001 → `mod_001`)

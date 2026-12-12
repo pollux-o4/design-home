@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { useSite } from "./support/site.mjs";
-import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
+import { loadGlossaryEntries } from "../scripts/glossary/entries.mjs";
 
 const site = useSite();
 

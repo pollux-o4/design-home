@@ -8,4 +8,4 @@
 
 실패 복구: 검사 실패 시 해당 커밋·푸시를 차단한다. UI 변경 후 취소와 최종 상태를 기존 UX-001로 검증한다. 자격증명 발견 시 폐기·재발급 후 기록 정리 범위를 결정한다.
 
-완료 기준: tool_001의 staged/부분 스테이징·새 ref·tag 보안 사례 통과, Biome·Knip 종료 코드 0, 기존 전체 테스트와 기본·prefix 빌드 브라우저 검증 통과. GitHub 필수 검사는 게시된 CI 체크 이름과 일치시킨다. 출시는 미출시 `package.json` 버전과 `release: Design Home <버전>` 제목·비어 있지 않은 본문을 갖춘 커밋만 공개한다(tool_001 release plan, ADR-0008).
+완료 기준: tool_001의 staged/부분 스테이징·새 ref·tag 보안 사례 통과, Biome·Knip 종료 코드 0, 기존 전체 테스트와 기본·prefix 빌드 브라우저 검증 통과. CI 브라우저 이미지는 `package.json`의 Playwright 버전을 따르고, 의존성 자동 병합은 `ci-ok`를 통과한 npm minor·patch 묶음만 대상으로 한다(tool_001, ADR-0009). GitHub 필수 검사는 게시된 CI 체크 이름과 일치시킨다. 출시는 미출시 `package.json` 버전과 `release: Design Home <버전>` 제목·비어 있지 않은 본문을 갖춘 커밋만 공개한다(tool_001 release plan, ADR-0008).

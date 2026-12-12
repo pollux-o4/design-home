@@ -8,8 +8,7 @@
   width: 100%;
 }
 .gesture-panel > .ui-btn,
-.gesture-panel > .gesture-hold,
-.gesture-panel > .gesture-photo {
+.gesture-panel > .gesture-hold {
   width: auto;
 }
 .gesture-list {

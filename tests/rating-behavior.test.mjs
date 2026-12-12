@@ -64,12 +64,23 @@ test("rating slider reports a score out of ten", () =>
 test("rating summary recalculates the average with animated bars", () =>
   open("rate-summary", async (p) => {
     const before = await p.locator("[data-rate-average]").textContent();
-    await p.getByRole("button", { name: "5점 리뷰 추가" }).click();
+    // Check in the same page turn as the click; a loaded runner can outlast the bar transition.
+    const animated = await p.getByRole("button", { name: "5점 리뷰 추가" }).evaluate(
+      (button) =>
+        new Promise((resolve) => {
+          button.click();
+          requestAnimationFrame(() =>
+            resolve(
+              document.querySelector(".rate-bars").getAnimations({ subtree: true }).length > 0,
+            ),
+          );
+        }),
+    );
     await p.waitForFunction(
       (b) => document.querySelector("[data-rate-average]").textContent !== b,
       before,
     );
-    assert.ok(await animates(p.locator(".rate-bars")));
+    assert.ok(animated);
   }));
 
 test("rating tags appear after a star is chosen and toggle", () =>

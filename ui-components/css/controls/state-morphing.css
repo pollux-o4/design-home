@@ -38,10 +38,12 @@
 .morph-meter {
   position: absolute;
   inset: 0;
-  width: var(--morph-progress, 0%);
   background: #ffffff25;
   z-index: -1;
-  transition: width 0.25s linear;
+  /* A scaled fill keeps progress ticks off the layout path. */
+  transform: scaleX(var(--morph-progress, 0));
+  transform-origin: left;
+  transition: transform 0.25s linear;
 }
 .morph-island {
   width: min(230px, 100%);

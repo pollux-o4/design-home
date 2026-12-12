@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       browser: ${{ steps.changes.outputs.browser }}
+      playwright: ${{ steps.playwright.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,6 +30,9 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: node scripts/quality/runtime-changes.mjs "$BASE" >> "$GITHUB_OUTPUT"
+      - name: Read Playwright version
+        id: playwright
+        run: node -p "'version=' + require('./package.json').devDependencies.playwright" >> "$GITHUB_OUTPUT"
       - name: Audit dependencies
         run: pnpm audit --audit-level=high
       - name: Scan full Git history
@@ -49,7 +53,8 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       options: --user pwuser
-      image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
+      # 브라우저가 든 공식 이미지로 설치 시간을 없앤다. 태그는 package.json을 따라 갱신 PR에서도 어긋나지 않는다(ADR-0009).
+      image: mcr.microsoft.com/playwright:v${{ needs.check.outputs.playwright }}-noble
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -100,3 +105,25 @@ jobs:
     steps:
       - if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1
+
+  # npm minor·patch 묶음만 검사한 커밋 그대로 병합한다. major·Actions 갱신은 사람이 검토한다(ADR-0009).
+  dependabot-merge:
+    needs: ci-ok
+    if: >-
+      ${{ !cancelled() && needs.ci-ok.result == 'success'
+      && github.event_name == 'pull_request'
+      && github.actor == 'dependabot[bot]'
+      && github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.base_ref == 'dev'
+      && startsWith(github.head_ref, 'dependabot/npm_and_yarn/dev/minor-and-patch-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"
+        env:
+          PR: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

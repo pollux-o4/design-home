@@ -31,21 +31,25 @@ export function createGlossarySource(patterns) {
 export function createGlossary(catalog) {
   // Foundations first: within a category the list keeps this order, so basics precede Patterns terms.
   const entries = [...motionDemos];
-  for (const group of principles.flatMap((section) => section.groups)) {
-    entries.push({
-      ...group,
-      category: "ux",
-      visual: uxPreviews[group.id],
-      desc: group.desc.split(". ")[0].replace(/\.$/, "") + ".",
-      samples: [
-        ...(catalog.find(`ux-${group.id}`) ? [`ux-${group.id}`] : []),
-        ...group.ids.slice(0, 2),
-      ],
-    });
+  for (const section of principles) {
+    for (const group of section.groups) {
+      entries.push({
+        ...group,
+        category: "ux",
+        group: { id: section.id, title: section.title },
+        visual: uxPreviews[group.id],
+        desc: group.desc.split(". ")[0].replace(/\.$/, "") + ".",
+        samples: [
+          ...(catalog.find(`ux-${group.id}`) ? [`ux-${group.id}`] : []),
+          ...group.ids.slice(0, 2),
+        ],
+      });
+    }
   }
   entries.push({
     id: "progressive-disclosure",
     category: "ux",
+    group: { id: principles.at(-1).id, title: principles.at(-1).title },
     title: "점진적 공개",
     term: "Progressive Disclosure",
     desc: "지금 필요한 것부터 보여주고 나머지는 펼쳐 봅니다.",

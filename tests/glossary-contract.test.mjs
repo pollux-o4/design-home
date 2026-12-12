@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadGlossaryEntries, loadPatternIds } from "./support/glossary-entries.mjs";
+import { loadGlossaryEntries, loadPatternIds } from "../scripts/glossary/entries.mjs";
 
 test("glossary references only Patterns samples and sketches that exist", async () => {
   const entries = await loadGlossaryEntries();

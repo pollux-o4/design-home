@@ -1,3 +1,5 @@
+import { matchesTerm, outlineTerms } from "./term-outline.js";
+
 /** The sample's choices under a term, so its family is visible at a glance; null for single-form terms. */
 function variantList(entry, el, className) {
   if (!entry.variants?.length) return null;
@@ -6,7 +8,16 @@ function variantList(entry, el, className) {
   for (const name of entry.variants) list.append(el("li", "", name));
   return list;
 }
-function table(items, context) {
+function groupRow(group, context) {
+  const row = context.el("tr", "term-group-row");
+  const cell = context.el("th", "term-group", group.title);
+  cell.scope = "colgroup";
+  cell.colSpan = 3;
+  cell.id = `group-${group.id}`;
+  row.append(cell);
+  return row;
+}
+function table(groups, context) {
   const table = context.el("table", "terms-table");
   const caption = context.el("caption", "sr-only", "용어, 뜻, 시각적 예시와 체험");
   const head = context.el("thead");
@@ -18,61 +29,59 @@ function table(items, context) {
   });
   head.append(labels);
   const body = context.el("tbody");
-  for (const entry of items) {
-    const row = context.el("tr", "term-row");
-    row.dataset.term = entry.id;
-    const name = context.el("th", "term-name");
-    name.scope = "row";
-    const title = context.link(
-      entry.title,
-      { ...context.state, category: entry.category, id: entry.id, example: "" },
-      "term-link",
-    );
-    const english = context.el("span", "term-english", entry.term);
-    english.lang = "en";
-    const copyButton = context.button("복사", "copy-term", () => context.onCopy(entry, copyButton));
-    copyButton.setAttribute("aria-label", `${entry.title} 복사`);
-    name.append(title, english, copyButton);
-    const definition = context.el("td", "term-definition", entry.desc);
-    const variants = variantList(entry, context.el, "term-variants");
-    if (variants) definition.append(variants);
-    const preview = context.el("td", "term-preview");
-    const trigger = context.button("", "try-button", () => context.onExpand(entry, row, trigger));
-    trigger.dataset.expand = entry.id;
-    trigger.setAttribute("aria-label", `${entry.title} 예시 체험`);
-    trigger.setAttribute("aria-expanded", "false");
-    trigger.setAttribute("aria-controls", `example-${entry.id}`);
-    trigger.append(context.visual(entry.visual), context.el("span", "try-label", "체험"));
-    preview.append(trigger);
-    row.append(name, definition, preview);
-    const extra = context.el("tr", "expanded-row");
-    extra.id = `example-${entry.id}`;
-    extra.hidden = true;
-    const extraCell = context.el("td");
-    extraCell.colSpan = 3;
-    extra.append(extraCell);
-    body.append(row, extra);
+  for (const group of groups) {
+    if (group.title) body.append(groupRow(group, context));
+    for (const entry of group.entries) body.append(...termRows(entry, context));
   }
   table.append(caption, head, body);
   return table;
 }
+function termRows(entry, context) {
+  const row = context.el("tr", "term-row");
+  row.dataset.term = entry.id;
+  const name = context.el("th", "term-name");
+  name.scope = "row";
+  const title = context.link(
+    entry.title,
+    { ...context.state, category: entry.category, id: entry.id, example: "" },
+    "term-link",
+  );
+  const english = context.el("span", "term-english", entry.term);
+  english.lang = "en";
+  const copyButton = context.button("복사", "copy-term", () => context.onCopy(entry, copyButton));
+  copyButton.setAttribute("aria-label", `${entry.title} 복사`);
+  name.append(title, english, copyButton);
+  const definition = context.el("td", "term-definition", entry.desc);
+  const variants = variantList(entry, context.el, "term-variants");
+  if (variants) definition.append(variants);
+  const preview = context.el("td", "term-preview");
+  const trigger = context.button("", "try-button", () => context.onExpand(entry, row, trigger));
+  trigger.dataset.expand = entry.id;
+  trigger.setAttribute("aria-label", `${entry.title} 예시 체험`);
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-controls", `example-${entry.id}`);
+  trigger.append(context.visual(entry.visual), context.el("span", "try-label", "체험"));
+  preview.append(trigger);
+  row.append(name, definition, preview);
+  const extra = context.el("tr", "expanded-row");
+  extra.id = `example-${entry.id}`;
+  extra.hidden = true;
+  const extraCell = context.el("td");
+  extraCell.colSpan = 3;
+  extra.append(extraCell);
+  return [row, extra];
+}
 export function renderGlossaryList(context) {
   const { state, entries, categories, search, container, status, el, button } = context;
-  const query = state.query.trim().toLocaleLowerCase();
-  const filtered = entries.filter((entry) =>
-    [entry.title, entry.term, entry.desc, ...(entry.variants ?? [])]
-      .join(" ")
-      .toLocaleLowerCase()
-      .includes(query),
-  );
+  const query = state.query.trim();
+  const filtered = entries.filter((entry) => matchesTerm(entry, query));
   search.value = state.query;
   document.querySelector("#clear-search").hidden = !state.query;
   document.querySelector("#term-count").textContent = filtered.length;
   document.querySelector("#empty-state").hidden = filtered.length !== 0;
   container.replaceChildren();
-  for (const category of categories) {
-    const items = filtered.filter((entry) => entry.category === category.id);
-    if (!items.length) continue;
+  for (const category of outlineTerms(filtered, categories)) {
+    const count = category.groups.reduce((sum, group) => sum + group.entries.length, 0);
     const section = el("section", `term-category category-${category.id}`);
     const heading = el("h2");
     const isOpen = state.category === category.id || Boolean(query);
@@ -94,14 +103,14 @@ export function renderGlossaryList(context) {
     toggle.append(
       el("span", "category-mark", category.mark),
       copy,
-      el("span", "category-count", String(items.length)),
+      el("span", "category-count", String(count)),
       el("span", "category-chevron", isOpen ? "−" : "+"),
     );
     heading.append(toggle);
     const panel = el("div", "category-panel");
     panel.id = `panel-${category.id}`;
     panel.hidden = !isOpen;
-    if (isOpen) panel.append(table(items, context));
+    if (isOpen) panel.append(table(category.groups, context));
     section.append(heading, panel);
     container.append(section);
   }

@@ -61,6 +61,8 @@ export function createPatternEntries(catalog) {
         desc: term.desc,
         en: term.en,
         category: moduleCategory[module.id] ?? "ui",
+        group: { id: module.id, title: module.title },
+        aliases: term.aliases ?? [],
         visual: term.visual ?? moduleVisual[module.id],
         samples: [definition.id],
         variants: classified?.names ?? [],
