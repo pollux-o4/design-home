@@ -22,7 +22,14 @@ const decorative = (move) => (el, x, y, rect) => prefersReducedMotion() || move(
 const effects = {
   cursorLabel: follow,
   spotlight: follow,
-  follower: follow,
+  // The dot is placed inside its stage, so the pointer is re-based from the card to that stage.
+  follower: {
+    move: (el, x, y, rect) => {
+      const stage = el.querySelector(".pe-follow-stage").getBoundingClientRect();
+      follow.move(el, x - (stage.left - rect.left), y - (stage.top - rect.top));
+    },
+    leave: follow.leave,
+  },
   magnetic: {
     move: decorative((el, x, y, rect) =>
       write(el, {
