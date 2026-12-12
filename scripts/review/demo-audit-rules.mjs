@@ -1,0 +1,58 @@
+// Pure rules over what a demo measured in the page: which quality gaps it shows and how bad they are.
+// Heuristics point a reviewer at the weakest demos first; the frames are the evidence, not the score.
+
+const compositeOnly = new Set([
+  "transform",
+  "opacity",
+  "filter",
+  "clip-path",
+  "translate",
+  "scale",
+  "rotate",
+  "offset",
+  // Paint-only and cheap on small surfaces; morphs need it.
+  "border-radius",
+  "stroke-dashoffset",
+]);
+
+/** Each rule: [flag, weight, test(metrics)]. Weights add up to the gap score used for ordering. */
+const rules = [
+  // A shape moving with no words, icon or control gives no hint of where the pattern is used.
+  ["abstract", 3, (m) => m.textChars < 8 && m.icons === 0 && m.controls <= 1],
+  ["sparse", 1, (m) => m.textChars < 24 && m.elements < 8],
+  ["monochrome", 1, (m) => m.colors <= 2],
+  [
+    "no-motion",
+    3,
+    (m) => m.motionExpected && m.animations === 0 && !m.transitions && !m.scrollDriven,
+  ],
+  ["slow", 1, (m) => m.animations > 0 && !m.looping && m.longestMs > 1000],
+  [
+    "linear",
+    1,
+    (m) =>
+      !m.looping &&
+      m.linearAnimations > 0 &&
+      m.linearAnimations === m.animations &&
+      !m.keyframeEasing,
+  ],
+  [
+    "layout-props",
+    2,
+    (m) =>
+      m.animatedProps.some(
+        (prop) => !compositeOnly.has(prop) && !prop.includes("shadow") && !prop.includes("color"),
+      ),
+  ],
+  ["overflow", 2, (m) => m.overflowX],
+  ["console-error", 3, (m) => m.errors > 0],
+];
+
+/** Flags and a gap score for one demo; O(rules). */
+export function judgeDemo(metrics) {
+  const flags = rules.filter(([, , test]) => test(metrics)).map(([flag]) => flag);
+  const score = rules
+    .filter(([flag]) => flags.includes(flag))
+    .reduce((sum, [, weight]) => sum + weight, 0);
+  return { flags, score };
+}
