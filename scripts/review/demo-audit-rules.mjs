@@ -17,8 +17,9 @@ const compositeOnly = new Set([
 
 /** Each rule: [flag, weight, test(metrics)]. Weights add up to the gap score used for ordering. */
 const rules = [
-  // A shape moving with no words, icon or control gives no hint of where the pattern is used.
-  ["abstract", 3, (m) => m.textChars < 8 && m.icons === 0 && m.controls <= 1],
+  // A shape with no words, icon or control gives no hint of where the pattern is used;
+  // a labelled control is already a real interface piece.
+  ["abstract", 3, (m) => m.textChars < 8 && m.icons === 0 && m.controls === 0],
   ["sparse", 1, (m) => m.textChars < 24 && m.elements < 8],
   ["monochrome", 1, (m) => m.colors <= 2],
   [

@@ -6,7 +6,7 @@ import { judgeDemo } from "../scripts/review/demo-audit-rules.mjs";
 const base = {
   textChars: 0,
   icons: 0,
-  controls: 1,
+  controls: 0,
   elements: 3,
   colors: 2,
   motionExpected: false,
@@ -22,7 +22,15 @@ const base = {
 };
 
 await runFeature(new URL("./features/demo-audit.feature", import.meta.url), [
-  [/^글자 0자, 아이콘 0개, 조작 1개인 데모 측정값$/u, (w) => (w.metrics = base)],
+  [/^글자 0자, 아이콘 0개, 조작 0개인 데모 측정값$/u, (w) => (w.metrics = base)],
+  [
+    /^글자 4자, 조작 1개인 데모 측정값$/u,
+    (w) => (w.metrics = { ...base, textChars: 4, controls: 1 }),
+  ],
+  [
+    /^"(.+)" 표시가 없다$/u,
+    (w, flag) => assert.ok(!w.result.flags.includes(flag), w.result.flags.join()),
+  ],
   [
     /^글자 60자, 아이콘 2개, 조작 2개, 색 5개인 데모 측정값$/u,
     (w) => (w.metrics = { ...base, textChars: 60, icons: 2, controls: 2, colors: 5, elements: 14 }),

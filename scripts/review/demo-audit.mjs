@@ -30,7 +30,7 @@ async function measure(motionExpected) {
   )
     await new Promise((resolve) => setTimeout(resolve, 100));
   // Shared chrome (play button, "what changes" toggle, live region) is not part of the scene being judged.
-  const chrome = "[data-play], .motion-more, .sr-only, [role=status]";
+  const chrome = "[data-play], .motion-more, .sr-only, [data-motion-status]";
   const visible = [...stage.querySelectorAll("*")].filter(
     (node) =>
       !node.closest(chrome) &&
@@ -39,8 +39,16 @@ async function measure(motionExpected) {
   const colors = new Set();
   for (const node of visible) {
     const style = getComputedStyle(node);
-    for (const value of [style.backgroundColor, style.color, style.borderTopColor])
-      if (!/rgba\(0, 0, 0, 0\)|transparent/u.test(value)) colors.add(value);
+    // Native controls and icons take their colour from accent-color, fill and stroke.
+    for (const value of [
+      style.backgroundColor,
+      style.color,
+      style.borderTopColor,
+      style.accentColor,
+      style.fill,
+      style.stroke,
+    ])
+      if (!/rgba\(0, 0, 0, 0\)|transparent|none|auto/u.test(value)) colors.add(value);
   }
   const animations = stage.getAnimations({ subtree: true });
   const timings = animations.map((animation) => animation.effect.getComputedTiming());
@@ -63,8 +71,9 @@ async function measure(motionExpected) {
     elements: visible.length,
     icons: visible.filter((node) => node.matches("svg, img, [class*=icon]")).length,
     controls:
-      stage.querySelectorAll("button, input, select, a[href], [role=button], [tabindex='0']")
-        .length - (play ? 1 : 0),
+      stage.querySelectorAll(
+        "button, input, select, textarea, [contenteditable], a[href], [role=button], [tabindex='0']",
+      ).length - (play ? 1 : 0),
     colors: colors.size,
     animations: animations.length,
     transitions: visible.some((node) => getComputedStyle(node).transitionDuration !== "0s"),
