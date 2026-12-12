@@ -9,7 +9,8 @@ test("unit test group contains Node-only tests", async () => {
   for (const file of unitTestFiles) {
     const source = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
     assert.doesNotMatch(source, /from\s+["']playwright["']/u, `${file} imports Playwright`);
-    assert.match(source, /\btest\s*\(/u, `${file} does not register a Node test`);
+    // runFeature registers one node:test per Gherkin scenario.
+    assert.match(source, /\b(?:test|runFeature)\s*\(/u, `${file} does not register a Node test`);
   }
 });
 
