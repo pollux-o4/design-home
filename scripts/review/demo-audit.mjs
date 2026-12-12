@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { listen, launch } from "../../tests/support/site.mjs";
 import { createStaticServer } from "../../tests/support/static-server.mjs";
 import { loadGlossaryEntries } from "../glossary/entries.mjs";
-import { judgeDemo } from "./demo-audit-rules.mjs";
+import { judgeDemo, mergeStates } from "./demo-audit-rules.mjs";
 import { rankDemos, renderContactSheet, summarizeDemos } from "./demo-audit-report.mjs";
 
 const out = fileURLToPath(new URL("../../.shots/demo-audit/", import.meta.url));
@@ -17,10 +17,10 @@ const entries = (await loadGlossaryEntries()).filter(
 );
 
 // Runs in the page. Plays the demo, then measures what a learner sees; O(nodes) per demo.
-async function measure(motionExpected) {
+async function measure({ motionExpected, play: shouldPlay }) {
   const stage = document.querySelector(".example-stage");
   const play = stage.querySelector("[data-play]");
-  play?.click();
+  if (shouldPlay) play?.click();
   // Autoplay grids start on visibility and a timer, so wait briefly for the first animation.
   const limit = stage.querySelector("[data-replay]") ? 2500 : 300;
   for (
@@ -95,6 +95,17 @@ async function measure(motionExpected) {
   };
 }
 
+// Runs in the page. Opens a demo whose content waits behind its first trigger (dialog, toast, sheet).
+function openDemo() {
+  const stage = document.querySelector(".example-stage");
+  const trigger = [...stage.querySelectorAll("button, [role=button], summary")].find(
+    (node) =>
+      !node.closest("[data-play], .motion-more") && !node.disabled && node.checkVisibility(),
+  );
+  trigger?.click();
+  return Boolean(trigger);
+}
+
 // Pauses every animation at the same fraction of the longest one, so strips compare across demos.
 function seek(fraction) {
   const animations = document.querySelector(".example-stage").getAnimations({ subtree: true });
@@ -129,7 +140,12 @@ for (const entry of entries) {
   await stage.waitFor();
   // The fixed site navigation would cover the top of tall stages in element screenshots.
   await page.addStyleTag({ content: "#dh-global-nav{display:none!important}" });
-  const metrics = await page.evaluate(measure, entry.category === "motion");
+  const motionExpected = entry.category === "motion";
+  let metrics = await page.evaluate(measure, { motionExpected, play: true });
+  // Sparse at rest often means the content opens on a click; judge the opened state too.
+  const opened = judgeDemo(metrics).flags.includes("sparse") && (await page.evaluate(openDemo));
+  if (opened)
+    metrics = mergeStates(metrics, await page.evaluate(measure, { motionExpected, play: false }));
   const shots = [];
   for (const fraction of frames) {
     await page.evaluate(seek, fraction);
@@ -144,6 +160,7 @@ for (const entry of entries) {
     group: entry.group?.title,
     title: entry.title,
     ...judged,
+    opened,
     metrics,
     shots,
   });

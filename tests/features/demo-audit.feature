@@ -26,3 +26,8 @@ Feature: 데모 품질 감사
     When 리포트를 정리한다
     Then 순서는 "a,b,c"이다
     And 요약은 "2/3 flagged · sparse 2 · abstract 1"이다
+
+  Scenario: 눌러야 열리는 데모는 열린 상태로 판정한다
+    Given 닫힌 상태는 글자 5자, 연 뒤에는 글자 40자와 요소 12개인 데모 측정값
+    When 두 상태를 합쳐 판정한다
+    Then "sparse" 표시가 없다

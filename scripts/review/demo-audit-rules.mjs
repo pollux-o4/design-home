@@ -42,7 +42,7 @@ const rules = [
     2,
     (m) =>
       m.animatedProps.some(
-        (prop) => !compositeOnly.has(prop) && !prop.includes("shadow") && !prop.includes("color"),
+        (prop) => !compositeOnly.has(prop) && !/shadow|color|^border-.*radius$/u.test(prop),
       ),
   ],
   ["overflow", 2, (m) => m.overflowX],
@@ -60,4 +60,16 @@ export function judgeDemo(metrics) {
     },
     { flags: [], score: 0 },
   );
+}
+
+/** What a learner sees across states: the richest value of each metric; O(keys). */
+export function mergeStates(before, after) {
+  const merged = { ...before };
+  for (const [key, value] of Object.entries(after)) {
+    const prior = before[key];
+    if (typeof value === "number") merged[key] = Math.max(prior ?? 0, value);
+    else if (typeof value === "boolean") merged[key] = Boolean(prior) || value;
+    else if (Array.isArray(value)) merged[key] = [...new Set([...(prior ?? []), ...value])];
+  }
+  return merged;
 }

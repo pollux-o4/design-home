@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { runFeature } from "./support/gherkin.mjs";
 import { rankDemos, summarizeDemos } from "../scripts/review/demo-audit-report.mjs";
-import { judgeDemo } from "../scripts/review/demo-audit-rules.mjs";
+import { judgeDemo, mergeStates } from "../scripts/review/demo-audit-rules.mjs";
 
 const base = {
   textChars: 0,
@@ -47,6 +47,14 @@ await runFeature(new URL("./features/demo-audit.feature", import.meta.url), [
         motionExpected: true,
       }),
   ],
+  [
+    /^닫힌 상태는 글자 5자, 연 뒤에는 글자 40자와 요소 12개인 데모 측정값$/u,
+    (w) => {
+      w.before = { ...base, textChars: 5, controls: 1 };
+      w.after = { ...base, textChars: 40, elements: 12, controls: 1 };
+    },
+  ],
+  [/^두 상태를 합쳐 판정한다$/u, (w) => (w.result = judgeDemo(mergeStates(w.before, w.after)))],
   [/^판정한다$/u, (w) => (w.result = judgeDemo(w.metrics))],
   [
     /^"(.+)" 표시가 붙는다$/u,
