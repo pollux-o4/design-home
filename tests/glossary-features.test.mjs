@@ -4,6 +4,7 @@ import { loadGlossaryEntries } from "../scripts/glossary/entries.mjs";
 import { runGlossaryCli } from "../scripts/glossary/cli.mjs";
 import { outlineTerms } from "../glossary/js/term-outline.js";
 import { categories } from "../glossary/js/catalog.js";
+import { motionDemos } from "../glossary/js/motion-demos.js";
 
 // 검증: UX-001 (용어집 한눈 구조), TOOL-001 (CLI 재현성)
 await runFeature(new URL("./features/glossary-outline.feature", import.meta.url), [
@@ -55,6 +56,23 @@ await runFeature(new URL("./features/glossary-outline.feature", import.meta.url)
     (world) =>
       assert.deepEqual(
         world.json.filter((e) => !e.category || !e.group?.title),
+        [],
+      ),
+  ],
+  [/^모션 데모 정의$/u, (world) => (world.demos = motionDemos)],
+  [
+    /^모든 데모가 장면 설명과 아이콘을 갖는다$/u,
+    (world) =>
+      assert.deepEqual(
+        world.demos
+          .filter((demo) => {
+            const html = demo.render();
+            return (
+              !/class="motion-scene">[^<]{4,}/u.test(html) ||
+              !/<svg class="motion-icon"/u.test(html)
+            );
+          })
+          .map((demo) => demo.id),
         [],
       ),
   ],

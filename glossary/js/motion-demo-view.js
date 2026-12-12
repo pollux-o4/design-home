@@ -1,4 +1,5 @@
 import { motionGroups, motionSpec } from "./motion-definitions.js";
+import { motionScene } from "./motion-scenes.js";
 
 const reference = "https://developer.mozilla.org/en-US/docs/Web/API/Element/animate";
 const references = {
@@ -10,12 +11,11 @@ const gooeyFilter =
 const interactiveTypes = new Set(["ripple", "magnetic"]);
 
 /** Objects come from the spec: `count` numbered objects, then an optional overlay that moves over them. */
-function markup(type, spec) {
+function markup(spec, scene) {
   const count = spec.count ?? 1;
-  const mark = ["fanout", "radial"].includes(type);
   const objects = Array.from(
     { length: count },
-    (_, i) => `<span class="motion-object object-${i}">${mark && !i ? "+" : ""}</span>`,
+    (_, i) => `<span class="motion-object object-${i}">${scene.object(i)}</span>`,
   );
   if (spec.extra) objects.push(`<span class="${spec.extra}"></span>`);
   return objects.join("");
@@ -30,6 +30,7 @@ function keyframesFor(type, spec, frames, index) {
 
 export function createMotionDemo({ name, title, term, desc, type, group, category }, frames) {
   const spec = motionSpec(type);
+  const scene = motionScene(type);
   return {
     id: `motion-${name}`,
     category: category ?? "motion",
@@ -42,7 +43,7 @@ export function createMotionDemo({ name, title, term, desc, type, group, categor
     reference: references[name] ?? reference,
     render() {
       const interactive = interactiveTypes.has(type);
-      return `<div class="sample motion-experiment motion-demo-${type}">${type === "gooey" ? gooeyFilter : ""}<div class="motion-lab" data-motion-lab${interactive ? ' tabindex="0"' : ""} role="${interactive ? "button" : "img"}" aria-label="${interactive ? `${desc} 이 영역을 조작해 보세요.` : desc}"><div class="motion-objects">${markup(type, spec)}</div></div><button type="button" class="ui-btn ui-btn-primary" data-play>재생</button><details class="motion-more"><summary>무엇이 달라지나요?</summary><p>${desc}</p></details><p class="sr-only" role="status" data-motion-status></p></div>`;
+      return `<div class="sample motion-experiment motion-demo-${type}">${type === "gooey" ? gooeyFilter : ""}<div class="motion-lab" data-motion-lab${interactive ? ' tabindex="0"' : ""} role="${interactive ? "button" : "img"}" aria-label="${interactive ? `${desc} 이 영역을 조작해 보세요.` : desc}"><p class="motion-scene">${scene.caption}</p><div class="motion-objects">${markup(spec, scene)}</div></div><button type="button" class="ui-btn ui-btn-primary" data-play>재생</button><details class="motion-more"><summary>무엇이 달라지나요?</summary><p>${desc}</p></details><p class="sr-only" role="status" data-motion-status></p></div>`;
     },
     mount(root) {
       let animations = [];
