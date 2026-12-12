@@ -20,7 +20,8 @@ const rules = [
   // A shape with no words, icon or control gives no hint of where the pattern is used;
   // a labelled control is already a real interface piece.
   ["abstract", 3, (m) => m.textChars < 8 && m.icons === 0 && m.controls === 0],
-  ["sparse", 1, (m) => m.textChars < 24 && m.elements < 8],
+  // A single labelled control is a complete demo of that control, so only control-less scenes count.
+  ["sparse", 1, (m) => m.textChars < 24 && m.elements < 8 && m.controls === 0],
   ["monochrome", 1, (m) => m.colors <= 2],
   [
     "no-motion",
@@ -42,7 +43,8 @@ const rules = [
     2,
     (m) =>
       m.animatedProps.some(
-        (prop) => !compositeOnly.has(prop) && !/shadow|color|^border-.*radius$/u.test(prop),
+        (prop) =>
+          !compositeOnly.has(prop) && !/shadow|color|^fill$|^stroke$|^border-.*radius$/u.test(prop),
       ),
   ],
   ["overflow", 2, (m) => m.overflowX],

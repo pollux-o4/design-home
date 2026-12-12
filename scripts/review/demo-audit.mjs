@@ -50,10 +50,14 @@ async function measure({ motionExpected, play: shouldPlay }) {
           ),
       )
     : [];
+  const entering = stage.getAnimations({ subtree: true }).map((a) => a.effect.target);
   const visible = [...stage.querySelectorAll("*"), ...outside].filter(
     (node) =>
       !node.closest(chrome) &&
-      node.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+      node.checkVisibility({ visibilityProperty: true }) &&
+      // Entrances start at opacity 0; what is animating in counts as seen.
+      (node.checkVisibility({ opacityProperty: true }) ||
+        entering.some((target) => target.contains(node))),
   );
   const colors = new Set();
   for (const node of visible) {

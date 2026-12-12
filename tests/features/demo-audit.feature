@@ -15,6 +15,7 @@ Feature: 데모 품질 감사
     Given 글자 4자, 조작 1개인 데모 측정값
     When 판정한다
     Then "abstract" 표시가 없다
+    And "sparse" 표시가 없다
 
   Scenario: 모션 용어인데 재생해도 움직이지 않으면 표시된다
     Given 움직임이 기대되지만 애니메이션이 0개인 데모 측정값
