@@ -263,9 +263,26 @@
   background: linear-gradient(135deg, var(--ui-action), var(--ui-secondary));
   opacity: 0.35;
 }
+/* A double-width gradient layer slides under the content; transform keeps it off the paint path. */
 .ms-hero--video {
-  background: linear-gradient(120deg, var(--ui-surface), var(--ui-bg), var(--ui-surface));
-  background-size: 200% 200%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ms-hero--video::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 200%;
+  background: linear-gradient(
+    120deg,
+    var(--ui-surface),
+    var(--ui-bg),
+    var(--ui-surface),
+    var(--ui-bg),
+    var(--ui-surface)
+  );
   animation: ms-gradient 5s ease infinite;
 }
 
@@ -415,15 +432,18 @@
   gap: 8px;
 }
 .ms-skeleton {
+  position: relative;
+  overflow: hidden;
   height: 32px;
   border-radius: 8px;
-  background: linear-gradient(
-    90deg,
-    var(--ui-surface) 25%,
-    var(--ui-border) 50%,
-    var(--ui-surface) 75%
-  );
-  background-size: 200% 100%;
+  background: var(--ui-surface);
+}
+.ms-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 25%, var(--ui-border) 50%, transparent 75%);
+  transform: translateX(-100%);
   animation: ms-shimmer 1.4s linear infinite;
 }
 .ms-offline-banner {
@@ -467,22 +487,22 @@
 
 @keyframes ms-shimmer {
   to {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 @keyframes ms-gradient {
   0%,
   100% {
-    background-position: 0% 50%;
+    transform: translateX(0);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ms-skeleton,
-  .ms-hero--video {
+  .ms-skeleton::after,
+  .ms-hero--video::before {
     animation: none;
   }
   .ms-scroll-hero {
