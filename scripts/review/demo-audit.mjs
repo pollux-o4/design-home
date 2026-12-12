@@ -31,7 +31,26 @@ async function measure({ motionExpected, play: shouldPlay }) {
     await new Promise((resolve) => setTimeout(resolve, 100));
   // Shared chrome (play button, "what changes" toggle, live region) is not part of the scene being judged.
   const chrome = "[data-play], .motion-more, .sr-only, [data-motion-status]";
-  const visible = [...stage.querySelectorAll("*")].filter(
+  // Toasts and portals open outside the stage; count only nodes that appeared after the trigger.
+  const before = window.__auditBefore;
+  const ancestors = (node) => {
+    const list = [];
+    for (let el = node.parentElement; el && el !== document.body; el = el.parentElement)
+      list.push(el);
+    return list;
+  };
+  const outside = before
+    ? [...document.body.querySelectorAll("*")].filter(
+        (node) =>
+          !before.has(node) &&
+          !stage.contains(node) &&
+          // Route re-renders also add nodes; overlays are the ones pinned to the viewport.
+          [node, ...ancestors(node)].some(
+            (el) => getComputedStyle(el).position === "fixed" && !el.matches("#dh-global-nav"),
+          ),
+      )
+    : [];
+  const visible = [...stage.querySelectorAll("*"), ...outside].filter(
     (node) =>
       !node.closest(chrome) &&
       node.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
@@ -64,7 +83,11 @@ async function measure({ motionExpected, play: shouldPlay }) {
   const chromeText = [...stage.querySelectorAll(chrome)]
     .map((node) => squash(node.innerText))
     .join("");
-  const text = squash(stage.innerText).length - chromeText.length;
+  const outsideText = outside
+    .filter((node) => !outside.includes(node.parentElement))
+    .map((node) => squash(node.innerText ?? ""))
+    .join("");
+  const text = squash(stage.innerText).length + outsideText.length - chromeText.length;
   return {
     motionExpected,
     textChars: Math.max(0, text),
@@ -95,15 +118,28 @@ async function measure({ motionExpected, play: shouldPlay }) {
   };
 }
 
-// Runs in the page. Opens a demo whose content waits behind its first trigger (dialog, toast, sheet).
-function openDemo() {
-  const stage = document.querySelector(".example-stage");
-  const trigger = [...stage.querySelectorAll("button, [role=button], summary")].find(
-    (node) =>
-      !node.closest("[data-play], .motion-more") && !node.disabled && node.checkVisibility(),
-  );
-  trigger?.click();
-  return Boolean(trigger);
+// Opens a demo whose content waits behind its first trigger (dialog, toast, sheet, tooltip)
+// with a real pointer, so hover- and focus-driven content opens too; the pointer stays on it.
+async function openDemo(page) {
+  await page.evaluate(() => {
+    window.__auditBefore = new WeakSet(document.body.querySelectorAll("*"));
+  });
+  const found = await page.evaluate(() => {
+    const trigger = [
+      ...document.querySelectorAll(".example-stage :is(button, [role=button], summary)"),
+    ].find(
+      (node) =>
+        !node.closest("[data-play], .motion-more") && !node.disabled && node.checkVisibility(),
+    );
+    trigger?.setAttribute("data-audit-trigger", "");
+    return Boolean(trigger);
+  });
+  if (!found) return false;
+  const trigger = page.locator("[data-audit-trigger]");
+  await trigger.hover();
+  await trigger.click();
+  await page.waitForTimeout(400);
+  return true;
 }
 
 // Pauses every animation at the same fraction of the longest one, so strips compare across demos.
@@ -143,7 +179,7 @@ for (const entry of entries) {
   const motionExpected = entry.category === "motion";
   let metrics = await page.evaluate(measure, { motionExpected, play: true });
   // Sparse at rest often means the content opens on a click; judge the opened state too.
-  const opened = judgeDemo(metrics).flags.includes("sparse") && (await page.evaluate(openDemo));
+  const opened = judgeDemo(metrics).flags.includes("sparse") && (await openDemo(page));
   if (opened)
     metrics = mergeStates(metrics, await page.evaluate(measure, { motionExpected, play: false }));
   const shots = [];
