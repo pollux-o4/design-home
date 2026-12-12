@@ -3,12 +3,18 @@ import interfaceMessages from "./messages-en.js";
 import screenMessages from "./messages-en-screens.js";
 import patternMessages from "./messages-en-patterns.js";
 
-export function localizeGlossary(entries, root) {
+/** Korean → English for interface text and every entry's title and meaning; pure, shared with the CLI. */
+export function glossaryMessages(entries) {
   const messages = { ...interfaceMessages, ...screenMessages };
   for (const entry of entries) {
     messages[entry.title] = entry.term;
     if (entry.en) messages[entry.desc] = entry.en;
   }
+  return messages;
+}
+
+export function localizeGlossary(entries, root) {
+  const messages = glossaryMessages(entries);
   // One-letter keys (weekday headers) match whole strings only; inside text they would split words.
   const phrases = Object.keys(messages)
     .filter((phrase) => phrase.length > 1)

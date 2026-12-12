@@ -26,14 +26,15 @@
     "secrets:staged": "node scripts/security/secrets.mjs staged",
     "secrets:push": "node scripts/security/secrets.mjs push",
     "check:cycles": "knip --cycles",
-    "review:shots": "node scripts/review/trend-shots.mjs"
+    "review:shots": "node scripts/review/trend-shots.mjs",
+    "glossary": "node scripts/glossary/cli.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",
+    "axe-core": "4.14.0",
     "knip": "6.44.2",
     "lefthook": "2.2.2",
     "playwright": "1.64.0",
-    "vite": "8.3.7",
-    "axe-core": "4.14.0"
+    "vite": "8.3.7"
   }
 }

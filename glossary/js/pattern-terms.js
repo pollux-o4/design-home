@@ -178,6 +178,7 @@ export default {
     visual: "empty",
   },
   "motion-easing": {
+    aliases: ["이즈 아웃", "이즈 인", "ease-out", "ease-in", "easing"],
     title: "이징 곡선",
     term: "Easing Curves",
     desc: "같은 거리의 여러 속도 곡선을 비교합니다.",
@@ -220,6 +221,7 @@ export default {
     visual: "motion-shared",
   },
   "motion-scroll-reveal": {
+    aliases: ["스크롤 트리거", "scroll trigger"],
     title: "스크롤 등장",
     term: "Scroll Reveal",
     desc: "스크롤 위치에서 필요한 콘텐츠를 드러냅니다.",
@@ -269,6 +271,7 @@ export default {
     visual: "motion-svg-draw",
   },
   "motion-counter": {
+    aliases: ["넘버 롤링", "number rolling", "odometer"],
     title: "카운트업",
     term: "Animated Metric / Count-up",
     desc: "수치의 변화를 연속적인 숫자로 보여줍니다.",
@@ -276,6 +279,7 @@ export default {
     visual: "motion-counter",
   },
   "motion-text-reveal": {
+    aliases: ["텍스트 스플릿", "split text"],
     title: "텍스트 리빌",
     term: "Staggered Typography Reveal",
     desc: "단어 또는 문장이 순서대로 나타납니다.",
@@ -304,6 +308,7 @@ export default {
     visual: "motion-confetti",
   },
   "morph-action": {
+    aliases: ["스테이트 트랜지션", "state transition"],
     title: "상태 모핑",
     term: "State-driven Morphing Action",
     desc: "버튼이 진행과 완료 상태로 변합니다.",
@@ -332,6 +337,7 @@ export default {
     visual: "motion-scroll-snap",
   },
   "motion-sticky-shrink": {
+    aliases: ["컬랩싱 헤더", "collapsing header"],
     title: "축소되는 고정 헤더",
     term: "Shrinking Sticky Header",
     desc: "스크롤에 따라 상단 헤더가 얇게 줄어들며 고정됩니다.",
@@ -426,6 +432,7 @@ export default {
     en: "Browse through multiple cards or images horizontally in sequence.",
   },
   "hover-focus-active": {
+    aliases: ["프레스 스테이트", "pressed state"],
     desc: "가리킴·포커스·누름에 따라 요소가 반응하는 상호작용 상태입니다.",
     en: "Interactive states that respond to hovering, focusing, and pressing an element.",
   },
@@ -438,6 +445,7 @@ export default {
     en: "Visually indicate that an element cannot be interacted with right now.",
   },
   "micro-interaction": {
+    aliases: ["마이크로 인터랙션"],
     desc: "짧은 반응과 움직임으로 사용자 조작에 즉각 피드백을 줍니다.",
     en: "Provide immediate feedback to a user action through a brief visual response.",
   },
@@ -783,6 +791,7 @@ export default {
     visual: "motion-cursor",
   },
   "hover-effects": {
+    aliases: ["호버 리프트", "hover lift"],
     desc: "요소 위에 포인터를 올렸을 때 반응해 클릭 가능함을 알리는 효과입니다.",
     en: "Visual responses on pointer hover that signal interactivity and preview state.",
     visual: "motion-hover",

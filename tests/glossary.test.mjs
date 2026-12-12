@@ -4,7 +4,7 @@ import { withSite } from "./support/site.mjs";
 import { createStaticServer } from "./support/static-server.mjs";
 import { readRoute, routeHref } from "../glossary/js/route.js";
 import { mkdir } from "node:fs/promises";
-import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
+import { loadGlossaryEntries } from "../scripts/glossary/entries.mjs";
 import { motionDemos } from "../glossary/js/motion-demos.js";
 
 // Glossary-owned demos expose the motion controls; Patterns-backed motion terms show the Patterns sample.
@@ -246,7 +246,7 @@ test("glossary navigation, live examples, search, keyboard, history and responsi
           await page.locator("[data-play]").click();
           assert.ok(
             await page
-              .locator(".motion-object")
+              .locator(".motion-objects > *")
               .evaluateAll((nodes) => nodes.some((node) => node.getAnimations().length)),
           );
           await page.locator(".motion-more summary").click();

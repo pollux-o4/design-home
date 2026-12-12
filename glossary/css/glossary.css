@@ -319,6 +319,17 @@ h1 {
 .terms-table thead th:last-child {
   width: 26%;
 }
+.term-group {
+  padding: 28px 12px 8px;
+  border-top: 1px solid var(--ui-line);
+  color: var(--ui-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.term-group-row:first-child .term-group {
+  padding-top: 16px;
+}
 .term-row > th,
 .term-row > td {
   padding: 18px 12px;
@@ -1013,8 +1024,13 @@ h1 {
     white-space: nowrap;
   }
   .terms-table,
-  .terms-table tbody {
+  .terms-table tbody,
+  .term-group-row,
+  .term-group {
     display: block;
+  }
+  .term-group {
+    padding: 24px 8px 6px;
   }
   .term-row > th,
   .term-row > td {

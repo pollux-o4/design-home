@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { withSite } from "./support/site.mjs";
 import { createStaticServer } from "./support/static-server.mjs";
-import { loadGlossaryEntries } from "./support/glossary-entries.mjs";
+import { loadGlossaryEntries } from "../scripts/glossary/entries.mjs";
 
 // UX-001 한눈 비교: a term with variants shows every variant at once, labelled, replaying itself without input.
 const withVariants = (await loadGlossaryEntries()).filter((entry) => entry.variants?.length > 1);
