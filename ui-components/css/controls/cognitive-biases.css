@@ -303,6 +303,8 @@
 }
 .bias-curve circle {
   fill: var(--ui-warning);
+  transform-box: fill-box;
+  transform-origin: center;
   transition: cy 0.5s var(--bias-ease);
 }
 .bias-curve.is-drawing path {
@@ -321,10 +323,10 @@
 }
 @keyframes bias-pulse {
   from {
-    r: 0;
+    transform: scale(0);
   }
   60% {
-    r: 8;
+    transform: scale(1.6);
   }
 }
 /* Zeigarnik */
